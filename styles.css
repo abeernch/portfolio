@@ -130,16 +130,16 @@ section + section { border-top: 1px solid var(--hairline-2); }
 .site-header, main, .site-footer { position: relative; z-index: 1; }
 /* Sections are themed-bone — make them translucent so waves show through.
    Exception: dark-band and cta-strip have their own opaque tints. */
-main > section:not(.cta-strip):not(.dark-band) { background: transparent !important; }
+main > section:not(.cta-strip):not(.dark-band):not(.research-tabs-shell) { background: transparent !important; }
 main > section.cta-strip,
 main > section.paper-section.dark-band,
 main > section.dark-band { /* keep their declared background */ }
-main > section:nth-of-type(even) {
+main > section:nth-of-type(even):not(.cta-strip):not(.dark-band):not(.research-tabs-shell) {
   background: rgba(248, 245, 239, 0.55) !important;
   backdrop-filter: blur(0.5px);
   -webkit-backdrop-filter: blur(0.5px);
 }
-[data-theme="dark"] main > section:nth-of-type(even) {
+[data-theme="dark"] main > section:nth-of-type(even):not(.cta-strip):not(.dark-band):not(.research-tabs-shell) {
   background: rgba(20, 24, 31, 0.55) !important;
 }
 body { background: var(--bone); }
@@ -167,7 +167,7 @@ main > section.stage-in {
   transform: none;
 }
 /* Alternate background tone to give a clean hand-off between stages */
-main > section:nth-of-type(even) {
+main > section:nth-of-type(even):not(.cta-strip):not(.dark-band):not(.research-tabs-shell) {
   background: var(--bone-light);
 }
 /* The section-head badge slides in slightly later for a layered feel */
@@ -5045,3 +5045,393 @@ body.strava-immersive ::selection { background: var(--strava-cyan); color: var(-
   height: auto;
   object-fit: contain;
 }
+
+
+/* ============================================
+   RESEARCH — LANDING AND TDoA PAPER PAGES
+   research.html, research-fda.html, research-kappa.html,
+   research-tvsd.html, research-thesis.html
+   ============================================ */
+
+/* ---------- Rail: five destinations, now anchors ---------- */
+.research-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.research-tab {
+  text-decoration: none;
+}
+@media (max-width: 1080px) {
+  .research-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .research-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .research-tabs { grid-template-columns: 1fr; }
+}
+
+/* ---------- Landing hero ---------- */
+.research-hero-index .research-hero-title {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+.research-hero-standfirst {
+  max-width: 44rem;
+  margin: 1.6rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.research-hero-standfirst em { color: var(--accent); font-style: italic; }
+
+/* ---------- eq-body: referenced in markup, previously undefined ---------- */
+.eq-body { min-width: 0; }
+
+/* ---------- Prose that sits on a dark band ---------- */
+.paper-section.dark-band .band-intro,
+.paper-section.dark-band .band-note {
+  max-width: 48rem;
+  color: #D8D2C2;
+}
+.paper-section.dark-band .band-note {
+  margin: 1.8rem auto 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.paper-section.dark-band .band-intro a,
+.paper-section.dark-band .band-note a,
+.paper-section.dark-band .challenge-card h3 a {
+  color: #F5F1E8;
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+.paper-section.dark-band .band-intro a:hover,
+.paper-section.dark-band .band-note a:hover,
+.paper-section.dark-band .challenge-card h3 a:hover {
+  text-decoration-color: #F5F1E8;
+}
+[data-theme="dark"] .paper-section.dark-band .band-intro,
+[data-theme="dark"] .paper-section.dark-band .band-note { color: var(--ink-soft); }
+[data-theme="dark"] .paper-section.dark-band .band-intro a,
+[data-theme="dark"] .paper-section.dark-band .band-note a,
+[data-theme="dark"] .paper-section.dark-band .challenge-card h3 a { color: var(--ink); }
+
+/* ---------- Results table ---------- */
+/* Colours resolve from currentColor so the same rules read correctly on a
+   plain section and on a dark band, in both themes. */
+.table-scroll {
+  margin: 2rem auto 0;
+  max-width: 62rem;
+  overflow-x: auto;
+}
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.result-table caption {
+  caption-side: bottom;
+  padding-top: 1rem;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: left;
+  opacity: 0.74;
+}
+.result-table th,
+.result-table td {
+  padding: 0.72rem 1rem;
+  text-align: right;
+  border-bottom: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+  white-space: nowrap;
+}
+.result-table thead th {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  /* No uppercase/letter-spacing here: these headers carry MathJax, and the
+     transform mangles Greek (beta to B, epsilon to E) and collides superscripts. */
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 0.72;
+  border-bottom-width: 1px;
+  border-color: color-mix(in srgb, currentColor 38%, transparent);
+}
+.result-table tbody th[scope="row"],
+.result-table thead th:first-child {
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.result-table tbody tr:last-child th,
+.result-table tbody tr:last-child td { border-bottom: 0; }
+.result-table sup { font-size: 0.72em; }
+
+/* ---------- Inline schematics (gate matrix, flow diagram) ---------- */
+.schematic-fig svg {
+  width: 100%;
+  height: auto;
+  background: var(--bone-light);
+  border: 1px solid var(--hairline);
+  padding: 1.2rem;
+}
+[data-theme="dark"] .schematic-fig svg {
+  background: rgba(0, 0, 0, 0.16);
+  border-color: var(--hairline-2);
+}
+
+/* ---------- 2x2 classification matrix ---------- */
+.gate text { font-family: var(--mono); }
+.gate-axis { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--ink-muted); }
+/* IBM Plex Mono has no Greek coverage — give the kappa axis label a serif with it */
+.gate-axis-y { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; letter-spacing: 0.04em; fill: var(--ink-soft); }
+.gate-hdr  { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-muted); }
+.gate-name { font-size: 12.5px; fill: var(--ink); }
+.gate-pct  { font-family: var(--serif); font-size: 21px; fill: var(--ink); }
+.gate-cell rect { fill: var(--bone-deep); stroke: var(--hairline); stroke-width: 1; }
+.gate-ok  rect { fill: color-mix(in srgb, var(--accent) 8%, transparent); }
+.gate-off rect { fill: color-mix(in srgb, var(--signal) 14%, transparent); stroke: var(--signal); }
+.gate-off .gate-pct { fill: var(--signal); }
+.gate-bad rect { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+
+/* ---------- Pipeline flow diagram ---------- */
+.flow text { font-family: var(--mono); font-size: 12.5px; fill: var(--ink); }
+.flow-sub { font-size: 10.5px; fill: var(--ink-muted); }
+.flow-edge { font-size: 10.5px; fill: var(--ink-muted); letter-spacing: 0.08em; }
+.flow-eyebrow { font-family: var(--serif); font-size: 17px; fill: var(--accent); }
+.flow-node rect { fill: var(--bone-deep); stroke: var(--hairline); stroke-width: 1; }
+.flow-node-gate rect { fill: color-mix(in srgb, var(--signal) 10%, transparent); stroke: var(--signal); }
+.flow-node-sel  rect { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: var(--accent); }
+.flow-node-drop rect { fill: transparent; stroke: var(--ink-faint); stroke-dasharray: 5 5; }
+.flow-node-out  rect { fill: var(--accent); stroke: var(--accent); }
+.flow-node-out  text { fill: var(--bone-light); }
+[data-theme="dark"] .flow-node-out text { fill: var(--bone-deep); }
+.flow-node-sel .flow-eyebrow { fill: var(--accent); }
+.flow-arrow { stroke: var(--ink-faint); stroke-width: 1.4; fill: none; marker-end: none; }
+.flow-arrow-no { stroke-dasharray: 5 5; }
+
+/* ---------- Hero: singularity loci (research-kappa.html) ---------- */
+.loci-hero .lh-target { transform: translate(210px, 300px); animation: lh-drift 16s ease-in-out infinite; }
+.loci-hero .lh-target-ring { animation: lh-ping 2.6s ease-out infinite; transform-origin: center; }
+@keyframes lh-drift {
+  0%   { transform: translate(200px, 318px); }
+  25%  { transform: translate(330px, 300px); }
+  50%  { transform: translate(468px, 250px); }
+  75%  { transform: translate(560px, 178px); }
+  100% { transform: translate(200px, 318px); }
+}
+@keyframes lh-ping {
+  0%   { r: 5.5; opacity: 0.9; }
+  100% { r: 22;  opacity: 0; }
+}
+
+/* ---------- Hero: branch ambiguity (research-tvsd.html) ---------- */
+/* The physical (outer) root visibly jitters; the spurious inner root does not.
+   That contrast is the paper's result, so it earns the motion. */
+.branch-hero .bh-outer { animation: bh-jitter 1.5s steps(6, end) infinite; }
+.branch-hero .bh-outer-ring { animation: bh-ping 2.4s ease-out infinite; transform-origin: center; }
+.branch-hero .bh-inner { animation: bh-settle 3s ease-in-out infinite; }
+@keyframes bh-jitter {
+  0%   { transform: translate(556px, 168px); }
+  16%  { transform: translate(571px, 157px); }
+  33%  { transform: translate(545px, 180px); }
+  50%  { transform: translate(566px, 176px); }
+  66%  { transform: translate(540px, 160px); }
+  83%  { transform: translate(562px, 163px); }
+  100% { transform: translate(556px, 168px); }
+}
+@keyframes bh-settle {
+  0%, 100% { transform: translate(288px, 232px); }
+  50%      { transform: translate(291px, 234px); }
+}
+@keyframes bh-ping {
+  0%   { r: 6;  opacity: 0.8; }
+  100% { r: 20; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loci-hero .lh-target,
+  .loci-hero .lh-target-ring,
+  .branch-hero .bh-outer,
+  .branch-hero .bh-outer-ring,
+  .branch-hero .bh-inner { animation: none !important; }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 700px) {
+  .research-hero-index .research-hero-title { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+  .result-table th,
+  .result-table td { padding: 0.6rem 0.7rem; font-size: 0.8rem; }
+  .schematic-fig svg { padding: 0.6rem; }
+}
+
+/* ---------- Word-length section labels (research landing) ---------- */
+.section-head-word { grid-template-columns: 8rem 1fr; }
+.section-num-word { white-space: nowrap; }
+@media (max-width: 700px) {
+  .section-head-word { grid-template-columns: 1fr; }
+}
+
+/* ---------- MathJax on dark bands ---------- */
+/* mjx-container is pinned to --ink globally (and !important in dark mode), which
+   is invisible on .dark-band. Inherit the band's own text colour instead — that
+   resolves correctly in both themes, because the band flips surface in dark. */
+.paper-section.dark-band mjx-container,
+.paper-section.dark-band mjx-container *,
+[data-theme="dark"] .paper-section.dark-band mjx-container,
+[data-theme="dark"] .paper-section.dark-band mjx-container * {
+  color: inherit !important;
+}
+
+/* ---------- Tall portrait paper figure (kappa Fig. 3, stacked blocks) ---------- */
+.paper-figure-tall { max-width: 660px; }
+
+/* ---------- dark-band inherited colours in dark mode ---------- */
+/* .paper-section.dark-band sets color:--bone-light and .section-num:--bone-deep.
+   In dark mode both tokens are dark and the band's surface flips to --bone-deep,
+   so anything relying on the inherited colour (the results table, its caption)
+   and the section number render dark-on-dark. Flip them with the surface. */
+[data-theme="dark"] .paper-section.dark-band { color: var(--ink); }
+[data-theme="dark"] .paper-section.dark-band .section-num { color: var(--accent); }
+[data-theme="dark"] .paper-section.dark-band .section-num::before { background: var(--accent); }
+
+/* ---------- Figures placed inside a dark band ---------- */
+/* .paper-figure-img figcaption / .fig-num are coloured for a bone surface; on a
+   dark band they land ink-on-ink. Inherit the band's colour instead. */
+.paper-section.dark-band .paper-figure figcaption,
+.paper-section.dark-band .paper-figure-img figcaption {
+  color: inherit;
+  opacity: 0.82;
+}
+.paper-section.dark-band .paper-figure .fig-num,
+.paper-section.dark-band .paper-figure-img .fig-num {
+  color: var(--signal);
+  opacity: 1;
+}
+
+/* ---------- Legibility of the faintest labels ---------- */
+/* --ink-faint sits at ~2.2:1 on both surfaces, below AA for the small mono
+   labels that carry real metadata (venue, review status, spec keys). */
+.mono-label.dim,
+.research-hero-meta .mono-label.dim { color: var(--ink-muted); }
+.abstract-aside .aside-key { color: var(--ink-muted); }
+
+/* Signal orange on the ink band is only ~3.7:1; use the lighter signal tone
+   that dark mode already defines for this token. */
+.paper-section.dark-band .paper-figure .fig-num,
+.paper-section.dark-band .paper-figure-img .fig-num,
+.paper-section.dark-band .challenge-tag { color: #E08550; }
+.paper-section.dark-band .challenge-tag { border-color: #E08550; }
+[data-theme="dark"] .paper-section.dark-band .paper-figure .fig-num,
+[data-theme="dark"] .paper-section.dark-band .paper-figure-img .fig-num,
+[data-theme="dark"] .paper-section.dark-band .challenge-tag { color: var(--signal); border-color: var(--signal); }
+
+/* ---------- Landing hero sits higher (no meta row above the title) ---------- */
+.research-hero-index {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ============================================
+   JUSTIFIED BODY COPY
+   Reading text is justified across every page. Hyphenation is enabled so
+   justification does not open rivers in the narrow measures (cards, asides).
+   Excluded: mono labels, metadata rows, buttons, numerals and nav, which are
+   set as single-line or tabular elements and must not be stretched.
+   ============================================ */
+main p,
+main li,
+main figcaption,
+main .abstract-prose p,
+main .conclusion-prose p,
+main .contrib-body p,
+main .trade-card-body,
+main .tension-side p,
+main .tension-resolution,
+main .figure-intro,
+main .band-intro,
+main .band-note,
+main .research-hero-standfirst {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Elements that must stay unjustified */
+main .mono-label,
+main .section-num,
+main .aside-key,
+main .aside-val,
+main .abstract-aside p,
+main .research-hero-byline,
+main .research-hero-meta,
+main .eq-num,
+main .fig-num,
+main .challenge-tag,
+main .trade-tag,
+main .cost-lbl,
+main .trade-card-cost,
+main .anim-cap,
+main .btn,
+main .pub-meta,
+main .pub-actions,
+main .pub-walkthrough,
+main .cite-label,
+main .cite-bib,
+main .result-table th,
+main .result-table td,
+main .result-table caption,
+main .card-meta,
+main .card-tag,
+main .research-tab,
+main .research-tab-kicker,
+main .research-tab-title,
+main .cta-actions,
+main .work-filter,
+main .lang-skill,
+main .bar-label,
+main .rec-year,
+main .exp-meta,
+main .edu-meta,
+main .kpi-num,
+main .lr-num,
+main .pr-num {
+  text-align: inherit;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+main .result-table th,
+main .result-table td { text-align: right; }
+main .result-table tbody th[scope="row"],
+main .result-table thead th:first-child { text-align: left; }
+main .result-table caption { text-align: left; }
+
+/* Figure intros and captions are body copy too; override the centred defaults */
+main .paper-section .figure-intro,
+main .paper-section .figure-intro.band-intro,
+main .paper-figure figcaption,
+main .paper-figure-img figcaption,
+main .paper-figure-anim figcaption,
+main .paper-figure-wide figcaption,
+main .research-paper-figure figcaption,
+main .schematic-fig figcaption {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+main .paper-figure .fig-num,
+main .paper-figure-img .fig-num,
+main .paper-figure-anim .fig-num,
+main .research-paper-figure .fig-num,
+main .schematic-fig .fig-num { text-align: left; }

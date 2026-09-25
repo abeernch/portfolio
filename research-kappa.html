@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>&kappa;: a geometry-quality metric beyond GDoP · Research · Abeer Nasir Chaudhry</title>
+ <meta name="description" content="Walkthrough of the kappa metric for closed-form TDoA multilateration: why GDoP misses branch divergence, the two algebraic identities, the closed-form noise sensitivity, and calibration against operational ADS-B data." />
+ <link rel="stylesheet" href="styles.css" />
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
+ <script>
+   (function() {
+     var stored = localStorage.getItem('theme');
+     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+     var theme = stored || (sysDark ? 'dark' : 'light');
+     document.documentElement.setAttribute('data-theme', theme);
+   })();
+ </script>
+ <!-- MathJax for LaTeX equations -->
+ <script>
+ window.MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     processEscapes: true,
+     macros: {
+       kap: '\\kappa_{N}',
+       A: '\\mathbf{A}',
+       B: '\\mathbf{B}',
+       q: '\\mathbf{q}',
+       R: '\\mathbf{R}',
+       J: '\\boldsymbol{J}',
+       Pb: '\\bar{\\mathbf{P}}',
+       z: '\\mathbf{z}',
+       g: '\\mathbf{g}'
+     }
+   },
+   svg: { fontCache: 'global' },
+   chtml: { scale: 1.0 }
+ };
+ </script>
+ <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="research-page">
+
+<!-- ============== HEADER ============== -->
+<header class="site-header">
+ <nav class="nav" aria-label="Primary">
+ <a href="index.html" class="brand">
+ <span class="glyph">A</span>
+ <span>Abeer Nasir Chaudhry</span>
+ </a>
+ <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+ <div class="nav-links" id="navLinks">
+ <a href="index.html#work">Work</a>
+ <a href="learning.html">Learning Lab</a>
+ <a href="research.html" class="active">Research</a>
+ <a href="strava.html">Strava</a>
+ <a href="photography.html">Photography</a>
+ <a href="index.html#contact">Contact</a>
+ </div>
+ <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+ </button>
+ </nav>
+</header>
+
+<main>
+
+
+<!-- ============== HERO ============== -->
+<section class="research-hero">
+ <div class="research-hero-inner">
+ <div class="research-hero-meta">
+ <span class="mono-label">arXiv:2606.14372 · June 2026</span>
+ <span class="mono-label dim">Under review · IEEE TAES</span>
+ </div>
+ <h1 class="research-hero-title">
+ <em>&kappa;:</em> a geometry-quality metric complementary to GDoP for closed-form TDoA multilateration
+ </h1>
+ <p class="research-hero-byline">
+ <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>
+ <span class="sep">·</span>
+ <span>Salman&nbsp;Liaquat</span>
+ <span class="sep">·</span>
+ <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
+ </p>
+ <div class="research-hero-actions">
+ <a class="btn btn-primary" href="https://arxiv.org/abs/2606.14372" target="_blank" rel="noopener">Read on arXiv</a>
+ <a class="btn btn-ghost" href="research.html">All research</a>
+ </div>
+ </div>
+
+ <!-- Two singularity loci around a sensor triad; a target drifts across both -->
+ <svg class="research-hero-bg loci-hero" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <radialGradient id="lociFade" cx="0.5" cy="0.5" r="0.62">
+    <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.16"/>
+    <stop offset="60%" stop-color="#1E3A5F" stop-opacity="0.05"/>
+    <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
+   </radialGradient>
+  </defs>
+  <circle cx="400" cy="250" r="240" fill="url(#lociFade)"/>
+
+  <!-- det J = 0 : branch merge -->
+  <g class="lh-jacobian" fill="none" stroke="#4A6E8F" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.72">
+   <path d="M120 250 H680"/>
+   <path d="M400 250 C 300 140, 240 70, 205 20"/>
+   <path d="M400 250 C 500 140, 560 70, 595 20"/>
+   <path d="M400 250 C 300 360, 240 430, 205 480"/>
+   <path d="M400 250 C 500 360, 560 430, 595 480"/>
+  </g>
+
+  <!-- kappa = 0 : branch divergence -->
+  <g class="lh-kappa" fill="none" stroke="#B8531C" stroke-width="1.7" opacity="0.85">
+   <path d="M150 140 C 280 205, 520 205, 650 140"/>
+   <path d="M150 360 C 280 295, 520 295, 650 360"/>
+   <ellipse cx="400" cy="250" rx="118" ry="64"/>
+  </g>
+
+  <!-- sensors -->
+  <g class="lh-sensors" fill="#161614">
+   <path d="M340 262 l11 -19 l11 19 z"/>
+   <path d="M438 262 l11 -19 l11 19 z"/>
+   <path d="M389 186 l11 -19 l11 19 z"/>
+  </g>
+
+  <!-- drifting target -->
+  <g class="lh-target">
+   <circle r="5.5" fill="#B8531C"/>
+   <circle class="lh-target-ring" r="5.5" fill="none" stroke="#B8531C" stroke-width="1.2"/>
+  </g>
+ </svg>
+</section>
+
+<!-- ============== 01 ABSTRACT ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">01</span>
+ <h2 class="section-title">Abstract</h2>
+ </div>
+ <div class="abstract-grid">
+ <div class="abstract-prose">
+ <p class="lead">
+ A closed-form TDoA solver can fail in a manner that GDoP, the standard measure of localization geometry, does not detect.
+ </p>
+ <p>
+ Closed-form multilateration eliminates the square roots in the range-difference equations by squaring. The result is a quadratic in a single unknown, the range to the reference sensor. The target position follows from its roots. The leading coefficient of that quadratic is denoted $\kap$. As $\kap$ approaches zero the quadratic degenerates towards a linear equation and one root diverges. The root selected by the solver is then governed by timing noise rather than by the geometry.
+ </p>
+ <p>
+ GDoP measures a different condition. It diverges when the measurement Jacobian loses rank, which is a property of the sensor positions relative to the target. The two conditions describe different curves in space. The central empirical result of the paper is that they are <strong>non-trivially disjoint</strong>. Across a 1.44&nbsp;million-point atlas of geometries, 4.4&nbsp;% of the space is flagged by exactly one of the two diagnostics.
+ </p>
+ <p>
+ The contribution is to render that observation deployable. The paper gives a general $N$-dimensional definition of $\kap$ and two algebraic identities relating it to the Jacobian. It derives a closed-form noise sensitivity $\sigma_\kappa$, from which a threshold follows analytically, and calibrates the result against operational ADS-B data.
+ </p>
+ </div>
+ <aside class="abstract-aside">
+ <div class="aside-row"><span class="aside-key">Field</span><span class="aside-val">Statistical signal processing · Passive geolocation</span></div>
+ <div class="aside-row"><span class="aside-key">Method</span><span class="aside-val">Algebraic identities · CRLB-linked delta method · Monte Carlo</span></div>
+ <div class="aside-row"><span class="aside-key">Atlas</span><span class="aside-val">1.44 × 10<sup>6</sup> dimensionless geometries</span></div>
+ <div class="aside-row"><span class="aside-key">Field data</span><span class="aside-val">ADS-B-paired captures, four-node array</span></div>
+ <div class="aside-row last"><span class="aside-key">Status</span><span class="aside-val">Preprint · under review at IEEE TAES</span></div>
+ </aside>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 02 WHY GDOP IS NOT ENOUGH ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">02</span>
+ <h2 class="section-title">Background and motivation</h2>
+ </div>
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-tag">Motivation</div>
+ <h3>Closed-form solvers in deployed systems</h3>
+ <p>An algebraic solver returns a result in bounded time, requires no initial estimate, and cannot diverge or stall. These properties are why wide-area multilateration deployments adopt them in preference to an iterative Gauss-Newton scheme. The cost is that the algebra introduces failure modes not present in the underlying physics.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Failure mode</div>
+ <h3>Degeneracy introduced by the elimination</h3>
+ <p>Eliminating the square roots produces a quadratic whose leading coefficient depends on the geometry and the measured range differences. Where that coefficient vanishes the polynomial structure degenerates and one branch diverges, irrespective of how well conditioned the underlying estimation problem is.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Existing metric</div>
+ <h3>Rank deficiency of the Jacobian</h3>
+ <p>GDoP is the trace-CRLB noise amplification factor. It diverges where the line-of-sight difference vectors become linearly dependent, for example along sensor-pair baselines. This is a distinct condition, and a distinct curve in target space, from the one described above.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Prior work</div>
+ <h3>Prior treatment in the literature</h3>
+ <p>The 2D indicator was reported as a solvability condition, and the algebraic geometry of the two loci was classified in earlier work. Neither formulated it as a runtime metric with an associated noise model, which is a prerequisite for using it as a gate.</p>
+ </article>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 03 WHERE KAPPA COMES FROM ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">03</span>
+ <h2 class="section-title">Derivation of the metric</h2>
+ </div>
+ <p class="figure-intro">
+ With $N+1$ synchronized sensors in $\mathbb{R}^N$, squaring and differencing the range equations leaves a linear system in the target position $\q$ and one extra unknown, $K := \|\q\|$. Solving it in a canonical frame gives an affine line through solver-state space.
+ </p>
+ <p>
+ Every candidate position lies on that line: $\q' = \A + K\B$. The true position must also satisfy $K = \|\q'\|$, so the solution is where the line meets the cone of radius $K$. Substituting one into the other gives a quadratic in $K$, and its leading coefficient is $\|\B\|^2 - 1$.
+ </p>
+  <p>
+ The coefficient is useful in practice because it depends only on the sensor geometry and the measured range differences, not on $K$ itself. It can therefore be evaluated before the quadratic is solved. It is also already available, since $\B$ is produced by the linear solve the algorithm already performs, so the diagnostic costs a single dot product.
+ </p>
+ <p>
+ When $\kap$ reaches zero the quadratic term vanishes and the equation becomes linear. One root diverges. Near that limit the two roots separate rapidly under small perturbations of the timing measurements, which is how a modest timing error produces a large position error. Expressing the coefficient in vector form also makes the dimension generic. Three sensors in the plane recover the known 2D indicator, and four sensors in space give $\kap = B_1^2 + B_2^2 + B_3^2 - 1$.
+ </p>
+ </div>
+</section>
+
+<!-- ============== 04 EQUATIONS ============== -->
+<section class="paper-section equation-band">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">04</span>
+ <h2 class="section-title">Principal results</h2>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[1]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\kap K^2 \;+\; 2(\A\cdot\B)\,K \;+\; \|\A\|^2 \;=\; 0, \qquad \kap \;:=\; \|\B\|^2 - 1$$
+   </div>
+   <p class="eq-caption">The <strong>K-quadratic</strong> and the definition of the metric. Expressing it with the vector $\B$ rather than its 2D components makes the generalization to arbitrary $N$ immediate. Three sensors in the plane recover the known 2D indicator, and four sensors in space give $\kap = B_1^2 + B_2^2 + B_3^2 - 1$. Both $\A$ and $\B$ are produced by the linear solve the algorithm already performs, so $\kap$ costs one dot product at runtime.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[2]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\det \J' \;=\; (-1)^{N+1}\,\frac{\det \Pb}{2K^2 \prod_i r_i}\,\bigl(\kap K^2 - \|\A\|^2\bigr)$$
+   </div>
+   <p class="eq-caption">The <strong>Jacobian factorization</strong>. It factors into a sensor-placement term $\det \Pb$, fixed once the array is built, and a target-dependent term in the solver-state coordinates. Array design and coverage analysis therefore separate, so a deployment can evaluate its geometry once and subsequently map the operational airspace without repeating that step.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[3]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\Delta_N \;:=\; (\A\cdot\B)^2 - \kap\|\A\|^2 \;=\; \frac{\bigl(\kap K^2 - \|\A\|^2\bigr)^2}{4K^2}$$
+   </div>
+   <p class="eq-caption">The <strong>discriminant identity</strong>. The discriminant of the quadratic vanishes precisely where the Jacobian determinant does, so branch <em>merge</em> and Jacobian singularity are algebraically the same event. This isolates branch <em>divergence</em>, at $\kap = 0$, as the separate failure mode. Verified numerically to a maximum relative residual of $2.2\times 10^{-13}$ across the atlas, with a median of $3.5\times 10^{-17}$, at the floating-point floor.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[4]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\nabla_{\!\R}\,\kap \;=\; -2\,\Pb^{-\mathsf{T}}\B \qquad\Longrightarrow\qquad \varepsilon^{\text{pred}} \;=\; 3\cdot\operatorname{median}\bigl(\sigma_\kappa\bigr)$$
+   </div>
+   <p class="eq-caption">The <strong>noise sensitivity</strong>, and the gate it buys. Propagating Gaussian ToA noise through that gradient gives a closed-form $\sigma_\kappa$ for any target and geometry. Monte Carlo over 200 random configurations validates it to a median relative error of 2.0&nbsp;%, with $p_{95} = 5.8\,\%$ and a maximum of 10.2&nbsp;%. A three-sigma rule converts this into a threshold: flag any sample whose $|\kap|$ is statistically indistinguishable from zero.</p>
+  </div>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 05 TWO SINGULARITIES ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">05</span>
+ <h2 class="section-title">Singularity structure</h2>
+ </div>
+ <p class="figure-intro">
+ Branch divergence and branch merge lie on different curves. Overlaid on the same target plane, the separation is directly observable.
+ </p>
+
+ <figure class="paper-figure paper-figure-img paper-figure-tall">
+  <img src="assets/research/kappa/fig03-loci.png" loading="lazy" alt="Eight contour panels. The top block shows log base 10 of absolute kappa over the dimensionless target plane for four sensor geometries; the bottom block shows log base 10 of GDoP for the same four. Both carry the kappa equals zero locus in red solid and the Jacobian singular locus in blue dashed, with sensors as black triangles." />
+  <figcaption>
+   <span class="fig-num">Fig. 3</span>
+   Reproduced from the paper. Top: $\log_{10}|\kap|$. Bottom: $\log_{10}\tilde{G}$, the dimensionless GDoP, over the same four geometries, comprising the three deployment subsystems and one generic contrast. Red solid marks $\kap = 0$; blue dashed marks $\det\J = 0$; black triangles denote sensors. The low-value regions in the two rows do not coincide.
+  </figcaption>
+ </figure>
+
+ <p>
+ The two loci intersect only on a codimension-two set, where $\kap = 0$ and $\|\A\|^2 = 0$ hold simultaneously. Elsewhere they are separate curves, and a target may lie on one while remaining well clear of the other. This is the basis for reporting both quantities, and it yields a four-way classification rather than a single pass/fail gate.
+ </p>
+
+ <figure class="paper-figure schematic-fig">
+  <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two by two matrix classifying samples by whether kappa and GDoP are acceptable">
+   <g class="gate">
+    <text class="gate-axis" x="280" y="20" text-anchor="middle">GDoP</text>
+    <text class="gate-hdr" x="210" y="52" text-anchor="middle">acceptable</text>
+    <text class="gate-hdr" x="410" y="52" text-anchor="middle">bad</text>
+    <text class="gate-axis gate-axis-y" x="-170" y="18" transform="rotate(-90)" text-anchor="middle">&#954;</text>
+    <text class="gate-hdr" x="96" y="118" text-anchor="end">acceptable</text>
+    <text class="gate-hdr" x="96" y="228" text-anchor="end">bad</text>
+
+    <g class="gate-cell gate-ok">
+     <rect x="112" y="68" width="196" height="96" rx="2"/>
+     <text class="gate-name" x="210" y="106" text-anchor="middle">Well conditioned</text>
+     <text class="gate-pct" x="210" y="138" text-anchor="middle">93.0%</text>
+    </g>
+    <g class="gate-cell gate-off">
+     <rect x="312" y="68" width="196" height="96" rx="2"/>
+     <text class="gate-name" x="410" y="106" text-anchor="middle">Branch merge</text>
+     <text class="gate-pct" x="410" y="138" text-anchor="middle">2.4%</text>
+    </g>
+    <g class="gate-cell gate-off">
+     <rect x="112" y="168" width="196" height="96" rx="2"/>
+     <text class="gate-name" x="210" y="206" text-anchor="middle">Branch divergence</text>
+     <text class="gate-pct" x="210" y="238" text-anchor="middle">2.0%</text>
+    </g>
+    <g class="gate-cell gate-bad">
+     <rect x="312" y="168" width="196" height="96" rx="2"/>
+     <text class="gate-name" x="410" y="206" text-anchor="middle">Doubly singular</text>
+     <text class="gate-pct" x="410" y="238" text-anchor="middle">2.6%</text>
+    </g>
+   </g>
+  </svg>
+  <figcaption>
+   <span class="fig-num">Classification</span>
+   Atlas points at matched 5&nbsp;% thresholds. The two off-diagonal cells, together 4.4&nbsp;% of the space, are the samples a single-metric gate would mishandle: detected by one diagnostic and passed by the other.
+  </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== 06 HOW DISJOINT ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">06</span>
+ <h2 class="section-title">Empirical relationship with GDoP</h2>
+ </div>
+ <p class="figure-intro">
+ The four-geometry comparison is illustrative; the atlas quantifies it, over $20\times20$ array shapes crossed with $60\times60$ target positions, totalling 1.44 million points.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+  <img src="assets/research/kappa/fig04-correlation.png" loading="lazy" alt="Joint log-count density of log kappa against log GDoP, and a histogram of per-geometry Pearson correlation with median minus 0.65" />
+  <figcaption>
+   <span class="fig-num">Fig. 4</span>
+   Reproduced from the paper. Left: the joint density of $(\log_{10}|\kap|, \log_{10}\tilde{G})$ over the full atlas, broad in both directions rather than collapsed onto a line. Right: per-geometry Pearson correlation across the $(\beta,\gamma)$ grid, spanning $[-0.78, -0.52]$ with a median of $-0.65$.
+  </figcaption>
+ </figure>
+
+ <p>
+ The correlation of $-0.65$ is the substantive result. It is not zero, since poor geometry tends to be poor in both senses simultaneously, but it does not approach $-1$, which would be required before one metric could substitute for the other. The interquartile range is narrow, $[-0.69, -0.61]$, indicating a stable property of the geometry space rather than an artefact of a small number of array shapes.
+ </p>
+ <p>
+ The radial sweeps in the paper give a concrete instance: on one deployment subsystem a sharp $\kap$ dip occurs at approximately twice the baseline distance, at a bearing where GDoP remains moderate. A target at that location would be reported as well conditioned by a GDoP-only gate, and its position estimate would be in error.
+ </p>
+ </div>
+</section>
+
+<!-- ============== 07 ADS-B DEPLOYMENT ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">07</span>
+ <h2 class="section-title">Case study: operational four-node array</h2>
+ </div>
+ <p class="figure-intro band-intro">
+ Four receivers at altitudes of 510 to 608&nbsp;m over a horizontal baseline of order 30&nbsp;km, an aspect ratio of approximately 1:300. This near-coplanar geometry conditions the 3D solver poorly in the vertical, so the deployment operates three two-dimensional three-sensor subsystems and takes altitude from the ADS-B broadcast.
+ </p>
+
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-tag">Noise estimation</div>
+ <h3>Timing noise from ADS-B captures</h3>
+ <p>Nine ADS-B-truth-paired over-the-air captures of Mode-S transponders give per-pair standard deviations of 286, 285 and 277&nbsp;ns. Pooling by cluster bootstrap yields $\sigma_t = 283$&nbsp;ns with a 95&nbsp;% interval of [278.3, 284.5]&nbsp;ns. The close agreement across pairs indicates a property of the timestamping infrastructure rather than of any individual aircraft.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Threshold calibration</div>
+ <h3>Calibration ratio between the thresholds</h3>
+ <p>The algebraic threshold $\varepsilon^{\text{pred}}$ and the threshold required to hold 5&nbsp;km accuracy at 95&nbsp;% reliability differ by a factor $\eta \approx 7$. That factor holds to within 17&nbsp;% across three subsystems of markedly different shape. It serves the same role for the $\kap$ layer that $\mathrm{CEP}_{50} \approx 0.75\,c\,\sigma_t\,\tilde{G}$ serves for GDoP.</p>
+ </article>
+ </div>
+
+ <div class="table-scroll">
+ <table class="result-table">
+  <caption>Per-subsystem geometry and thresholds at the measured $\sigma_t = 283$&nbsp;ns. Predicted values come from the three-sigma rule; measured values from Monte Carlo over twelve trajectories within 80&nbsp;km of the array centroid, five noise realizations each.</caption>
+  <thead>
+   <tr>
+    <th scope="col">Subsystem</th>
+    <th scope="col">$\beta$</th>
+    <th scope="col">$\gamma$</th>
+    <th scope="col">$\varepsilon^{\text{pred}}$</th>
+    <th scope="col">$\varepsilon^{\text{meas}}$</th>
+    <th scope="col">$\eta$</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr><th scope="row">A</th><td>&minus;0.16</td><td>0.98</td><td>4.38 &times; 10<sup>&minus;2</sup></td><td>3.16 &times; 10<sup>&minus;1</sup></td><td>7.2</td></tr>
+   <tr><th scope="row">B</th><td>&minus;1.31</td><td>&minus;0.62</td><td>8.57 &times; 10<sup>&minus;2</sup></td><td>5.62 &times; 10<sup>&minus;1</sup></td><td>6.6</td></tr>
+   <tr><th scope="row">C</th><td>&minus;0.41</td><td>1.40</td><td>4.06 &times; 10<sup>&minus;2</sup></td><td>3.16 &times; 10<sup>&minus;1</sup></td><td>7.8</td></tr>
+  </tbody>
+ </table>
+ </div>
+
+ <p class="band-note">
+ Subsystem B has the most extreme shape of the three, $|\beta| &gt; 1$, and both theory and Monte Carlo rank it as the most restrictive. The practical result is that the closed form recovers this ordering without recourse to simulation.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+  <img src="assets/research/kappa/fig07-error-vs-kappa.png" loading="lazy" alt="Localization error against absolute kappa for three subsystems, showing an L-shaped envelope that explodes as kappa approaches zero" />
+  <figcaption>
+   <span class="fig-num">Fig. 7</span>
+   Reproduced from the paper. Localization error against $|\kap|$ for each subsystem. Red dashed is the 5&nbsp;km operational tolerance; green dashed is the measured threshold at 95&nbsp;% reliability. The L-shape is characteristic: error is well behaved across three decades of $|\kap|$ and then increases by one to two orders of magnitude as the leading coefficient approaches zero.
+  </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== 08 CONCLUSIONS ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">08</span>
+ <h2 class="section-title">Conclusions and limitations</h2>
+ </div>
+ <div class="conclusion-prose">
+ <p class="lead">
+ The practical output is a second gate, negligible in computational cost, that detects a class of failure the existing gate does not address.
+ </p>
+ <ol class="conclusion-list">
+  <li><strong>A metric, not just a locus.</strong> Earlier work identified where the closed form degenerates. Defining $\kap$ in solver-state coordinates and deriving its noise sensitivity yields a quantity that can be thresholded at runtime, in any dimension.</li>
+  <li><strong>Two identities that tie it down.</strong> The Jacobian factorization separates array design from target coverage; the discriminant identity establishes that branch merge and Jacobian singularity are the same condition, which leaves branch divergence as an independent failure mode.</li>
+  <li><strong>Gate on both, report the quadrant.</strong> $\kap$ addresses the algebraic conditioning of the solver; GDoP addresses the position error budget. Reporting which of the four cells a sample falls into is strictly more informative than either gate alone, and the off-diagonal cells account for 4.4&nbsp;% of the space.</li>
+  <li><strong>The bridge is deployment-specific.</strong> $\eta \approx 7$ converts the algebraic threshold into an operational one for this array at this noise level. The constant is stable across subsystems, but it is a property of the deployment, and a new site requires its own calibration.</li>
+ </ol>
+ <p>
+ The limitations are as follows. The derivation assumes time-synchronized receivers, line-of-sight propagation, and independent zero-mean Gaussian noise on each time of arrival; correlated or heavy-tailed timing errors invalidate the delta-method variance. $\sigma_\kappa$ is a first-order approximation and is therefore least reliable in the near-degenerate regime it is used to detect, which is why the three-sigma rule is conservative and why $\eta$ is measured rather than derived. Sensor positions are taken as fixed and known. Unsynchronized arrays, non-line-of-sight conditions, and hybrid TDoA/FDoA measurements are identified as future work.
+ </p>
+ <p>
+ The same leading coefficient governs which of the two roots is physical. Branch selection for a minimal three-receiver array, without recourse to a fourth sensor, is the subject of <a class="pub-walkthrough" href="research-tvsd.html">the companion paper</a>.
+ </p>
+
+ <div class="cite-block">
+  <div class="cite-label">Cite as</div>
+  <pre class="cite-bib">A. N. Chaudhry, S. Liaquat, and H. S. Mir, "&kappa;: A Geometry-Quality Metric
+Complementary to GDoP for Closed-Form TDoA Multilateration," <em>arXiv preprint</em>
+arXiv:2606.14372, Jun. 2026. Under review, IEEE Transactions on Aerospace and
+Electronic Systems.</pre>
+ </div>
+ </div>
+ </div>
+</section>
+<!-- ============== RESEARCH RAIL ============== -->
+<section class="research-tabs-shell" id="research-index">
+ <div class="container">
+  <div class="research-tabs-intro">
+  <span class="section-num">Index</span>
+  <h2 class="section-title">Related work</h2>
+ </div>
+  <nav class="research-tabs" aria-label="Research index">
+   <a class="research-tab" href="research.html">
+    <span class="research-tab-kicker">Overview</span>
+    <span class="research-tab-title">All research</span>
+   </a>
+   <a class="research-tab" href="research-fda.html">
+    <span class="research-tab-kicker">IEEE TAES · 2023</span>
+    <span class="research-tab-title">FDA target motion</span>
+   </a>
+   <a class="research-tab is-active" href="research-kappa.html" aria-current="page">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">κ beyond GDoP</span>
+   </a>
+   <a class="research-tab" href="research-tvsd.html">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">TVSD branch selection</span>
+   </a>
+   <a class="research-tab" href="research-thesis.html">
+    <span class="research-tab-kicker">MS thesis · AUS</span>
+    <span class="research-tab-title">FDA extensions</span>
+   </a>
+  </nav>
+ </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section class="cta-strip">
+ <div class="container">
+ <div class="cta-content">
+ <div class="cta-actions">
+ <a class="btn btn-primary" href="research.html">← All research</a>
+ <a class="btn btn-ghost" href="index.html">Portfolio home</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+ <div class="container">
+ <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
+ <a class="footer-top" href="index.html">← Back to portfolio</a>
+ </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Effect of Target Motion on ETB for the FDA · Research · Abeer Nasir Chaudhry</title>
+ <meta name="description" content="A walkthrough of Abeer Nasir Chaudhry's IEEE TAES paper on the Frequency Diverse Array and Equivalent Transmit Beamforming under target motion: geometry, equations, beampattern dynamics, and design trade-offs." />
+ <link rel="stylesheet" href="styles.css" />
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
+ <script>
+   (function() {
+     var stored = localStorage.getItem('theme');
+     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+     var theme = stored || (sysDark ? 'dark' : 'light');
+     document.documentElement.setAttribute('data-theme', theme);
+   })();
+ </script>
+ <!-- MathJax for LaTeX equations -->
+ <script>
+ window.MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     processEscapes: true,
+     macros: {
+       AF: '\\mathrm{AF}',
+       T3dB: 'T_{3\\mathrm{dB}}'
+     }
+   },
+   svg: { fontCache: 'global' },
+   chtml: { scale: 1.0 }
+ };
+ </script>
+ <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="research-page">
+
+<!-- ============== HEADER ============== -->
+<header class="site-header">
+ <nav class="nav" aria-label="Primary">
+ <a href="index.html" class="brand">
+ <span class="glyph">A</span>
+ <span>Abeer Nasir Chaudhry</span>
+ </a>
+ <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+ <div class="nav-links" id="navLinks">
+ <a href="index.html#work">Work</a>
+ <a href="learning.html">Learning Lab</a>
+ <a href="research.html" class="active">Research</a>
+ <a href="strava.html">Strava</a>
+ <a href="photography.html">Photography</a>
+ <a href="index.html#contact">Contact</a>
+ </div>
+ <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+ </button>
+ </nav>
+</header>
+
+<main>
+
+<section class="research-hero">
+ <div class="research-hero-inner">
+ <div class="research-hero-meta">
+ <span class="mono-label">IEEE TAES · Vol. 59 · No. 6 · 2023</span>
+ <span class="mono-label dim">DOI 10.1109/TAES.2023.3282192</span>
+ </div>
+ <h1 class="research-hero-title">
+ <em>Effect of Target Motion</em> on Equivalent Transmit Beamforming for the Frequency Diverse Array
+ </h1>
+ <p class="research-hero-byline">
+ <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>
+ <span class="sep">·</span>
+ <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
+ <span class="sep">·</span>
+ <span>Kainam&nbsp;Thomas&nbsp;Wong</span>
+ </p>
+ <div class="research-hero-actions">
+ <a class="btn btn-primary" href="https://doi.org/10.1109/TAES.2023.3282192" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+ <a class="btn btn-ghost" href="research.html">All research</a>
+ </div>
+ </div>
+ <!-- Animated beampattern visualization in the hero corner -->
+ <svg class="research-hero-bg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <radialGradient id="beamGrad" cx="0.5" cy="0.5" r="0.6">
+ <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.18"/>
+ <stop offset="55%" stop-color="#1E3A5F" stop-opacity="0.06"/>
+ <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="lobe" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#B8531C" stop-opacity="0.0"/>
+ <stop offset="40%" stop-color="#B8531C" stop-opacity="0.55"/>
+ <stop offset="50%" stop-color="#B8531C" stop-opacity="0.85"/>
+ <stop offset="60%" stop-color="#B8531C" stop-opacity="0.55"/>
+ <stop offset="100%" stop-color="#B8531C" stop-opacity="0.0"/>
+ </linearGradient>
+ <linearGradient id="rangeSweep" x1="0" y1="0" x2="1" y2="0">
+ <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0"/>
+ <stop offset="50%" stop-color="#1E3A5F" stop-opacity="0.22"/>
+ <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
+ </linearGradient>
+ <filter id="rhSoft" x="-10%" y="-10%" width="120%" height="120%">
+ <feGaussianBlur stdDeviation="1.6"/>
+ </filter>
+ <filter id="rhSofter" x="-20%" y="-20%" width="140%" height="140%">
+ <feGaussianBlur stdDeviation="3.2"/>
+ </filter>
+ </defs>
+
+ <!-- grid -->
+ <g stroke="rgba(22,22,20,0.06)" stroke-width="0.5">
+ <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+ <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+ </g>
+
+ <!-- soft glow background -->
+ <rect width="800" height="500" fill="url(#beamGrad)"/>
+
+ <!-- range sweep: vertical bar drifting across, simulating range-bin scan -->
+ <g class="rh-rangesweep" filter="url(#rhSofter)">
+ <rect x="-160" y="0" width="160" height="500" fill="url(#rangeSweep)"/>
+ </g>
+
+ <!-- concentric range rings emanating from array origin -->
+ <g class="rh-rings" stroke="#1E3A5F" fill="none" stroke-width="0.6" opacity="0.18">
+ <circle cx="80" cy="250" r="60"/>
+ <circle cx="80" cy="250" r="60"/>
+ <circle cx="80" cy="250" r="60"/>
+ </g>
+
+ <!-- array axis (left edge) with elements -->
+ <g transform="translate(80 250)">
+ <line x1="0" y1="-90" x2="0" y2="90" stroke="rgba(22,22,20,0.18)" stroke-width="0.8" stroke-dasharray="2 4"/>
+ <g class="rh-elements" fill="#1E3A5F">
+ <circle cx="0" cy="-72" r="2.4"/>
+ <circle cx="0" cy="-48" r="2.4"/>
+ <circle cx="0" cy="-24" r="2.4"/>
+ <circle cx="0" cy="0" r="2.4"/>
+ <circle cx="0" cy="24" r="2.4"/>
+ <circle cx="0" cy="48" r="2.4"/>
+ <circle cx="0" cy="72" r="2.4"/>
+ </g>
+ </g>
+
+ <!-- ETB main beam (diagonal stripe) and sidelobes; slowly steers in angle -->
+ <g class="rh-beam" transform="translate(400 250)" filter="url(#rhSoft)">
+ <g class="rh-beam-rot">
+ <rect x="-500" y="-4" width="1000" height="8" fill="url(#lobe)" rx="4"/>
+ <rect x="-500" y="-24" width="1000" height="3" fill="url(#lobe)" opacity="0.35" rx="1.5"/>
+ <rect x="-500" y="21" width="1000" height="3" fill="url(#lobe)" opacity="0.35" rx="1.5"/>
+ <rect x="-500" y="-46" width="1000" height="2" fill="url(#lobe)" opacity="0.18" rx="1"/>
+ <rect x="-500" y="44" width="1000" height="2" fill="url(#lobe)" opacity="0.18" rx="1"/>
+ </g>
+ </g>
+
+ <!-- target marker; pulses as the beam acquires it -->
+ <g class="rh-target" transform="translate(440 230)">
+ <circle class="rh-target-ping" r="7" fill="none" stroke="#B8531C" stroke-width="1"/>
+ <circle r="14" fill="none" stroke="#B8531C" stroke-width="1" opacity="0.4"/>
+ <circle r="7" fill="none" stroke="#B8531C" stroke-width="1.2"/>
+ <path d="M-12 0 H-4 M4 0 H12 M0 -12 V-4 M0 4 V12" stroke="#B8531C" stroke-width="1.2" stroke-linecap="round"/>
+ </g>
+ </svg>
+</section>
+
+
+<!-- ============== ABSTRACT ============== -->
+<section id="abstract" class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">01</span>
+ <h2 class="section-title">Abstract</h2>
+ </div>
+ <div class="abstract-grid">
+ <div class="abstract-prose">
+ <p class="lead">
+ A traditional phased array can steer a beam <em>in a direction</em>, but it cannot
+ discriminate between a target sitting at <strong>50 km</strong> and one at <strong>150 km</strong>
+ along that same bearing. Both fall inside the beam.
+ </p>
+ <p>
+ The <strong>Frequency Diverse Array</strong> (FDA), paired with a receiver scheme called
+ <strong>Equivalent Transmit Beamforming</strong> (ETB), changes that. By emitting a slightly
+ different frequency from each antenna element, the array carves out a beam that is selective
+ in <em>both range and angle</em>, a spotlight, not a searchlight.
+ </p>
+ <p>
+ The catch: the foundational ETB literature assumed the target was <em>standing still</em>.
+ In real radar, targets move, sometimes at <strong>1 km/s or faster</strong>. This paper
+ extends the theory to the moving-target case and derives the time-varying array factor
+ analytically. Within <strong>500&nbsp;µs</strong> a fast target can drift from the mainbeam
+ peak into a null.
+ </p>
+ </div>
+ <aside class="abstract-aside">
+ <div class="aside-row">
+ <span class="aside-key">Field</span>
+ <span class="aside-val">Statistical signal processing · Radar</span>
+ </div>
+ <div class="aside-row">
+ <span class="aside-key">Method</span>
+ <span class="aside-val">Closed-form derivation · Beampattern analysis · Numerical study</span>
+ </div>
+ <div class="aside-row">
+ <span class="aside-key">Outcome</span>
+ <span class="aside-val">Generalized ETB array factor · T<sub>3dB</sub> design metric · Trade-off curves</span>
+ </div>
+ <div class="aside-row">
+ <span class="aside-key">Applications</span>
+ <span class="aside-val">Range-selective surveillance · Decoy nulling · Threshold-crossing alerts</span>
+ </div>
+ <div class="aside-row last">
+ <span class="aside-key">Funding</span>
+ <span class="aside-val">AUS Grant FRG21-M-E80 · NSFC #62071018</span>
+ </div>
+ </aside>
+ </div>
+ </div>
+</section>
+
+<!-- ============== PROBLEM CONTEXT ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">02</span>
+ <h2 class="section-title">Motivation</h2>
+ </div>
+ <div class="problem-grid">
+ <article class="problem-card">
+ <span class="problem-num">01</span>
+ <h3>Reduce the radar's compute load</h3>
+ <p>Instead of processing every range bin out to the horizon, the radar can scan only the subranges that are tactically interesting, saving cycles for tracking and discrimination.</p>
+ </article>
+ <article class="problem-card">
+ <span class="problem-num">02</span>
+ <h3>Detect threshold crossings</h3>
+ <p>Early-warning systems need to know when a target crosses a specific range line. A spotlight on that line, not the whole bearing, gives a cleaner trigger with fewer false positives.</p>
+ </article>
+ <article class="problem-card">
+ <span class="problem-num">03</span>
+ <h3>Null passive jammers</h3>
+ <p>Ship-towed radar decoys and chaff sit at known offsets from the protected platform. A beampattern that nulls a specific subrange, not just a direction, can suppress them without losing the main target.</p>
+ </article>
+ </div>
+ </div>
+</section>
+
+<!-- ============== ARCHITECTURE FIGURE ============== -->
+<section class="paper-section">
+ <div class="container">
+ <div class="section-head">
+ <span class="section-num">03</span>
+ <h2 class="section-title">System geometry</h2>
+ </div>
+ <p class="figure-intro">
+ The transmitter is a uniform linear array of $M$ antennas with spacing $d$, each emitting a tone at $f_m = f_0 + (m-1)\Delta_f$. The receiver collocates with element 1 and separates the $M$ echoes by frequency, weighting and summing them to form the ETB output. The target sits at polar coordinates $(R_1, \theta_1)$ and moves with velocity $\mathbf{v}$ at heading $\theta_v$.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+ <img src="assets/research/fda/fig01-geometry.png" loading="lazy" alt="Fig 1: Spatial geometry of FDA transmission and ETB reception" />
+ <figcaption>
+ <span class="fig-num">Fig. 1</span>
+ Spatial geometry of FDA transmission and ETB reception, reproduced from the paper. The receive antenna is collocated with the $m=1$ transmit element. With $\|\mathbf{v}\| \neq 0$ the round-trip phase becomes time-dependent, and the array factor inherits that time dependence.
+ </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== KEY EQUATIONS ============== -->
+<section class="paper-section equation-band">
+ <div class="container">
+ <div class="section-head">
+ <span class="section-num">04</span>
+ <h2 class="section-title">Principal results</h2>
+ </div>
+
+ <div class="eq-block">
+ <div class="eq-num">[1]</div>
+ <div class="eq-body">
+ <div class="eq-display">
+ $$\AF^{(\mathbf{w})}(R, \theta; t) \;=\; \sum_{m=1}^{M} w_m^{*} \, e^{\, j \Delta_m^{(\phi)}(t)}$$
+ </div>
+ <p class="eq-caption">
+ The <strong>generalized ETB array factor</strong>. The original work by Xu&nbsp;et&nbsp;al. (2019) stopped at the stationary target case; here the phase $\Delta_m^{(\phi)}(t)$ carries an explicit dependence on time $t$ through the target's velocity. The complex weights $w_m$ implement spatial matched filtering toward a steered location $(R_s, \theta_s)$.
+ </p>
+ </div>
+ </div>
+
+ <div class="eq-block">
+ <div class="eq-num">[2]</div>
+ <div class="eq-body">
+ <div class="eq-display">
+ $$u \;=\; v\,t\!\left[\frac{d}{R}\sin(\theta_v) - 2\,\frac{\Delta_f}{f_0}\cos(\theta - \theta_v)\right] + R\!\left[\frac{d}{R}\sin(\theta) - 2\,\frac{\Delta_f}{f_0}\right]$$
+ </div>
+ <p class="eq-caption">
+ The newly defined <strong>ETB range-direction cosine</strong>. This is the central coordinate of the paper. It collapses range, angle, velocity and time into a single scalar on which the array factor exhibits <em>translational invariance</em>, $\mathrm{AF}^{(\mathbf{w}=\mathbf{w}_s)}(u) = \mathrm{AF}^{(\mathbf{w}=\mathbf{1})}(u - u_s)$, a direct generalization of the classical phased-array direction cosine.
+ </p>
+ </div>
+ </div>
+
+ <div class="eq-block">
+ <div class="eq-num">[3]</div>
+ <div class="eq-body">
+ <div class="eq-display">
+ $$\T3dB \;=\; \frac{1.4\, c}{\pi M v \left| \dfrac{f_0\, d\, \sin(\theta_v)}{R} - 2\,\Delta_f\cos(\theta - \theta_v)\right|}$$
+ </div>
+ <p class="eq-caption">
+ The <strong>mobile-target dwell time</strong> inside the 3-dB beamwidth. This is the headline design equation: for given $(M, \Delta_f, f_0, d)$, it tells the system architect how long a target moving at velocity $v$ stays detectable in the mainlobe before drifting into a sidelobe or null. Worst-case form: $T_{3\mathrm{dB}}^{\text{wc}} = \dfrac{1.4 c}{\pi M v\!\left(\frac{f_0 d}{R} + 2\Delta_f\right)}$.
+ </p>
+ </div>
+ </div>
+ </div>
+</section>
+
+<!-- ============== BEAMPATTERN STORY ============== -->
+<section class="paper-section">
+ <div class="container">
+ <div class="section-head">
+ <span class="section-num">05</span>
+ <h2 class="section-title">Beampattern behaviour</h2>
+ </div>
+
+ <p class="figure-intro">
+ Consider a high-resolution radar with $f_0 = 10\,\mathrm{GHz}$, $M = 64$, $\Delta_f = 5\,\mathrm{MHz}$, and a target at $R_s = 100\,\mathrm{km}$, $\theta_s = 40°$ moving at $1000\,\mathrm{m/s}$. The four-panel figure below, reproduced from the paper, shows the ETB beampattern at three time slices $(t = 0, 250, 500\,\mu s)$ together with the decay of echo strength at the target's initial location.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+ <img src="assets/research/fda/fig02-beampattern.jpg" loading="lazy" alt="Fig 2: ETB beampattern at t=0, 250µs, 500µs and decay curve at target location" />
+ <figcaption>
+ <span class="fig-num">Fig. 2</span>
+ ETB beampattern in the $\theta$-$(R-R_s)$ plane at $t = 0$ (a, top-left), $t = 250\,\mu s$ (b, top-right), and $t = 500\,\mu s$ (c, bottom-left). Red triangle marks the <em>initial</em> target position, which does not move on the page; the beam migrates around it. Panel (d) plots $|\mathrm{AF}|^2$ at the target location versus time, dropping monotonically to a null within $500\,\mu s$.
+ </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== THE TENSION ============== -->
+<section class="paper-section">
+ <div class="container">
+ <div class="section-head">
+ <span class="section-num">06</span>
+ <h2 class="section-title">Design trade-off: resolution against dwell time</h2>
+ </div>
+
+ <div class="tension-grid">
+ <div class="tension-side">
+ <div class="tension-icon">↗</div>
+ <h3>Higher range resolution</h3>
+ <p>
+ Larger $M$, larger $\Delta_f$. The mainlobe narrows in both range and angle. Targets are localized precisely. Interference is rejected. <strong>But</strong>, the moving target slips out of the narrow beam in microseconds.
+ </p>
+ <div class="tension-result loss">↓ T<sub>3dB</sub></div>
+ </div>
+ <div class="tension-divider">
+ <span>vs.</span>
+ </div>
+ <div class="tension-side">
+ <div class="tension-icon">↔</div>
+ <h3>Longer dwell on a fast target</h3>
+ <p>
+ Smaller $M$, smaller $\Delta_f$. The beam is wide enough that the target stays within the mainlobe for hundreds of microseconds. <strong>But</strong>, range and angular resolution suffer, and clutter pours in alongside.
+ </p>
+ <div class="tension-result gain">↑ T<sub>3dB</sub></div>
+ </div>
+ </div>
+
+ <p class="tension-resolution">
+ The paper resolves this through Eq.&nbsp;[3], the worst-case $T_{3\mathrm{dB}}$ formula. It allows the radar designer to select $(M, \Delta_f)$ such that any target moving below a chosen maximum velocity is <em>guaranteed</em> to remain inside the 3-dB beamwidth for a given dwell window. As a worked example: for a 64-element array at $f_0 = 10\,\mathrm{GHz}$, $\Delta_f \approx 2\,\mathrm{MHz}$ keeps a $1000\,\mathrm{m/s}$ target detectable for at least $500\,\mu s$.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+ <img src="assets/research/fda/fig03-tradeoff.jpg" loading="lazy" alt="Fig 3: T_3dB worst-case as a function of v, Δf, and M (M=10, 40, 70, 100)" />
+ <figcaption>
+ <span class="fig-num">Fig. 3</span>
+ Worst-case $T_{3\mathrm{dB}}$ in milliseconds plotted against velocity $v$ (m/s) and frequency increment $\Delta_f$ (kHz) for four values of array size $M = 10, 40, 70, 100$. Contour lines visualize the design trade-off: for any target $T_{3\mathrm{dB}}$, the curves give the achievable $(\Delta_f, v_{\max})$ pair at each $M$.
+ </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== CHALLENGES ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">07</span>
+ <h2 class="section-title">Methodological challenges</h2>
+ </div>
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-tag">Mathematical</div>
+ <h3>Deriving the closed form</h3>
+ <p>
+ The full round-trip phase contains a $v t \, d / R^2$ cross-term that, naively, breaks
+ translational invariance. Showing this term vanishes under the $d \ll R$ far-field assumption
+ required careful linearization and small-angle book-keeping.
+ </p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Conceptual</div>
+ <h3>Redefining the direction cosine</h3>
+ <p>
+ The classical phased-array direction cosine sin(θ) had to be replaced by a quantity coupling
+ $R, \theta, \theta_v, v$, and $t$. Identifying the right scalar, one on which the array factor remained translation-invariant, was the unlock for the entire analysis.
+ </p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Practical</div>
+ <h3>Translating the result into a design metric</h3>
+ <p>
+ A beautiful array factor is academic without a knob the system designer can actually turn.
+ $T_{3\mathrm{dB}}$ was deliberately constructed to be solvable in closed form for the worst-case geometry, giving an explicit $(M, \Delta_f, v)$ trade-off curve.
+ </p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Physical</div>
+ <h3>Sidelobe height is invariant</h3>
+ <p>
+ A non-obvious result fell out of the Dirichlet-kernel form: the mainlobe-to-sidelobe ratio
+ depends on $M$ alone, not on $\Delta_f$, geometry, or velocity. Useful, but it took a re-derivation
+ to convince ourselves it wasn't an algebra error.
+ </p>
+ </article>
+ </div>
+ </div>
+</section>
+
+<!-- ============== CONCLUSIONS ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">08</span>
+ <h2 class="section-title">Conclusions</h2>
+ </div>
+ <div class="conclusion-prose">
+ <p class="lead">
+ A conventional phased array has an array factor that depends only on angle. The FDA-based
+ ETB array factor depends on both <em>angle and range</em>. This paper's central contribution
+ is to show that, with target motion, it depends additionally on <em>time</em>.
+ </p>
+ <ol class="conclusion-list">
+ <li>
+ <strong>Generalized direction cosine.</strong> A new coordinate u(R, θ, θ<sub>v</sub>, v, t)
+ on which the array factor is translation-invariant, extending the classical concept from
+ 1-D angle to 5-D angle-range-velocity-time.
+ </li>
+ <li>
+ <strong>Closed-form mainlobe properties.</strong> Mainlobe width, sidelobe height, and the
+ fact that the mainlobe-to-sidelobe ratio depends solely on M.
+ </li>
+ <li>
+ <strong>T<sub>3dB</sub> as a design knob.</strong> An analytical metric for how long a moving
+ target stays inside the 3-dB beamwidth, turning a theoretical observation into a quantity a
+ radar architect can optimize against.
+ </li>
+ <li>
+ <strong>Worst-case design tables.</strong> Numerical surfaces over (v, Δf, M) that let an
+ engineer pick parameters guaranteeing dwell on a fast tactical target.
+ </li>
+ </ol>
+ <p>
+ The result is a self-contained framework that takes ETB from a stationary-target curiosity
+ toward a tool useful for actual moving-target radar problems, the regime in which radar
+ actually operates.
+ </p>
+ </div>
+
+ <div class="cite-block">
+ <div class="cite-label">Cite as</div>
+ <pre class="cite-bib">A. N. Chaudhry, H. S. Mir, and K. T. Wong, "Effect of Target Motion on Equivalent
+Transmit Beamforming for the Frequency Diverse Array," <em>IEEE Transactions on
+Aerospace and Electronic Systems</em>, vol. 59, no. 6, pp. 8053 to 8062, Dec. 2023,
+doi: 10.1109/TAES.2023.3282192.</pre>
+ </div>
+ </div>
+</section>
+
+<!-- ============== RESEARCH RAIL ============== -->
+<section class="research-tabs-shell" id="research-index">
+ <div class="container">
+  <div class="research-tabs-intro">
+  <span class="section-num">Index</span>
+  <h2 class="section-title">Related work</h2>
+ </div>
+  <nav class="research-tabs" aria-label="Research index">
+   <a class="research-tab" href="research.html">
+    <span class="research-tab-kicker">Overview</span>
+    <span class="research-tab-title">All research</span>
+   </a>
+   <a class="research-tab is-active" href="research-fda.html" aria-current="page">
+    <span class="research-tab-kicker">IEEE TAES · 2023</span>
+    <span class="research-tab-title">FDA target motion</span>
+   </a>
+   <a class="research-tab" href="research-kappa.html">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">κ beyond GDoP</span>
+   </a>
+   <a class="research-tab" href="research-tvsd.html">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">TVSD branch selection</span>
+   </a>
+   <a class="research-tab" href="research-thesis.html">
+    <span class="research-tab-kicker">MS thesis · AUS</span>
+    <span class="research-tab-title">FDA extensions</span>
+   </a>
+  </nav>
+ </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section class="cta-strip">
+ <div class="container">
+ <div class="cta-content">
+ <div class="cta-actions">
+ <a class="btn btn-primary" href="research.html">← All research</a>
+ <a class="btn btn-ghost" href="index.html">Portfolio home</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+ <div class="container">
+ <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
+ <a class="footer-top" href="index.html">← Back to portfolio</a>
+ </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

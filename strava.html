@@ -7,7 +7,7 @@
   <meta name="description" content="A live dashboard of cycling, running, and swimming activity. Distance, elevation, pace, and trends." />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Inline analytics styles — travel with the HTML so the new sections render
+    /* Inline analytics styles. These travel with the HTML so the new sections render
        even when integrated into a different styles.css build. */
     .load-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(232,234,255,0.62); letter-spacing: 0.06em; text-transform: uppercase; }
     .load-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
@@ -121,7 +121,7 @@
           dashboard.
         </h1>
         <p class="strava-hero-sub">
-          Twelve months of cycling, running, and swimming. Distance, climb, pace, and the slow-burn discipline behind the data.
+          Twelve months of cycling, running and swimming. Distance, elevation gain, pace and training load.
         </p>
       </div>
     </section>
@@ -285,7 +285,7 @@
           <span class="ra-name"><span class="ra-pill swim">Swim</span>Pool 50m</span>
           <span>2.0 km</span>
           <span>0:42:18</span>
-          <span>—</span>
+          <span>n/a</span>
           <span>2:06 / 100m</span>
         </div>
         <div class="ra-row">
@@ -293,7 +293,7 @@
           <span class="ra-name"><span class="ra-pill ride">Ride</span>Indoor trainer</span>
           <span>40.0 km</span>
           <span>1:20:00</span>
-          <span>—</span>
+          <span>n/a</span>
           <span>30.0 km/h</span>
         </div>
         <div class="ra-row">
@@ -317,7 +317,7 @@
           <span class="ra-name"><span class="ra-pill swim">Swim</span>Open water</span>
           <span>3.2 km</span>
           <span>1:05:50</span>
-          <span>—</span>
+          <span>n/a</span>
           <span>2:03 / 100m</span>
         </div>
         <div class="ra-row">
@@ -375,9 +375,9 @@
         </div>
         <div class="zone-legend" style="display:flex;flex-wrap:wrap;gap:1rem;font:0.66rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);letter-spacing:0.04em;text-transform:uppercase;">
           <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#4A6FA5;"></i>Recovery &lt;120</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#6FB07A;"></i>Endurance 120–140</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E6C24A;"></i>Tempo 140–160</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E68A3D;"></i>Threshold 160–175</span>
+          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#6FB07A;"></i>Endurance 120-140</span>
+          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E6C24A;"></i>Tempo 140-160</span>
+          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E68A3D;"></i>Threshold 160-175</span>
           <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#D94B3D;"></i>VO₂ max &gt;175</span>
         </div>
       </article>
@@ -754,7 +754,7 @@
         data.recent.forEach(a => {
           const row = document.createElement('div');
           row.className = 'ra-row';
-          const elev = a.elevationM == null ? '—' : `${Number(a.elevationM).toLocaleString()} m`;
+          const elev = a.elevationM == null ? 'n/a' : `${Number(a.elevationM).toLocaleString()} m`;
           const pillCls = a.type === 'Ride' ? 'ride' : a.type === 'Run' ? 'run' : a.type === 'Swim' ? 'swim' : 'ride';
           row.innerHTML = `
             <span class="ra-date">${escape(a.date)}</span>

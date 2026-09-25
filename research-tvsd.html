@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Noise-sensitivity asymmetry for TDoA branch selection · Research · Abeer Nasir Chaudhry</title>
+ <meta name="description" content="Walkthrough of the TVSD paper: why both roots of the minimal-array TDoA quadratic share a sensitivity denominator, why the physical root is the noisier one, and why smoothness-based branch selectors invert under timing noise." />
+ <link rel="stylesheet" href="styles.css" />
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
+ <script>
+   (function() {
+     var stored = localStorage.getItem('theme');
+     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+     var theme = stored || (sysDark ? 'dark' : 'light');
+     document.documentElement.setAttribute('data-theme', theme);
+   })();
+ </script>
+ <!-- MathJax for LaTeX equations -->
+ <script>
+ window.MathJax = {
+   tex: {
+     inlineMath: [['$', '$'], ['\\(', '\\)']],
+     displayMath: [['$$', '$$'], ['\\[', '\\]']],
+     processEscapes: true,
+     macros: {
+       kap: '\\kappa_{N}',
+       A: '\\mathbf{A}',
+       B: '\\mathbf{B}',
+       q: '\\mathbf{q}',
+       R: '\\mathbf{R}',
+       J: '\\boldsymbol{J}',
+       Pb: '\\bar{\\mathbf{P}}',
+       z: '\\mathbf{z}',
+       g: '\\mathbf{g}'
+     }
+   },
+   svg: { fontCache: 'global' },
+   chtml: { scale: 1.0 }
+ };
+ </script>
+ <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="research-page">
+
+<!-- ============== HEADER ============== -->
+<header class="site-header">
+ <nav class="nav" aria-label="Primary">
+ <a href="index.html" class="brand">
+ <span class="glyph">A</span>
+ <span>Abeer Nasir Chaudhry</span>
+ </a>
+ <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+ <div class="nav-links" id="navLinks">
+ <a href="index.html#work">Work</a>
+ <a href="learning.html">Learning Lab</a>
+ <a href="research.html" class="active">Research</a>
+ <a href="strava.html">Strava</a>
+ <a href="photography.html">Photography</a>
+ <a href="index.html#contact">Contact</a>
+ </div>
+ <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+ </button>
+ </nav>
+</header>
+
+<main>
+
+
+<!-- ============== HERO ============== -->
+<section class="research-hero">
+ <div class="research-hero-inner">
+ <div class="research-hero-meta">
+ <span class="mono-label">arXiv:2607.10129 · July 2026</span>
+ <span class="mono-label dim">Under review · IEEE TAES</span>
+ </div>
+ <h1 class="research-hero-title">
+ A closed-form <em>noise-sensitivity asymmetry</em> for causal branch selection in minimal-array TDoA localization
+ </h1>
+ <p class="research-hero-byline">
+ <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>
+ <span class="sep">·</span>
+ <span>Salman&nbsp;Liaquat</span>
+ <span class="sep">·</span>
+ <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
+ </p>
+ <div class="research-hero-actions">
+ <a class="btn btn-primary" href="https://arxiv.org/abs/2607.10129" target="_blank" rel="noopener">Read on arXiv</a>
+ <a class="btn btn-ghost" href="research.html">All research</a>
+ </div>
+ </div>
+
+ <!-- Two hyperbolae crossing twice; the outer (physical) root jitters, the inner one barely moves -->
+ <svg class="research-hero-bg branch-hero" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+   <radialGradient id="branchFade" cx="0.5" cy="0.5" r="0.62">
+    <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.15"/>
+    <stop offset="60%" stop-color="#1E3A5F" stop-opacity="0.05"/>
+    <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
+   </radialGradient>
+  </defs>
+  <circle cx="400" cy="250" r="240" fill="url(#branchFade)"/>
+
+  <g class="bh-hyp" fill="none" stroke="#4A6E8F" stroke-width="1.5" opacity="0.75">
+   <path d="M150 40 C 300 170, 330 300, 300 470"/>
+   <path d="M690 70 C 520 170, 400 280, 330 470"/>
+  </g>
+  <g class="bh-hyp-faint" fill="none" stroke="#4A6E8F" stroke-width="1" stroke-dasharray="5 7" opacity="0.35">
+   <path d="M120 150 C 300 230, 520 240, 700 195"/>
+  </g>
+
+  <g class="bh-sensors" fill="#161614">
+   <path d="M228 274 l11 -19 l11 19 z"/>
+   <path d="M330 306 l11 -19 l11 19 z"/>
+   <path d="M286 214 l11 -19 l11 19 z"/>
+  </g>
+
+  <!-- inner root: spurious, low variance -->
+  <g class="bh-inner" transform="translate(288,232)">
+   <circle r="5" fill="none" stroke="#4A6E8F" stroke-width="1.6"/>
+  </g>
+  <!-- outer root: physical, high variance -->
+  <g class="bh-outer" transform="translate(556,168)">
+   <circle r="6" fill="#B8531C"/>
+   <circle class="bh-outer-ring" r="6" fill="none" stroke="#B8531C" stroke-width="1.2"/>
+  </g>
+ </svg>
+</section>
+
+<!-- ============== 01 ABSTRACT ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">01</span>
+ <h2 class="section-title">Abstract</h2>
+ </div>
+ <div class="abstract-grid">
+ <div class="abstract-prose">
+ <p class="lead">
+ Three receivers are sufficient to locate an emitter, with one qualification: the algebra returns two candidate positions and does not identify which is physical.
+ </p>
+ <p>
+ The established remedies each forfeit the property that motivates a three-receiver array. A fourth sensor can be added, or an angle-of-arrival measurement, or the system can be re-solved across several time steps until a filter converges. Each of these is effective, and each abandons minimality, which is the least costly and most readily deployed passive configuration.
+ </p>
+ <p>
+ This paper resolves the ambiguity from the measurements alone, at a single sample. Differentiating the quadratic with respect to the timing measurements yields an exact identity: <strong>both roots share the same sensitivity denominator</strong>. Classical conditioning therefore cannot distinguish them, and the entire asymmetry resides in the numerator, evaluated at the two root values.
+ </p>
+ <p>
+ Determining the sign of that asymmetry gives the result on which the method rests. The physical root is the <em>more</em> noise-sensitive of the two, so under timing noise the physical solution exhibits the greater variability and the spurious solution the lesser. Any selector that prefers the smoother candidate therefore selects the wrong branch precisely in the regime where the choice is consequential.
+ </p>
+ </div>
+ <aside class="abstract-aside">
+ <div class="aside-row"><span class="aside-key">Field</span><span class="aside-val">Passive geolocation · Estimation theory</span></div>
+ <div class="aside-row"><span class="aside-key">Method</span><span class="aside-val">Implicit differentiation · Vieta invariants · Monte Carlo</span></div>
+ <div class="aside-row"><span class="aside-key">Selector</span><span class="aside-val">TVSD, temporal-variability solution disambiguation</span></div>
+ <div class="aside-row"><span class="aside-key">Atlas</span><span class="aside-val">1558 receiver geometries</span></div>
+ <div class="aside-row last"><span class="aside-key">Status</span><span class="aside-val">Preprint · under review at IEEE TAES</span></div>
+ </aside>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 02 THE PROBLEM ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">02</span>
+ <h2 class="section-title">Problem statement</h2>
+ </div>
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-tag">Minimal arrays</div>
+ <h3>Three receivers as the baseline configuration</h3>
+ <p>Two range-difference measurements define two hyperbolic loci in the plane, and two hyperbolae intersect at two points. The configuration requires three receivers, no transmitter, and no cooperation from the target. Each additional sensor beyond three buys disambiguation at the cost of siting, synchronizing and powering a further node.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Added sensing</div>
+ <h3>Disambiguation by a fourth receiver</h3>
+ <p>A fourth receiver over-determines the system and removes the ambiguity, at proportionate cost. Angle-of-arrival augmentation is likewise effective, and requires a directional front end at every node.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Multi-epoch methods</div>
+ <h3>Disambiguation by trajectory consistency</h3>
+ <p>Re-solving across epochs and allowing trajectory consistency to eliminate the mirror solution is effective. It is not causal at the first sample, and it carries state per candidate. The consistency criterion on which it relies also has the wrong polarity under noise, as shown below.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Gap addressed</div>
+ <h3>Per-sample discrimination from noise response</h3>
+ <p>Existing closed-form solvers return the position accurately once the branch is fixed. None identifies the physical branch from the per-sample noise response of the analytical roots, causally and without re-solving the geometry across epochs.</p>
+ </article>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 03 THE TWO ROOTS ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">03</span>
+ <h2 class="section-title">Analytical root model</h2>
+ </div>
+ <p class="figure-intro">
+ Put the reference receiver at the origin and the second on the positive $x$-axis. In that canonical frame the planar three-receiver geometry collapses to a scalar quadratic in the reference range $\rho$.
+ </p>
+ <p>
+ Its leading coefficient is $\lambda_2 = \boldsymbol{\beta}^{\mathsf T}\boldsymbol{\beta} - 1$, which is the same algebraic quantity as the $\kap$ of the <a class="pub-walkthrough" href="research-kappa.html">companion paper</a>, written for the planar case. That paper establishes when the coefficient is too near zero for the solver to be relied upon; the present paper addresses, elsewhere, which of the two roots corresponds to the physical target.
+ </p>
+
+ <p>
+ Geometrically the two roots are the points at which the hyperbolic loci intersect: one nearer the receiver cluster, one further from it. The inverse map from range-difference space to position is not injective over a minimal array, so the algebra alone does not distinguish them. The discriminating quantity is derived in the following sections.
+ </p>
+ </div>
+</section>
+
+<!-- ============== 04 EQUATIONS ============== -->
+<section class="paper-section equation-band">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">04</span>
+ <h2 class="section-title">Principal results</h2>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[1]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\lambda_2\rho^2 + \lambda_1\rho + \lambda_0 = 0, \qquad \rho_m = \frac{-\lambda_1 + (-1)^{m+1}\sqrt{\Delta_\rho}}{2\lambda_2}, \quad m \in \{1,2\}$$
+   </div>
+   <p class="eq-caption">The <strong>root model</strong>, with $\lambda_2 = \boldsymbol{\beta}^{\mathsf T}\boldsymbol{\beta} - 1$, $\lambda_1 = 2\boldsymbol{\alpha}^{\mathsf T}\boldsymbol{\beta}$, $\lambda_0 = \boldsymbol{\alpha}^{\mathsf T}\boldsymbol{\alpha}$ and discriminant $\Delta_\rho = \lambda_1^2 - 4\lambda_2\lambda_0$. Both roots are legitimate solutions of the algebra; only one corresponds to a source.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[2]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\frac{\partial \rho_m}{\partial z_j} = \frac{(-1)^m\, g_j(\rho_m)}{\sqrt{\Delta_\rho}}, \qquad \varsigma_m = \|\nabla_{\!\z}\rho_m\| = \frac{\|\g(\rho_m)\|}{\sqrt{\Delta_\rho}}$$
+   </div>
+   <p class="eq-caption">The <strong>identity on which the method rests</strong>. Implicit differentiation of the quadratic with respect to each measurement gives a denominator, $\sqrt{\Delta_\rho}$, that is <em>identical for both roots</em>. Root conditioning in the classical sense therefore carries no information about which branch is physical. The discriminating information resides entirely in $\g(\rho_m)$, the coefficient gradients evaluated at the two root values. Validated against central finite differences to a median relative error of $1.8\times10^{-10}$ over 5834 checks.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[3]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$\Gamma = \frac{\varsigma_{\text{phys}}}{\varsigma_{\text{sp}}} > 1 \quad\Longleftrightarrow\quad \bigl(\rho_{\text{phys}} - \rho_{\text{sp}}\bigr)\,Q > 0$$
+   </div>
+   <p class="eq-caption">The <strong>sign condition</strong>. $Q$ is a closed-form expression in the coefficient gradients and the Vieta invariants $S = -\lambda_1/\lambda_2$ and $P = \lambda_0/\lambda_2$. Throughout the interior in which two feasible roots exist, $Q$ is positive, so the more sensitive root is the outer root, and the outer root is the physical one. The exceptions form a thin set in the neighbourhood of the two degeneracy loci.</p>
+  </div>
+ </div>
+
+ <div class="eq-block">
+  <div class="eq-num">[4]</div>
+  <div class="eq-body">
+   <div class="eq-display">
+    $$d_m[n] = \frac{\bigl|\rho_m[n] - \rho_m[n-1]\bigr|}{\max(\Delta t_n,\ \epsilon_t)}, \qquad s_m[n] = \eta\, s_m[n-1] + (1-\eta)\, d_m[n], \qquad \hat{m}[n] = \arg\max_m s_m[n]$$
+   </div>
+   <p class="eq-caption"><strong>TVSD</strong>, temporal-variability solution disambiguation. The displacement of each formula-ordered root between samples is measured, smoothed exponentially, and the larger selected. Under the noise-dominance condition the expectation of $d_m$ is proportional to $\varsigma_m$, so the statistic recovers the sensitivity ordering online. The method requires two scalars of state per root, with no matrix inversion and no trajectory buffer.</p>
+  </div>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 05 THE COUNTERINTUITIVE PART ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">05</span>
+ <h2 class="section-title">Branch sensitivity asymmetry</h2>
+ </div>
+ <p class="figure-intro">
+ Where one candidate track is more variable than the other, the conventional expectation is that the smoother track is the physical one. For this problem that expectation is inverted.
+ </p>
+
+ <div class="tension-grid">
+  <div class="tension-side">
+   <div class="tension-icon">&#8943;</div>
+   <h3>Smoothness-based selection</h3>
+   <p>The premise behind trajectory-energy and constant-velocity selectors: a physical object moves continuously, so the physical track should be the better behaved of the two. <strong>This holds in the absence of noise and inverts once timing error dominates.</strong></p>
+   <div class="tension-result loss">selects the phantom</div>
+  </div>
+  <div class="tension-divider"><span>vs.</span></div>
+  <div class="tension-side">
+   <div class="tension-icon">&#8944;</div>
+   <h3>Variability-based selection</h3>
+   <p>The physical root has the greater sensitivity to the timing measurements and therefore inherits more of the noise. Its variability is not a defect in the estimate but the property that identifies it. <strong>TVSD applies the same statistic with the opposite polarity.</strong></p>
+   <div class="tension-result gain">selects the source</div>
+  </div>
+ </div>
+ <p class="tension-resolution">
+  Both rules read the same variance. The physical root is the higher-variance branch at the large majority of operating points. The corollary established in the paper is that a smoothness-based selector is there not merely unreliable but systematically incorrect.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+  <img src="assets/research/tvsd/fig01-polarity.png" loading="lazy" alt="Left: per-root sensitivity rising with reference range, marking the inner spurious root and outer physical root. Right: the sensitivity ratio over the source plane, mostly greater than one, with the two degeneracy loci marked." />
+  <figcaption>
+   <span class="fig-num">Fig. 1</span>
+   Reproduced from the paper. Left: per-root sensitivity against reference range at one operating point, with the inner root as reference and the outer root five times more sensitive. Right: $\log_{10}\Gamma$ across the source plane, red where the physical root is the more sensitive of the two and blue for the minority of points where it is not. The blue region lies close to the bifurcation and divergence loci, drawn as dashed curves.
+  </figcaption>
+ </figure>
+
+ <figure class="paper-figure paper-figure-img">
+  <img src="assets/research/tvsd/fig02-atlas.png" loading="lazy" alt="Branch-sensitivity asymmetry across a dimensionless atlas of 1558 receiver geometries" />
+  <figcaption>
+   <span class="fig-num">Fig. 2</span>
+   Reproduced from the paper. The same polarity across 1558 receiver geometries, parameterized by the canonical-frame ratios $b/a$ and $c/a$. The across-geometry median of $P(\Gamma &gt; 1)$ is 0.85 and the median $\Gamma$ is 16, so where the polarity holds it generally holds by more than an order of magnitude. The white band excludes near-collinear arrays.
+  </figcaption>
+ </figure>
+ </div>
+</section>
+
+<!-- ============== 06 THE SELECTOR ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">06</span>
+ <h2 class="section-title">The TVSD selector</h2>
+ </div>
+ <p>
+ The sign condition is expressed in terms of quantities that are not directly observable, since the identity of the physical root is precisely what is unknown. TVSD instead measures a proxy that carries the same ordering.
+ </p>
+ <p>
+ At each sample the two formula-ordered roots are differenced against their own previous values and normalized by the elapsed time. Under Gaussian timing noise the expected value of that increment is proportional to the sensitivity of the root, so comparing the two increments recovers the required ordering. Raw increments are noisy, so each is passed through an exponentially weighted average; at $\eta = 0.9$ this reduces the variance of the statistic by a factor of 19, since $\operatorname{Var}(s_m) \approx \tfrac{1-\eta}{1+\eta}\operatorname{Var}(d_m)$.
+ </p>
+ <p>
+ The computational cost is one subtraction, one division and one multiply-add per root per sample, together with two scalars of retained state. There is no matrix inversion, no iterative optimization, and no forward-backward pass over a buffered trajectory. The method operates on the incoming measurement stream with a fixed footprint, which makes it suitable for an embedded receiver rather than a ground station.
+ </p>
+ <p>
+ The contribution of the smoothing is measured rather than assumed. A memoryless per-sample version of the same rule attains 0.65 to 0.97 accuracy depending on noise level, and remains below the smoothed selector at every level.
+ </p>
+ </div>
+</section>
+
+<!-- ============== 07 VALIDATION ============== -->
+<section class="paper-section dark-band">
+ <div class="container">
+ <div class="section-head light">
+ <span class="section-num">07</span>
+ <h2 class="section-title">Validation</h2>
+ </div>
+ <p class="figure-intro band-intro">
+ One thousand trajectories at each timing-noise level from 0 to 50&nbsp;ns, in the interior where two feasible roots exist. Five selectors and a chance line.
+ </p>
+
+ <figure class="paper-figure paper-figure-img">
+  <img src="assets/research/tvsd/fig03-accuracy.png" loading="lazy" alt="Branch-selection accuracy against TDoA timing noise for TVSD, per-sample selector, outer-root rule, trajectory-energy and constant-velocity continuity, plus a random chance line" />
+  <figcaption>
+   <span class="fig-num">Fig. 3</span>
+   Reproduced from the paper. Branch-selection accuracy against TDoA timing noise, mean and 95&nbsp;% confidence interval over 1000 trajectories per level.
+  </figcaption>
+ </figure>
+
+ <div class="challenge-grid">
+ <article class="challenge-card">
+ <div class="challenge-tag">TVSD</div>
+ <h3>0.82 &rarr; 0.98</h3>
+ <p>Accuracy is 0.82 with no timing noise, since the statistic requires some perturbation before the variance ordering emerges, and saturates near 0.98 once $\sigma_t$ reaches 5&nbsp;ns. Performance therefore improves as timing noise increases.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Outer-root rule</div>
+ <h3>0.99</h3>
+ <p>Selecting the larger-$\rho$ root directly attains approximately 0.99 on the interior. This is the upper bound for TVSD, and the difference between the two is the cost of inferring the ordering from the measurement stream rather than being given it.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Trajectory-energy baseline</div>
+ <h3>&rarr; 0.01</h3>
+ <p>Accurate in the absence of noise, then falling to approximately 0.01, well below the 0.5 chance line. Performance this far below chance indicates systematic selection of the incorrect branch rather than random failure, as the corollary predicts.</p>
+ </article>
+ <article class="challenge-card">
+ <div class="challenge-tag">Constant-velocity baseline</div>
+ <h3>0.92 &rarr; 0.03</h3>
+ <p>The same inversion arising from a different smoothness criterion. Both baselines perform well without noise and both degrade sharply once timing error is present, in the same direction and for the same reason.</p>
+ </article>
+ </div>
+ </div>
+</section>
+
+<!-- ============== 08 CONCLUSIONS ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <span class="section-num">08</span>
+ <h2 class="section-title">Conclusions and limitations</h2>
+ </div>
+ <div class="conclusion-prose">
+ <p class="lead">
+ The ambiguity is resolvable without additional hardware, from the measurements already available.
+ </p>
+ <ol class="conclusion-list">
+  <li><strong>The denominators are exactly equal.</strong> This is what establishes the result as more than an empirical rule. Classical root conditioning provably cannot separate the branches, which is why the discriminating information must reside elsewhere.</li>
+  <li><strong>The physical root is the sensitive one.</strong> This holds at a median of 85&nbsp;% of feasible operating points, with a median sensitivity ratio of 16. The polarity is stable across 1558 array geometries rather than tuned to a single configuration.</li>
+  <li><strong>Smoothness rules are inverted, not just weak.</strong> Both baselines fall well below chance under noise. Any method that prefers the more temporally consistent candidate inherits this failure.</li>
+  <li><strong>The selector is causal and constant-memory.</strong> Accuracy near 0.98 is obtained from two scalars of state per root, with no re-solving across epochs.</li>
+ </ol>
+ <p>
+ The failure region of the method is characterised rather than empirical. Performance degrades near two degeneracy loci: the bifurcation curve, where the roots coalesce, and the divergence locus, where the leading coefficient vanishes. In the neighbourhood of these loci the outer-root polarity can reverse, and TVSD then selects the incorrect branch.
+ </p>
+ <p>
+ The divergence locus is $\lambda_2 \to 0$, which is the condition the <a class="pub-walkthrough" href="research-kappa.html">companion paper</a> gates on, with a measured threshold and an associated noise model. A system applying both results has a defined procedure across the whole plane: exclude the region in which the closed form is not reliable, and select the branch by sensitivity elsewhere.
+ </p>
+ <p>
+ Several problems remain open. The residual ambiguity could be carried as a soft hypothesis into a downstream tracker rather than resolved by a hard decision. A multi-epoch continuity rule is needed for the neighbourhood of the divergence locus. A symbolic proof that $Q &gt; 0$ throughout the feasible interior would replace the present numerical evidence.
+ </p>
+
+ <div class="cite-block">
+  <div class="cite-label">Cite as</div>
+  <pre class="cite-bib">A. N. Chaudhry, S. Liaquat, and H. S. Mir, "A Closed-Form Noise-Sensitivity
+Asymmetry for Causal Branch Selection in Minimal-Array TDoA Localization,"
+<em>arXiv preprint</em> arXiv:2607.10129, Jul. 2026. Under review, IEEE Transactions on
+Aerospace and Electronic Systems.</pre>
+ </div>
+ </div>
+ </div>
+</section>
+<!-- ============== RESEARCH RAIL ============== -->
+<section class="research-tabs-shell" id="research-index">
+ <div class="container">
+  <div class="research-tabs-intro">
+  <span class="section-num">Index</span>
+  <h2 class="section-title">Related work</h2>
+ </div>
+  <nav class="research-tabs" aria-label="Research index">
+   <a class="research-tab" href="research.html">
+    <span class="research-tab-kicker">Overview</span>
+    <span class="research-tab-title">All research</span>
+   </a>
+   <a class="research-tab" href="research-fda.html">
+    <span class="research-tab-kicker">IEEE TAES · 2023</span>
+    <span class="research-tab-title">FDA target motion</span>
+   </a>
+   <a class="research-tab" href="research-kappa.html">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">κ beyond GDoP</span>
+   </a>
+   <a class="research-tab is-active" href="research-tvsd.html" aria-current="page">
+    <span class="research-tab-kicker">arXiv · under review</span>
+    <span class="research-tab-title">TVSD branch selection</span>
+   </a>
+   <a class="research-tab" href="research-thesis.html">
+    <span class="research-tab-kicker">MS thesis · AUS</span>
+    <span class="research-tab-title">FDA extensions</span>
+   </a>
+  </nav>
+ </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section class="cta-strip">
+ <div class="container">
+ <div class="cta-content">
+ <div class="cta-actions">
+ <a class="btn btn-primary" href="research.html">← All research</a>
+ <a class="btn btn-ghost" href="index.html">Portfolio home</a>
+ </div>
+ </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+ <div class="container">
+ <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
+ <a class="footer-top" href="index.html">← Back to portfolio</a>
+ </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
