@@ -41,8 +41,11 @@ jobs:
           GH_TOKEN: ${{ secrets.STRAVA_SECRET_PAT }}
         run: |
           if [ -f "$RUNNER_TEMP/strava_auth_code_used" ] && [ -n "$GH_TOKEN" ]; then
-            gh secret delete STRAVA_AUTH_CODE --repo "${{ github.repository }}" || true
-            echo "Removed the one-time STRAVA_AUTH_CODE secret."
+            if gh secret delete STRAVA_AUTH_CODE --repo "${{ github.repository }}"; then
+              echo "Removed the one-time STRAVA_AUTH_CODE secret."
+            else
+              echo "::warning::Could not delete STRAVA_AUTH_CODE. Give STRAVA_SECRET_PAT the permission Secrets: Read and write on this repository."
+            fi
           fi
           f="$RUNNER_TEMP/strava_refresh_token"
           if [ ! -s "$f" ]; then
