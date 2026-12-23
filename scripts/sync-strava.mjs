@@ -18,6 +18,13 @@ if (!STRAVA_CLIENT_ID || !STRAVA_CLIENT_SECRET || !(STRAVA_REFRESH_TOKEN || STRA
 // One-time re-authorization without a computer: put the code from Strava's authorize redirect
 // in the STRAVA_AUTH_CODE secret and run the workflow. The code is exchanged here for a new
 // refresh token, which the workflow saves to STRAVA_REFRESH_TOKEN, then it deletes the code secret.
+// Accept the bare code, "code=...", the "...&scope=..." tail, or the whole redirect URL.
+function cleanCode(raw) {
+  const t = String(raw).trim();
+  const m = t.match(/code=([^&\s]+)/);
+  return (m ? m[1] : t.split('&')[0]).trim();
+}
+
 async function exchangeAuthCode() {
   const r = await fetch('https://www.strava.com/api/v3/oauth/token', {
     method: 'POST',
@@ -25,7 +32,7 @@ async function exchangeAuthCode() {
     body: JSON.stringify({
       client_id:     STRAVA_CLIENT_ID,
       client_secret: STRAVA_CLIENT_SECRET,
-      code:          STRAVA_AUTH_CODE.trim(),
+      code:          cleanCode(STRAVA_AUTH_CODE),
       grant_type:    'authorization_code',
     }),
   });
