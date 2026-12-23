@@ -2,11 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abeer Nasir Chaudhry · Radar Signal Processing &amp; Algorithm Development Engineer</title>
-  <meta name="description" content="Abeer Nasir Chaudhry. Radar signal processing and algorithm development engineer. Passive TDoA/FDoA geolocation, estimation theory, radar simulation. Two first-author IEEE TAES papers (one published, one accepted)." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abeer Nasir Chaudhry, radar signal processing and passive geolocation engineer</title>
+  <meta name="description" content="Senior Signal Processing Engineer at NASTP. Closed-form TDoA and FDoA localization, radar simulation and estimation theory. First-author papers in IEEE Transactions on Aerospace and Electronic Systems." />
+  <meta name="author" content="Abeer Nasir Chaudhry" />
+  <link rel="canonical" href="https://abeernch.github.io/portfolio/" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
+  <meta property="og:title" content="Abeer Nasir Chaudhry, radar signal processing and passive geolocation engineer" />
+  <meta property="og:description" content="Closed-form TDoA localization, radar simulation and estimation theory. Publications in IEEE TAES." />
+  <meta property="og:url" content="https://abeernch.github.io/portfolio/" />
+  <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Abeer Nasir Chaudhry, with a plot of two TDoA hyperbolas meeting at an emitter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
   <script>
     (function() {
       var stored = localStorage.getItem('theme');
@@ -15,813 +32,470 @@
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abeer Nasir Chaudhry",
+    "jobTitle": "Senior Signal Processing Engineer",
+    "worksFor": { "@type": "Organization", "name": "National Aerospace Science and Technology Park (NASTP)" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "American University of Sharjah" },
+      { "@type": "CollegeOrUniversity", "name": "National University of Sciences and Technology (NUST)" }
+    ],
+    "url": "https://abeernch.github.io/portfolio/",
+    "sameAs": ["https://linkedin.com/in/abeer-ch/", "https://github.com/abeernch"]
+  }
+  </script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ============== AMBIENT SIGNAL BACKGROUND ============== -->
-  <div class="ambient-signal" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="signalFade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
-          <stop offset="15%" stop-color="currentColor" stop-opacity="1"/>
-          <stop offset="85%" stop-color="currentColor" stop-opacity="1"/>
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="ambient-wave w1" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w2" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w3" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w4" d="" stroke="url(#signalFade)"/>
-    </svg>
-  </div>
-
-  <!-- ============== HEADER ============== -->
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="brand">
-        <span class="glyph">A</span>
-        <span>Abeer Nasir Chaudhry</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
       <div class="nav-links" id="navLinks">
-        <a href="#work" class="active">Work</a>
-        <a href="learning.html">Learning Lab</a>
         <a href="research.html">Research</a>
-        <a href="strava.html">Strava</a>
-        <a href="photography.html">Photography</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="learning.html">Learning lab</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
 
-    <!-- ============== HERO ============== -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid reveal-stagger">
-
-          <div class="hero-meta mono">
-            <span class="caret">&gt;</span>
-            <span>Radar Signal Processing &middot; Algorithm Development</span>
-          </div>
-
-          <h1 class="hero-name">Abeer <span class="last">Nasir Chaudhry</span></h1>
-
-          <p class="hero-tagline">
-            Radar signal processing and algorithm development. Passive geolocation, closed-form TDoA localization, radar simulation and statistical estimation.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">Selected Work <span class="arrow">→</span></a>
-            <a href="https://github.com/abeernch" target="_blank" rel="noopener" class="btn-now">
-              <span class="now-pulse"></span>
-              Current work
-              <span class="arrow">↗</span>
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-name">Abeer Nasir Chaudhry</h1>
+          <p class="hero-lede">I design radar signal processing and passive geolocation algorithms, and publish the theory behind them in IEEE Transactions on Aerospace and Electronic Systems.</p>
+          <p class="hero-sub">Senior Signal Processing Engineer at the National Aerospace Science and Technology Park (NASTP), Pakistan. MS Electrical Engineering, American University of Sharjah.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#publications">Read the publications</a>
+            <a class="btn" href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download resume (PDF)
             </a>
-            <a href="#contact" class="btn">Get in Touch</a>
-            <a href="assets/resume.pdf" download class="btn">Resume</a>
           </div>
-
-          <figure class="hero-figure hero-portrait">
-            <img src="assets/abeer-hero-crop.jpeg" alt="Abeer Nasir Chaudhry" width="1100" height="1375" loading="eager" decoding="async" />
-          </figure>
-
         </div>
 
-        <div class="hero-signal" aria-hidden="true">
-          <svg viewBox="0 0 900 700" preserveAspectRatio="none">
-            <defs>
-              <radialGradient id="heroSpot" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="white" stop-opacity="1"/>
-                <stop offset="55%" stop-color="white" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="white" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="heroEdgeX" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="white" stop-opacity="0"/>
-                <stop offset="18%" stop-color="white" stop-opacity="1"/>
-                <stop offset="82%" stop-color="white" stop-opacity="1"/>
-                <stop offset="100%" stop-color="white" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="heroEdgeY" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="white" stop-opacity="0"/>
-                <stop offset="18%" stop-color="white" stop-opacity="1"/>
-                <stop offset="82%" stop-color="white" stop-opacity="1"/>
-                <stop offset="100%" stop-color="white" stop-opacity="0"/>
-              </linearGradient>
-              <mask id="heroEdgeMask">
-                <rect width="900" height="700" fill="url(#heroEdgeX)"/>
-                <rect width="900" height="700" fill="url(#heroEdgeY)" style="mix-blend-mode:multiply"/>
-              </mask>
-              <mask id="heroSpotMask">
-                <circle class="hero-spot" cx="450" cy="350" r="0" fill="url(#heroSpot)"/>
-              </mask>
-            </defs>
-            <g mask="url(#heroEdgeMask)">
-              <g class="hero-warp">
-                <g class="grid grid-base"><path d="M 0 25 L 900 25"/><path d="M 0 50 L 900 50"/><path d="M 0 75 L 900 75"/><path d="M 0 100 L 900 100"/><path d="M 0 125 L 900 125"/><path d="M 0 150 L 900 150"/><path d="M 0 175 L 900 175"/><path d="M 0 200 L 900 200"/><path d="M 0 225 L 900 225"/><path d="M 0 250 L 900 250"/><path d="M 0 275 L 900 275"/><path d="M 0 300 L 900 300"/><path d="M 0 325 L 900 325"/><path d="M 0 350 L 900 350"/><path d="M 0 375 L 900 375"/><path d="M 0 400 L 900 400"/><path d="M 0 425 L 900 425"/><path d="M 0 450 L 900 450"/><path d="M 0 475 L 900 475"/><path d="M 0 500 L 900 500"/><path d="M 0 525 L 900 525"/><path d="M 0 550 L 900 550"/><path d="M 0 575 L 900 575"/><path d="M 0 600 L 900 600"/><path d="M 0 625 L 900 625"/><path d="M 0 650 L 900 650"/><path d="M 0 675 L 900 675"/><path d="M 25 0 L 25 700"/><path d="M 50 0 L 50 700"/><path d="M 75 0 L 75 700"/><path d="M 100 0 L 100 700"/><path d="M 125 0 L 125 700"/><path d="M 150 0 L 150 700"/><path d="M 175 0 L 175 700"/><path d="M 200 0 L 200 700"/><path d="M 225 0 L 225 700"/><path d="M 250 0 L 250 700"/><path d="M 275 0 L 275 700"/><path d="M 300 0 L 300 700"/><path d="M 325 0 L 325 700"/><path d="M 350 0 L 350 700"/><path d="M 375 0 L 375 700"/><path d="M 400 0 L 400 700"/><path d="M 425 0 L 425 700"/><path d="M 450 0 L 450 700"/><path d="M 475 0 L 475 700"/><path d="M 500 0 L 500 700"/><path d="M 525 0 L 525 700"/><path d="M 550 0 L 550 700"/><path d="M 575 0 L 575 700"/><path d="M 600 0 L 600 700"/><path d="M 625 0 L 625 700"/><path d="M 650 0 L 650 700"/><path d="M 675 0 L 675 700"/><path d="M 700 0 L 700 700"/><path d="M 725 0 L 725 700"/><path d="M 750 0 L 750 700"/><path d="M 775 0 L 775 700"/><path d="M 800 0 L 800 700"/><path d="M 825 0 L 825 700"/><path d="M 850 0 L 850 700"/><path d="M 875 0 L 875 700"/></g>
-                <g class="grid grid-spot" mask="url(#heroSpotMask)"><path d="M 0 25 L 900 25"/><path d="M 0 50 L 900 50"/><path d="M 0 75 L 900 75"/><path d="M 0 100 L 900 100"/><path d="M 0 125 L 900 125"/><path d="M 0 150 L 900 150"/><path d="M 0 175 L 900 175"/><path d="M 0 200 L 900 200"/><path d="M 0 225 L 900 225"/><path d="M 0 250 L 900 250"/><path d="M 0 275 L 900 275"/><path d="M 0 300 L 900 300"/><path d="M 0 325 L 900 325"/><path d="M 0 350 L 900 350"/><path d="M 0 375 L 900 375"/><path d="M 0 400 L 900 400"/><path d="M 0 425 L 900 425"/><path d="M 0 450 L 900 450"/><path d="M 0 475 L 900 475"/><path d="M 0 500 L 900 500"/><path d="M 0 525 L 900 525"/><path d="M 0 550 L 900 550"/><path d="M 0 575 L 900 575"/><path d="M 0 600 L 900 600"/><path d="M 0 625 L 900 625"/><path d="M 0 650 L 900 650"/><path d="M 0 675 L 900 675"/><path d="M 25 0 L 25 700"/><path d="M 50 0 L 50 700"/><path d="M 75 0 L 75 700"/><path d="M 100 0 L 100 700"/><path d="M 125 0 L 125 700"/><path d="M 150 0 L 150 700"/><path d="M 175 0 L 175 700"/><path d="M 200 0 L 200 700"/><path d="M 225 0 L 225 700"/><path d="M 250 0 L 250 700"/><path d="M 275 0 L 275 700"/><path d="M 300 0 L 300 700"/><path d="M 325 0 L 325 700"/><path d="M 350 0 L 350 700"/><path d="M 375 0 L 375 700"/><path d="M 400 0 L 400 700"/><path d="M 425 0 L 425 700"/><path d="M 450 0 L 450 700"/><path d="M 475 0 L 475 700"/><path d="M 500 0 L 500 700"/><path d="M 525 0 L 525 700"/><path d="M 550 0 L 550 700"/><path d="M 575 0 L 575 700"/><path d="M 600 0 L 600 700"/><path d="M 625 0 L 625 700"/><path d="M 650 0 L 650 700"/><path d="M 675 0 L 675 700"/><path d="M 700 0 L 700 700"/><path d="M 725 0 L 725 700"/><path d="M 750 0 L 750 700"/><path d="M 775 0 L 775 700"/><path d="M 800 0 L 800 700"/><path d="M 825 0 L 825 700"/><path d="M 850 0 L 850 700"/><path d="M 875 0 L 875 700"/></g>
-              </g>
-            </g>
-          </svg>
-        </div>
-
+        <figure class="tdoa" id="tdoaFigure">
+          <canvas id="tdoaCanvas" width="640" height="480" tabindex="0" role="img"
+            aria-label="Interactive plot. Three receivers and one emitter. Each curve is the set of points with the same time difference of arrival for one receiver pair. Tap, drag or use the arrow keys to move the emitter."></canvas>
+          <dl class="tdoa-readout" aria-live="polite">
+            <div><dt>Δt<sub>21</sub></dt><dd id="tdoaD21">0 µs</dd></div>
+            <div><dt>Δt<sub>31</sub></dt><dd id="tdoaD31">0 µs</dd></div>
+            <div><dt>Candidates</dt><dd id="tdoaRoots">1</dd></div>
+          </dl>
+          <figcaption>Tap or drag to move the emitter (the filled dot). Each curve holds one measured time difference between receivers. Three receivers give two curves, and they can cross twice: the hollow ring is the second candidate the algebra returns. Try a point just behind a receiver to see it. Telling the two apart is the subject of my <a href="research-tvsd.html">IEEE TAES paper</a>.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============== PROFILE ============== -->
-    <section id="profile">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">01</div>
-          <h2 class="section-title">Profile</h2>
-        </header>
-
-        <p class="profile-lead reveal">
-          Engineer working in <em>statistical signal processing</em>. Current focus on radar SP, estimation theory, spectral analysis, and the practical end of passive geolocation.
-        </p>
-
-        <div class="profile-focus-strip reveal">
-          <div class="profile-focus">
-            <span class="profile-focus-num">F / 01</span>
-            <span class="profile-focus-name">Radar <em>signal processing</em></span>
-            <span class="profile-focus-desc">FDA, FMCW, pulse compression, beamforming. The algorithms that turn echoes into tracks.</span>
-          </div>
-          <div class="profile-focus">
-            <span class="profile-focus-num">F / 02</span>
-            <span class="profile-focus-name">Statistical <em>signal processing</em></span>
-            <span class="profile-focus-desc">Detection, classification, denoising. Working with what the signal actually contains, not what it should.</span>
-          </div>
-          <div class="profile-focus">
-            <span class="profile-focus-num">F / 03</span>
-            <span class="profile-focus-name">Estimation <em>theory</em></span>
-            <span class="profile-focus-desc">Linear and nonlinear parameter estimation, Cramer Rao bounds, Kalman and EKF filtering.</span>
-          </div>
-          <div class="profile-focus">
-            <span class="profile-focus-num">F / 04</span>
-            <span class="profile-focus-name">Spectral <em>analysis</em></span>
-            <span class="profile-focus-desc">Time frequency methods, wavelet MRA, super-resolution, and the patterns that hide in band-limited signals.</span>
-          </div>
-          <div class="profile-focus">
-            <span class="profile-focus-num">F / 05</span>
-            <span class="profile-focus-name">Passive <em>geolocation</em></span>
-            <span class="profile-focus-desc">TDoA, FDoA, multi-lateration, sensor fusion. Distributed asynchronous sensors, real-world constraints.</span>
-          </div>
-        </div>
-
-        <div class="profile-prose reveal">
-          <p>
-            My work concerns algorithms that convert radio frequency and timing measurements into actionable estimates: <strong>emitter positions, target tracks, and denoised waveforms.</strong> The implementations typically span a simulation environment, a signal processing chain, and an embedded target.
-          </p>
-          <p>
-            As Senior Signal Processing Engineer at <strong>NASTP</strong>, my current work centers on passive geolocation and closed-form TDoA localization. Graduate research at the <strong>American University of Sharjah</strong> produced a <em>published IEEE TAES paper</em> on equivalent transmit beamforming for the Frequency Diverse Array. A second first-author paper, on causal branch selection for minimal-array TDoA localization, is <em>accepted in IEEE TAES</em>. Two further manuscripts are under review at IEEE TAES and IEEE TASLP. Marie Sklodowska-Curie Doctoral Networks fellowship awardee, 2023.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== EDUCATION ============== -->
-    <section id="education">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">02</div>
-          <h2 class="section-title">Education</h2>
-        </header>
-
-        <div class="edu-grid">
-          <div class="edu-card reveal">
-            <div class="label">2019 to 2021 &middot; Sharjah, UAE</div>
-            <h3>Master of Science, Electrical Engineering</h3>
-            <div class="school">American University of Sharjah</div>
-            <dl>
-              <dt>CGPA</dt><dd>3.78 / 4.00</dd>
-              <dt>Specialization</dt><dd>Radar Signal Processing &middot; Deep Learning</dd>
-              <dt>Awards</dt><dd>International Graduate Scholarship</dd>
-            </dl>
-          </div>
-
-          <div class="edu-card reveal">
-            <div class="label">2014 to 2019 &middot; Islamabad, PK</div>
-            <h3>Bachelor of Engineering, Avionics</h3>
-            <div class="school">National University of Sciences and Technology (NUST)</div>
-            <dl>
-              <dt>CGPA</dt><dd>3.32 / 4.00</dd>
-              <dt>Honors</dt><dd>University Gold Medal &middot; Best FYP &middot; Commandant&rsquo;s Honors</dd>
-              <dt>Recognition</dt><dd>Best Avionics System Design</dd>
-            </dl>
+    <section class="block" id="about" aria-labelledby="about-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="about-h">About</h2></div>
+        <div class="about">
+          <img class="about-photo" src="assets/abeer-hero-crop.jpeg" alt="Portrait of Abeer Nasir Chaudhry" width="1100" height="1375" loading="lazy" decoding="async" />
+          <div class="prose">
+            <p>I work on algorithms that turn radio-frequency and timing measurements into estimates people can act on: emitter positions, target tracks and clean waveforms. A typical project runs from a simulation environment through the signal processing chain to embedded hardware.</p>
+            <p>At NASTP I lead algorithm work for passive geolocation. My graduate research at the American University of Sharjah produced an IEEE TAES paper on transmit beamforming for the frequency diverse array. A second first-author paper, on causal branch selection for minimal-array TDoA localization, is accepted in IEEE TAES, and two more manuscripts are under review. I was awarded a Marie Skłodowska-Curie Doctoral Networks fellowship in 2023.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============== EXPERIENCE ============== -->
-    <section id="experience">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">03</div>
-          <h2 class="section-title">Experience</h2>
-        </header>
-
-        <ul class="exp-list">
-
-          <li class="exp-item open" data-exp>
-            <div class="exp-period"><span class="now"></span>Apr 2025 to Now</div>
-            <div>
-              <h3 class="exp-role">Senior Signal Processing Engineer</h3>
-              <div class="exp-org">National Aerospace Science and Technology Park (NASTP)</div>
-              <div class="exp-detail">
-                <ul>
-                  <li>CRLB and ANEES based performance evaluation and Monte Carlo analysis for localization algorithms. Comprehensive radar data analysis to identify missed detections, estimation errors and tracking failures, built into repeatable data-analysis tools.</li>
-                  <li>Developed and integrated a real-time, solvability-region-aware root-dynamics method for selecting among analytical TDoA candidate solutions. A transition-aware regularization handles samples near the leading-coefficient degeneracy of the quadratic. See the <a class="pub-walkthrough" href="research-tvsd.html">accepted IEEE TAES paper</a>.</li>
-                  <li>Authored a System Requirement Document for a localization system. 200+ requirements traced from stakeholder needs through compliance matrices, standards mapping and a risk register.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="exp-toggle">Detail</div>
-          </li>
-
-          <li class="exp-item" data-exp>
-            <div class="exp-period">Dec 2021 to Mar 2025</div>
-            <div>
-              <h3 class="exp-role">Digital Signal Processing Simulation Engineer</h3>
-              <div class="exp-org">National Aerospace Science and Technology Park (NASTP)</div>
-              <div class="exp-detail">
-                <ul>
-                  <li>Designed and implemented a Quadratically Constrained Least Squares (QCLS) Time-Difference-of-Arrival localization algorithm with iterative bias correction, EVD, Tikhonov regularization, and nonlinear optimization.</li>
-                  <li>Built a two-step grid-search FDoA localization solver using Quasi-Newton optimization. RMSE of 200 m at a maximum range of 400 km, full computation in &lt; 300 ms.</li>
-                  <li>Dynamically computed and integrated Geometric Dilution of Precision (GDoP) analysis to optimize sensor network configurations and improve positioning accuracy for passive geolocation.</li>
-                  <li>Developed a multi-lateration and sensor-fusion algorithm for distributed asynchronous passive sensors, hardware-integrated for full-scale prototyping (20 m to 1050 m accuracy at 400 km range).</li>
-                  <li>Delivered an end-to-end radar simulator for SIL/HIL testing and evaluation of target characteristics, clutter, noise, RF front-end and signal processing chains for passive geolocation systems. Completed in under 11 months.</li>
-                  <li>Integrated channel modeling (Rician, Rayleigh, Multipath, AWGN, TIREM, ITU stds.) and waveform synthesis (FMCW, CW, pulse, M-PSK, FSK, QAM) into the simulator.</li>
-                  <li>Time-invariant wavelet denoising and wavelet MRA for OTA signal reconstruction. SNR improvements of up to 30%, timing accuracy under 100 ns.</li>
-                  <li>Deployed and tested multi-lateration algorithms and a real-time tracker on UBX-160 embedded hardware.</li>
-                  <li>Resource-constrained algorithm development for signal feature extraction.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="exp-toggle">Detail</div>
-          </li>
-
-          <li class="exp-item" data-exp>
-            <div class="exp-period">Sep 2019 to Jun 2021</div>
-            <div>
-              <h3 class="exp-role">Graduate Research &amp; Teaching Assistant</h3>
-              <div class="exp-org">American University of Sharjah, UAE</div>
-              <div class="exp-detail">
-                <ul>
-                  <li>Reviewed contemporary Frequency Diverse Array (FDA) literature; identified lapses in fundamental assumptions for FDA used as a primary radar transceiver with equivalent transmit beamforming.</li>
-                  <li>Real-time rectification of mutual-coupling effects in arrays via pre-distortion of jointly estimated mutual coupling coefficients.</li>
-                  <li>FDTD simulations in HFSS with closed boundary conditions to study FDA mutual coupling, neglecting the pattern multiplication effect by design.</li>
-                  <li>Managed five undergraduate labs, graded coursework across eight courses, and ran seminars and workshops.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="exp-toggle">Detail</div>
-          </li>
-
-          <li class="exp-item" data-exp>
-            <div class="exp-period">Apr 2019 to Sep 2019</div>
-            <div>
-              <h3 class="exp-role">Avionics Design Engineer</h3>
-              <div class="exp-org">Project AZM, Pakistan Aeronautical Complex</div>
-              <div class="exp-detail">
-                <ul>
-                  <li>Member of the radar development team. Radar feasibility studies and performance simulations for an AESA radar.</li>
-                  <li>CAD team contributor on aircraft cockpit design for FGFA, working within anthropometric and MIL-STD constraints.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="exp-toggle">Detail</div>
-          </li>
-
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============== SELECTED WORK ============== -->
-    <section id="work">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">04</div>
-          <h2 class="section-title">Selected Work</h2>
-        </header>
-
-        <div class="work-controls reveal">
-          <div class="work-filter" id="workFilter">
-            <button class="active" data-cat="all">All</button>
-            <button data-cat="radar">Radar / RF</button>
-            <button data-cat="ml">ML / DL</button>
-            <button data-cat="rf">RF Hardware</button>
-            <button data-cat="data">Data &amp; Tooling</button>
-          </div>
-          <div class="work-meta">
-            <span id="workCount">22</span> projects
-          </div>
+    <section class="block" id="publications" aria-labelledby="pub-h">
+      <div class="container block-grid">
+        <div class="block-head">
+          <h2 id="pub-h">Publications</h2>
+          <p class="block-intro">Each paper has a plain-language walkthrough.</p>
         </div>
-
-        <ul class="work-grid">
-          <li class="work-card reveal" data-cat="radar">
-            <div class="card-tag">Radar SP</div>
-            <h3>Passive Emitter Geolocation, TDoA &amp; FDoA</h3>
-            <p>QCLS-TDoA with iterative bias correction; two-step grid-search FDoA with Quasi-Newton optimization. RMSE 200 m at 400 km range, &lt; 300 ms compute.</p>
-            <div class="card-meta"><span>MATLAB</span><span>Python</span><span>Quasi-Newton</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="radar">
-            <div class="card-tag">Radar SP</div>
-            <h3>End-to-End Radar Simulator (SIL/HIL)</h3>
-            <p>Full radar simulator for testing RF front-end and signal processing chains for passive geolocation. Channel modeling, waveform synthesis, scenario generation, and sensor models. Built in 11 months.</p>
-            <div class="card-meta"><span>MATLAB</span><span>Simulink</span><span>HIL</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="radar">
-            <div class="card-tag">Radar SP</div>
-            <h3>Frequency Diverse Array, Moving Target Generalization</h3>
-            <p>Generalized the equivalent transmit beamforming (ETB) framework for moving targets. Closed-form expressions for beampattern dynamics and a new T<sub>3dB</sub> design metric. Published in IEEE TAES.</p>
-            <div class="card-meta"><span>FDA</span><span>ETB</span><span>IEEE TAES</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="radar">
-            <div class="card-tag">Radar SP</div>
-            <h3>Wavelet MRA Denoising for OTA Signals</h3>
-            <p>Time-invariant wavelet denoising for OTA reconstruction of pulse-compressed echoes. SNR gains up to 30%, timing accuracy under 100 ns. Deployed on UBX-160 hardware.</p>
-            <div class="card-meta"><span>Wavelet</span><span>UBX-160</span><span>SDR</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="radar">
-            <div class="card-tag">Radar SP</div>
-            <h3>Multi-Lateration &amp; Sensor Fusion</h3>
-            <p>Real-time multi-lateration algorithm for distributed asynchronous passive sensors. Sensor fusion across heterogeneous platforms. 20 m to 1050 m accuracy at 400 km.</p>
-            <div class="card-meta"><span>Sensor Fusion</span><span>EKF</span><span>Real-time</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">DSP Education</div>
-            <h3>TDoA Learning Suite</h3>
-            <p>Interactive suite that develops TDoA hyperbolic geometry from first principles. Publicly released on <a class="pub-walkthrough" href="https://github.com/abeernch/TDoA-Learning-Suite" target="_blank" rel="noopener">GitHub</a> with complete documentation. Open it in the <a class="pub-walkthrough" href="learning.html">Learning Lab</a>.</p>
-            <div class="card-meta"><span>Python</span><span>JavaScript</span><span>Jun 2026</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Estimation</div>
-            <h3>MLE-Assisted State-of-Charge Estimation for Li-ion Cells</h3>
-            <p>Maximum likelihood estimation to mitigate the effect of noise uncertainty in Kalman-filter state-of-charge estimation of Li-ion battery cells.</p>
-            <div class="card-meta"><span>MATLAB</span><span>Kalman Filter</span><span>Bayes</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="ml">
-            <div class="card-tag">ML / DL</div>
-            <h3>Real-Time Facial &amp; Emotion Recognition</h3>
-            <p>Cascaded CNN pipeline for facial detection, identity, and seven-class emotion recognition. Optimized for embedded inference. Final-year project, awarded Best FYP at NUST.</p>
-            <div class="card-meta"><span>CNN</span><span>OpenCV</span><span>Embedded</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="ml">
-            <div class="card-tag">ML / DL</div>
-            <h3>Radar Waveform Classification</h3>
-            <p>CNN classifier for radar waveform recognition under low-SNR conditions. Spectrogram and Wigner-Ville inputs, transfer learning from pretrained backbones.</p>
-            <div class="card-meta"><span>TensorFlow</span><span>Spectrogram</span><span>Transfer Learning</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="ml">
-            <div class="card-tag">ML / DL</div>
-            <h3>Object Detection in Aerial Imagery</h3>
-            <p>YOLO variants tuned for small-object detection in aerial and drone imagery. Custom anchor optimization and data augmentation pipelines.</p>
-            <div class="card-meta"><span>YOLO</span><span>PyTorch</span><span>Aerial</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="ml">
-            <div class="card-tag">ML / DL</div>
-            <h3>Real-Time Object Segmentation with PointRend</h3>
-            <p>Instance segmentation in images using the PointRend architecture, with point-based refinement of object boundaries.</p>
-            <div class="card-meta"><span>TensorFlow</span><span>Jupyter</span><span>Oct 2021</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="ml">
-            <div class="card-tag">Data Science</div>
-            <h3>Detecting Parkinson&rsquo;s Disease</h3>
-            <p>Machine-learning classifier for Parkinson&rsquo;s disease detection, built on gradient-boosted trees.</p>
-            <div class="card-meta"><span>XGBoost</span><span>scikit-learn</span><span>May 2024</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="rf">
-            <div class="card-tag">RF Hardware</div>
-            <h3>Mutual Coupling Pre-Distortion for FDA</h3>
-            <p>Real-time rectification of mutual-coupling effects in linear arrays via pre-distortion of jointly estimated coupling coefficients. HFSS-validated.</p>
-            <div class="card-meta"><span>HFSS</span><span>FDTD</span><span>FDA</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="rf">
-            <div class="card-tag">RF Hardware</div>
-            <h3>X-Band Patch Array Design</h3>
-            <p>Microstrip patch array design for X-band radar applications. Element coupling characterization, beamforming network synthesis, and matching network optimization.</p>
-            <div class="card-meta"><span>HFSS</span><span>ADS</span><span>X-band</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="rf">
-            <div class="card-tag">RF Hardware</div>
-            <h3>FGFA Cockpit CAD &amp; Avionics Suite</h3>
-            <p>CAD contribution to fifth-generation fighter aircraft cockpit design. Anthropometric layout, MIL-STD compliance, and integration with mission system avionics.</p>
-            <div class="card-meta"><span>CAD</span><span>MIL-STD</span><span>Avionics</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="rf">
-            <div class="card-tag">RF Hardware</div>
-            <h3>UWB RCS Reduction in a Compact Antipodal Vivaldi Antenna</h3>
-            <p>Radar cross-section reduction for a compact ultra-wideband antipodal Vivaldi antenna. Closed-boundary high-frequency structure design and analysis.</p>
-            <div class="card-meta"><span>HFSS</span><span>UWB</span><span>Nov 2019</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="rf">
-            <div class="card-tag">RF Hardware</div>
-            <h3>7th-Order Stepped-Impedance Low-Pass Filter</h3>
-            <p>Design, analysis and realization of a seventh-order stepped-impedance LPF, compared against other realizations through microwave circuit and multiport network analysis.</p>
-            <div class="card-meta"><span>ADS</span><span>Microwave</span><span>Mar 2021</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Data</div>
-            <h3>Channel Model Library</h3>
-            <p>Modular channel-modeling library covering Rician, Rayleigh, multipath, AWGN, TIREM, and ITU standards. Plug-in interface for radar and SDR simulators.</p>
-            <div class="card-meta"><span>MATLAB</span><span>Channel Modeling</span><span>Library</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Data</div>
-            <h3>Waveform Synthesis Toolkit</h3>
-            <p>Parametric waveform generator for FMCW, CW, pulse, M-PSK, FSK, and QAM. Used as the transmit-side reference inside the radar simulator and for SDR experiments.</p>
-            <div class="card-meta"><span>FMCW</span><span>QAM</span><span>SDR</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Data</div>
-            <h3>GDoP Analysis Tool</h3>
-            <p>Geometric Dilution of Precision analysis tool for sensor placement optimization in distributed passive geolocation networks. Visualizes RMSE bounds across area-of-interest.</p>
-            <div class="card-meta"><span>MATLAB</span><span>Optimization</span><span>Visualization</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Data</div>
-            <h3>Real-Time Tracker on UBX-160</h3>
-            <p>Embedded real-time tracker integrating multi-lateration estimates with motion models. Deployed and field-tested on UBX-160 hardware.</p>
-            <div class="card-meta"><span>UBX-160</span><span>Embedded</span><span>Real-time</span></div>
-          </li>
-
-          <li class="work-card reveal" data-cat="data">
-            <div class="card-tag">Data</div>
-            <h3>Strava Ride Data Analysis &amp; Visualization</h3>
-            <p>Analysis and visualization of personal endurance-training data, synced daily into the <a class="pub-walkthrough" href="strava.html">training log</a>. In progress.</p>
-            <div class="card-meta"><span>Python</span><span>pandas</span><span>Power BI</span></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============== PUBLICATIONS ============== -->
-    <section id="publications">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">05</div>
-          <h2 class="section-title">Publications</h2>
-        </header>
-
-        <ol class="pub-list">
-          <li class="pub-item">
-            <div class="pub-num">P/01</div>
+        <ol class="pubs" role="list">
+          <li class="pub">
+            <span class="pub-year">2026</span>
             <div>
-              <h3 class="pub-title">Effect of Target Motion on Equivalent Transmit Beamforming for the Frequency Diverse Array</h3>
-              <div class="pub-meta">A. N. Chaudhry, H. S. Mir, K. T. Wong &middot; IEEE Transactions on Aerospace and Electronic Systems &middot; doi: 10.1109/TAES.2023.3282192</div>
-              <div class="pub-actions">
-                <a class="pub-walkthrough" href="research-fda.html">Read walkthrough →</a>
-              </div>
+              <h3 class="pub-title"><a href="research-tvsd.html">A closed-form noise-sensitivity asymmetry for causal branch selection in minimal-array TDoA localization</a></h3>
+              <p class="pub-authors"><strong>A. N. Chaudhry</strong>, S. Liaquat, H. S. Mir</p>
+              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems, <span class="pub-status">accepted for publication</span>. <span class="doi">doi:10.1109/TAES.2026.3768140</span></p>
+              <p class="pub-links">
+                <a href="research-tvsd.html">Walkthrough</a>
+                <!-- When the IEEE Xplore Early Access page is live, change this to https://doi.org/10.1109/TAES.2026.3768140 labelled IEEE Xplore -->
+                <a class="ext" href="https://arxiv.org/abs/2607.10129" target="_blank" rel="noopener">arXiv preprint<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </p>
             </div>
-            <a class="pub-link" href="https://doi.org/10.1109/TAES.2023.3282192" target="_blank" rel="noopener">IEEE Xplore ↗</a>
           </li>
-          <li class="pub-item">
-            <div class="pub-num">P/02</div>
+          <li class="pub">
+            <span class="pub-year">2026</span>
             <div>
-              <h3 class="pub-title">A Closed-Form Noise-Sensitivity Asymmetry for Causal Branch Selection in Minimal-Array TDoA Localization</h3>
-              <div class="pub-meta">A. N. Chaudhry, S. Liaquat, H. S. Mir &middot; IEEE Transactions on Aerospace and Electronic Systems &middot; accepted for publication &middot; doi: 10.1109/TAES.2026.3768140 &middot; arXiv:2607.10129</div>
-              <div class="pub-actions">
-                <a class="pub-walkthrough" href="research-tvsd.html">Read walkthrough →</a>
-              </div>
+              <h3 class="pub-title"><a href="research-kappa.html">κ: a geometry-quality metric complementary to GDoP for closed-form TDoA multilateration</a></h3>
+              <p class="pub-authors"><strong>A. N. Chaudhry</strong>, S. Liaquat, H. S. Mir</p>
+              <p class="pub-venue">Under review, IEEE Transactions on Aerospace and Electronic Systems (TAES-2026-2036).</p>
+              <p class="pub-links">
+                <a href="research-kappa.html">Walkthrough</a>
+                <a class="ext" href="https://arxiv.org/abs/2606.14372" target="_blank" rel="noopener">arXiv preprint<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </p>
             </div>
-            <!-- DOI assigned at acceptance. Swap this link to https://doi.org/10.1109/TAES.2026.3768140 (label IEEE Xplore) once the Early Access record resolves -->
-            <a class="pub-link" href="https://arxiv.org/abs/2607.10129" target="_blank" rel="noopener">arXiv ↗</a>
           </li>
-          <li class="pub-item">
-            <div class="pub-num">P/03</div>
+          <li class="pub">
+            <span class="pub-year">2026</span>
             <div>
-              <h3 class="pub-title">&kappa;: A Geometry-Quality Metric Complementary to GDoP for Closed-Form TDoA Multilateration</h3>
-              <div class="pub-meta">A. N. Chaudhry, S. Liaquat, H. S. Mir &middot; arXiv:2606.14372 &middot; under review at IEEE TAES (TAES-2026-2036)</div>
-              <div class="pub-actions">
-                <a class="pub-walkthrough" href="research-kappa.html">Read walkthrough →</a>
-              </div>
+              <h3 class="pub-title">TokenDSP: training-free prompt compression via spectral residual and information-theoretic analysis of token embeddings</h3>
+              <p class="pub-authors">M. Khadim, S. Liaquat, <strong>A. N. Chaudhry</strong></p>
+              <p class="pub-venue">Under review, IEEE Transactions on Audio, Speech and Language Processing.</p>
             </div>
-            <a class="pub-link" href="https://arxiv.org/abs/2606.14372" target="_blank" rel="noopener">arXiv ↗</a>
           </li>
-          <li class="pub-item">
-            <div class="pub-num">P/04</div>
+          <li class="pub">
+            <span class="pub-year">2023</span>
             <div>
-              <h3 class="pub-title">TokenDSP: Training-Free Prompt Compression via Spectral Residual and Information-Theoretic Analysis of Token Embeddings</h3>
-              <div class="pub-meta">M. Khadim, S. Liaquat, A. N. Chaudhry &middot; under review at IEEE Transactions on Audio, Speech and Language Processing</div>
+              <h3 class="pub-title"><a href="research-fda.html">Effect of target motion on equivalent transmit beamforming for the frequency diverse array</a></h3>
+              <p class="pub-authors"><strong>A. N. Chaudhry</strong>, H. S. Mir, K. T. Wong</p>
+              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems. <span class="doi">doi:10.1109/TAES.2023.3282192</span></p>
+              <p class="pub-links">
+                <a href="research-fda.html">Walkthrough</a>
+                <a class="ext" href="https://doi.org/10.1109/TAES.2023.3282192" target="_blank" rel="noopener">IEEE Xplore<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </p>
             </div>
-            <span class="pub-link">Under review</span>
           </li>
-          <li class="pub-item">
-            <div class="pub-num">T/01</div>
+          <li class="pub">
+            <span class="pub-year">2021</span>
             <div>
-              <h3 class="pub-title">Practical Considerations in Frequency Diverse Array Radar Signal Processing</h3>
-              <div class="pub-meta">MS Thesis &middot; American University of Sharjah &middot; April 2021</div>
-              <div class="pub-actions">
-                <a class="pub-walkthrough" href="research-thesis.html">Read walkthrough →</a>
-              </div>
+              <h3 class="pub-title"><a href="research-thesis.html">Practical considerations in frequency diverse array radar signal processing</a></h3>
+              <p class="pub-venue">MS thesis, American University of Sharjah.</p>
+              <p class="pub-links"><a href="research-thesis.html">Walkthrough</a></p>
             </div>
-            <a class="pub-link" href="https://github.com/abeernch" target="_blank" rel="noopener">Access ↗</a>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============== RECOGNITION ============== -->
-    <section id="recognition">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">06</div>
-          <h2 class="section-title">Recognition</h2>
-        </header>
-
-        <ul class="rec-list">
-          <li>
-            <div class="rec-year">2023</div>
-            <div class="rec-title">Marie Sklodowska-Curie Actions Doctoral Networks Fellowship<em>Project INTEGRATE</em></div>
+    <section class="block" id="experience" aria-labelledby="exp-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="exp-h">Experience</h2></div>
+        <ol class="roles" role="list">
+          <li class="role is-open">
+            <button class="role-head" type="button" aria-expanded="true" aria-controls="role-1">
+              <span>
+                <span class="role-title">Senior Signal Processing Engineer</span>
+                <span class="role-org">National Aerospace Science and Technology Park (NASTP)</span>
+                <span class="role-dates">April 2025 to present</span>
+              </span>
+              <span class="role-toggle"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><span class="sr-only">Show or hide details</span></span>
+            </button>
+            <div class="role-body" id="role-1"><div>
+              <ul>
+                <li>CRLB and ANEES based performance evaluation and Monte Carlo analysis for localization algorithms. Radar data analysis to find missed detections, estimation errors and tracking failures, packaged as repeatable analysis tools.</li>
+                <li>Developed and integrated a real-time, solvability-region-aware root-dynamics method for choosing among analytical TDoA candidate solutions, with transition-aware regularization near the leading-coefficient degeneracy of the quadratic. The theory is in my <a href="research-tvsd.html">accepted IEEE TAES paper</a>.</li>
+                <li>Authored the System Requirement Document for a localization system: 200+ requirements traced from stakeholder needs through compliance matrices, standards mapping and a risk register.</li>
+              </ul>
+            </div></div>
           </li>
-          <li>
-            <div class="rec-year">2023</div>
-            <div class="rec-title">University International Postgraduate Award (UIPA)<em>UNSW, Australia</em></div>
+          <li class="role">
+            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-2">
+              <span>
+                <span class="role-title">Digital Signal Processing Simulation Engineer</span>
+                <span class="role-org">National Aerospace Science and Technology Park (NASTP)</span>
+                <span class="role-dates">December 2021 to March 2025</span>
+              </span>
+              <span class="role-toggle"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><span class="sr-only">Show or hide details</span></span>
+            </button>
+            <div class="role-body" id="role-2"><div>
+              <ul>
+                <li>Designed and implemented a quadratically constrained least squares (QCLS) TDoA localization algorithm with iterative bias correction, eigenvalue decomposition, Tikhonov regularization and nonlinear optimization.</li>
+                <li>Built a two-step grid-search FDoA localization solver with quasi-Newton optimization: 200 m RMSE at 400 km range, computed in under 300 ms.</li>
+                <li>Computed and integrated geometric dilution of precision (GDoP) analysis to optimize sensor network layouts for passive geolocation.</li>
+                <li>Developed a multilateration and sensor-fusion algorithm for distributed asynchronous passive sensors, integrated with hardware for full-scale prototyping: 20 m to 1050 m accuracy at 400 km range.</li>
+                <li>Delivered an end-to-end radar simulator in under 11 months for SIL and HIL testing of target characteristics, clutter, noise, the RF front end and the signal processing chain.</li>
+                <li>Integrated channel models (Rician, Rayleigh, multipath, AWGN, TIREM, ITU standards) and waveform synthesis (FMCW, CW, pulse, M-PSK, FSK, QAM) into the simulator.</li>
+                <li>Applied time-invariant wavelet denoising and wavelet MRA to over-the-air signals: up to 30% SNR improvement and timing accuracy under 100 ns.</li>
+                <li>Deployed and tested multilateration algorithms and a real-time tracker on UBX-160 embedded hardware.</li>
+                <li>Developed resource-constrained algorithms for signal feature extraction.</li>
+              </ul>
+            </div></div>
           </li>
-          <li>
-            <div class="rec-year">2019</div>
-            <div class="rec-title">Rectors&rsquo; Gold Medal, Best Final Year Project<em>Avionics Engineering, NUST</em></div>
+          <li class="role">
+            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-3">
+              <span>
+                <span class="role-title">Graduate Research and Teaching Assistant</span>
+                <span class="role-org">American University of Sharjah, UAE</span>
+                <span class="role-dates">September 2019 to June 2021</span>
+              </span>
+              <span class="role-toggle"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><span class="sr-only">Show or hide details</span></span>
+            </button>
+            <div class="role-body" id="role-3"><div>
+              <ul>
+                <li>Reviewed contemporary frequency diverse array (FDA) research and identified lapses in fundamental assumptions for FDA used as a primary radar transceiver with equivalent transmit beamforming.</li>
+                <li>Rectified mutual-coupling effects in arrays in real time by pre-distorting jointly estimated coupling coefficients.</li>
+                <li>Ran FDTD simulations in HFSS with closed boundary conditions to study mutual coupling in FDA.</li>
+                <li>Managed five undergraduate labs, graded coursework for eight courses, and ran seminars and workshops.</li>
+              </ul>
+            </div></div>
           </li>
-          <li>
-            <div class="rec-year">2019</div>
-            <div class="rec-title">Best Avionics Suite Design<em>NUST</em></div>
+          <li class="role">
+            <button class="role-head" type="button" aria-expanded="false" aria-controls="role-4">
+              <span>
+                <span class="role-title">Avionics Design Engineer</span>
+                <span class="role-org">Project AZM, Pakistan Aeronautical Complex</span>
+                <span class="role-dates">April 2019 to September 2019</span>
+              </span>
+              <span class="role-toggle"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg><span class="sr-only">Show or hide details</span></span>
+            </button>
+            <div class="role-body" id="role-4"><div>
+              <ul>
+                <li>Member of the radar development team: feasibility studies and performance simulations for an AESA radar.</li>
+                <li>CAD contributor on cockpit design for a fifth-generation fighter aircraft, within anthropometric and MIL-STD constraints.</li>
+              </ul>
+            </div></div>
           </li>
-          <li>
-            <div class="rec-year">2019</div>
-            <div class="rec-title">Best Community Service</div>
-          </li>
-          <li>
-            <div class="rec-year">2019 to 2021</div>
-            <div class="rec-title">International Graduate Student Scholarship<em>American University of Sharjah</em></div>
-          </li>
-          <li>
-            <div class="rec-year">2017 to 2019</div>
-            <div class="rec-title">Academic Mentor<em>College of Aeronautical Engineering, NUST</em></div>
-          </li>
-          <li>
-            <div class="rec-year">Member</div>
-            <div class="rec-title">Pakistan Engineering Council<em>Registered Engineer, AERO/2597</em></div>
-          </li>
-          <li>
-            <div class="rec-year">Member</div>
-            <div class="rec-title">Royal Aeronautical Society<em>Young Member (YRAeS)</em></div>
-          </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
-    <!-- ============== ENGLISH PROFICIENCY ============== -->
-    <section id="english-proficiency">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">07</div>
-          <h2 class="section-title">English Proficiency</h2>
-        </header>
-
-        <div class="lang-grid">
-          <article class="lang-card pte reveal">
-            <div class="lang-card-head">
-              <span class="lang-test">PTE Academic</span>
-              <span class="lang-date">24 Jun 2023</span>
-            </div>
-            <div class="lang-overall">
-              <span class="lang-score">90<span class="of">/90</span></span>
-              <span class="lang-grade">Perfect score &middot; Overall</span>
-            </div>
-            <div class="lang-breakdown">
-              <div class="lang-skill"><span class="lang-skill-label">Listening</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:100%"></span></span><span class="lang-skill-num">90</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Reading</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:100%"></span></span><span class="lang-skill-num">90</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Speaking</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:100%"></span></span><span class="lang-skill-num">90</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Writing</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:100%"></span></span><span class="lang-skill-num">90</span></div>
-            </div>
-          </article>
-
-          <article class="lang-card toefl reveal">
-            <div class="lang-card-head">
-              <span class="lang-test">TOEFL iBT</span>
-              <span class="lang-date">13 Jul 2019</span>
-            </div>
-            <div class="lang-overall">
-              <span class="lang-score">102<span class="of">/120</span></span>
-              <span class="lang-grade">High proficiency &middot; ETS</span>
-            </div>
-            <div class="lang-breakdown">
-              <div class="lang-skill"><span class="lang-skill-label">Reading</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:83%"></span></span><span class="lang-skill-num">25</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Listening</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:90%"></span></span><span class="lang-skill-num">27</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Speaking</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:83%"></span></span><span class="lang-skill-num">25</span></div>
-              <div class="lang-skill"><span class="lang-skill-label">Writing</span><span class="lang-skill-bar"><span class="bar-fill" style="--pct:83%"></span></span><span class="lang-skill-num">25</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== CAPABILITIES ============== -->
-    <section id="capabilities">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">08</div>
-          <h2 class="section-title">Capabilities</h2>
-        </header>
-
-        <div class="cap-grid">
-          <div class="cap-block reveal">
-            <h4>Programming</h4>
-            <ul class="cap-list">
-              <li class="adv">MATLAB <span class="level">/ adv</span></li>
-              <li class="adv">Python <span class="level">/ adv</span></li>
-              <li>C++</li>
-              <li>SQL <span class="level">/ int</span></li>
-              <li>LabView <span class="level">/ int</span></li>
-              <li>Verilog <span class="level">/ basic</span></li>
-            </ul>
+    <section class="block" id="work" aria-labelledby="work-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="work-h">Projects</h2></div>
+        <div>
+          <div class="seg" id="workFilter" role="group" aria-label="Filter projects">
+            <button type="button" data-cat="all" aria-pressed="true">All</button>
+            <button type="button" data-cat="radar" aria-pressed="false">Radar and geolocation</button>
+            <button type="button" data-cat="ml" aria-pressed="false">Machine learning</button>
+            <button type="button" data-cat="rf" aria-pressed="false">RF hardware</button>
+            <button type="button" data-cat="data" aria-pressed="false">Tools and data</button>
           </div>
-          <div class="cap-block reveal">
-            <h4>ML / Numerics / Optimization</h4>
-            <ul class="cap-list">
-              <li>TensorFlow</li><li>Keras</li><li>OpenCV</li><li>XGBoost</li>
-              <li>scikit-learn</li><li>NumPy</li><li>SciPy</li><li>pandas</li>
-              <li>Matplotlib</li><li>seaborn</li><li>YALMIP</li><li>MOSEK</li>
-            </ul>
-          </div>
-          <div class="cap-block reveal">
-            <h4>Engineering Software</h4>
-            <ul class="cap-list">
-              <li class="adv">Ansys HFSS <span class="level">/ adv</span></li>
-              <li class="adv">Keysight ADS <span class="level">/ adv</span></li>
-              <li class="adv">MultiSim <span class="level">/ adv</span></li>
-              <li>Vivado EDA <span class="level">/ basic</span></li>
-            </ul>
-          </div>
-          <div class="cap-block reveal">
-            <h4>Methods &amp; Domains</h4>
-            <ul class="cap-list">
-              <li>Passive geolocation (TDoA, FDoA)</li>
-              <li>Closed-form TDoA (QCLS)</li>
-              <li>CRLB / ANEES evaluation</li>
-              <li>Monte Carlo analysis</li>
-              <li>Multi-lateration</li>
-              <li>GDoP analysis</li>
-              <li>Wavelet MRA</li>
-              <li>Kalman / EKF</li>
-              <li>FDA radar</li>
-              <li>FDTD</li>
-              <li>Channel modeling</li>
-              <li>Waveform synthesis</li>
-              <li>Transfer learning</li>
-            </ul>
-          </div>
-          <div class="cap-block reveal">
-            <h4>Systems Engineering</h4>
-            <ul class="cap-list">
-              <li>Requirements definition</li>
-              <li>Traceability &amp; compliance matrices</li>
-              <li>Risk registers</li>
-              <li>ISO 9001:2015</li>
-              <li>ISO 19011:2018</li>
-            </ul>
-          </div>
-          <div class="cap-block reveal">
-            <h4>Tooling</h4>
-            <ul class="cap-list">
-              <li>Git</li>
-              <li>Notion</li>
-              <li>LaTeX</li>
-              <li>Power BI</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== OUTSIDE WORK ============== -->
-    <section id="outside">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">09</div>
-          <h2 class="section-title">Outside Work</h2>
-        </header>
-
-        <div class="outside-intro reveal">
-          <p class="outside-lead">
-            Long-distance cycling, aerial photography and travel. The cycling data forms the basis of the <em>Strava Ride Analysis</em> project.
-          </p>
-          <div class="outside-links">
-            <a class="outside-link" href="strava.html">
-              <span>Training log</span>
-              <span class="arr">→</span>
-            </a>
-            <a class="outside-link" href="photography.html">
-              <span>Photography</span>
-              <span class="arr">→</span>
-            </a>
-            <a class="outside-link outside-link-ext" href="https://www.strava.com/athletes/29825060" target="_blank" rel="noopener">
-              <span>Follow on Strava</span>
-              <span class="arr">↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="outside-grid reveal">
-          <article class="outside-cell">
-            <span class="outside-num">O / 01</span>
-            <h3>Long-distance <em>cycling</em></h3>
-            <p>Endurance road riding. Logging routes and training data on Strava, the same dataset used in the Strava Ride Analysis project.</p>
-            <span class="outside-meta">Cycling &middot; Running &middot; Swimming</span>
-          </article>
-
-          <article class="outside-cell">
-            <span class="outside-num">O / 02</span>
-            <h3>Drone <em>photo &amp; video</em></h3>
-            <p>Aerial composition and route scouting, covering the landscapes travelled by bicycle.</p>
-            <span class="outside-meta">Hobbyist FPV</span>
-          </article>
-
-          <article class="outside-cell">
-            <span class="outside-num">O / 03</span>
-            <h3>Travel &amp; <em>outdoor exploration</em></h3>
-            <p>Long trips and unfamiliar terrain, undertaken as schedule permits.</p>
-            <span class="outside-meta">When the work is done</span>
-          </article>
-
-          <article class="outside-cell">
-            <span class="outside-num">O / 04</span>
-            <h3>Mentoring &amp; <em>community</em></h3>
-            <p>Academic mentor at NUST (2017 to 2019), IEEE Student Officer at AUS, general volunteer with Acts of Kindness Pakistan.</p>
-            <span class="outside-meta">Pay it forward</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============== CONTACT ============== -->
-    <section id="contact">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">10</div>
-          <h2 class="section-title">Contact</h2>
-        </header>
-
-        <div class="contact-grid contact-icons-only">
-          <ul class="contact-list contact-icons reveal-stagger" aria-label="Contact links">
-            <li>
-              <a class="contact-icon-link" href="mailto:abeerchaudhryofficial@gmail.com" aria-label="Email" data-platform="Email" title="Email">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3.5" y="5.5" width="17" height="13" rx="1.4"></rect>
-                  <path d="M4.5 7l7.5 6 7.5-6"></path>
-                </svg>
-                <span class="sr-only">Email</span>
-              </a>
+          <p class="seg-count" aria-live="polite"><span id="workCount">22</span> projects</p>
+          <ul class="projects" id="projectList" role="list">
+            <li class="project" data-cat="radar">
+              <h3>Passive emitter geolocation with TDoA and FDoA</h3>
+              <p>QCLS TDoA with iterative bias correction, and two-step grid-search FDoA with quasi-Newton optimization. 200 m RMSE at 400 km range, under 300 ms compute.</p>
+              <p class="tools">MATLAB, Python</p>
             </li>
-            <li>
-              <a class="contact-icon-link" href="https://linkedin.com/in/abeer-ch/" target="_blank" rel="noopener" aria-label="LinkedIn" data-platform="LinkedIn" title="LinkedIn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6.2 9.6v8.5"></path>
-                  <path d="M6.2 6.1v.1"></path>
-                  <path d="M10.5 18.1V9.6"></path>
-                  <path d="M10.5 13.1c0-2 1.3-3.7 3.5-3.7 2.1 0 3.4 1.4 3.4 3.8v4.9"></path>
-                  <path d="M3.8 3.8h16.4v16.4H3.8z"></path>
-                </svg>
-                <span class="sr-only">LinkedIn</span>
-              </a>
+            <li class="project" data-cat="radar">
+              <h3>End-to-end radar simulator for SIL and HIL testing</h3>
+              <p>Simulator for the RF front end and signal processing chain of passive geolocation systems, with channel models, waveform synthesis, scenario generation and sensor models. Built in 11 months.</p>
+              <p class="tools">MATLAB, Simulink</p>
             </li>
-            <li>
-              <a class="contact-icon-link" href="https://github.com/abeernch" target="_blank" rel="noopener" aria-label="GitHub" data-platform="GitHub" title="GitHub">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3.6a8.5 8.5 0 0 0-2.7 16.6c.4.1.5-.2.5-.4v-1.5c-2.2.5-2.7-.9-2.7-.9-.4-.9-.9-1.1-.9-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.8 2.3.6.1-.5.3-.8.5-1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.2-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.3.8.7-.2 1.4-.3 2.1-.3s1.4.1 2.1.3c1.6-1 2.3-.8 2.3-.8.5 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.2 0 3-1.8 3.7-3.6 3.9.3.2.6.7.6 1.4v2.2c0 .2.1.5.6.4A8.5 8.5 0 0 0 12 3.6z"></path>
-                </svg>
-                <span class="sr-only">GitHub</span>
-              </a>
+            <li class="project" data-cat="radar">
+              <h3>Frequency diverse array under target motion</h3>
+              <p>Generalized the equivalent transmit beamforming framework to moving targets, with closed-form beampattern dynamics and a new dwell-time design metric. Published in IEEE TAES.</p>
+              <p class="tools">MATLAB</p>
+            </li>
+            <li class="project" data-cat="radar">
+              <h3>Multilateration and sensor fusion</h3>
+              <p>Real-time multilateration for distributed asynchronous passive sensors, fused across heterogeneous platforms. 20 m to 1050 m accuracy at 400 km.</p>
+              <p class="tools">MATLAB, EKF</p>
+            </li>
+            <li class="project" data-cat="radar">
+              <h3>Wavelet denoising for over-the-air signals</h3>
+              <p>Time-invariant wavelet denoising for reconstructing pulse-compressed echoes. Up to 30% SNR gain and timing accuracy under 100 ns, deployed on UBX-160 hardware.</p>
+              <p class="tools">MATLAB, SDR</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>TDoA Learning Suite</h3>
+              <p>Interactive suite that develops TDoA hyperbolic geometry from first principles. Open it in the <a href="learning.html">learning lab</a> or read the code on <a class="ext" href="https://github.com/abeernch/TDoA-Learning-Suite" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>.</p>
+              <p class="tools">Python, JavaScript, June 2026</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>GDoP analysis tool</h3>
+              <p>Geometric dilution of precision analysis for sensor placement in distributed passive geolocation networks, with RMSE bounds mapped over the area of interest.</p>
+              <p class="tools">MATLAB</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>Maximum-likelihood state-of-charge estimation for Li-ion cells</h3>
+              <p>Maximum likelihood estimation to mitigate the effect of noise uncertainty in Kalman-filter state-of-charge estimation of Li-ion battery cells.</p>
+              <p class="tools">MATLAB, October 2020</p>
+            </li>
+            <li class="project" data-cat="ml">
+              <h3>Real-time facial and emotion recognition</h3>
+              <p>Cascaded CNN pipeline for face detection, identity and seven-class emotion recognition, optimized for embedded inference.</p>
+              <p class="tools">Keras, OpenCV, October 2019</p>
+            </li>
+            <li class="project" data-cat="ml">
+              <h3>Radar waveform classification</h3>
+              <p>CNN classifier for radar waveform recognition at low SNR, using spectrogram and Wigner-Ville inputs with transfer learning from pretrained backbones.</p>
+              <p class="tools">TensorFlow</p>
+            </li>
+            <li class="project" data-cat="ml">
+              <h3>Object detection in aerial imagery</h3>
+              <p>YOLO variants tuned for small objects in aerial and drone imagery, with custom anchor optimization and data augmentation.</p>
+              <p class="tools">PyTorch</p>
+            </li>
+            <li class="project" data-cat="ml">
+              <h3>Object segmentation with PointRend</h3>
+              <p>Instance segmentation in images using the PointRend architecture, which refines object boundaries point by point.</p>
+              <p class="tools">TensorFlow, October 2021</p>
+            </li>
+            <li class="project" data-cat="ml">
+              <h3>Detecting Parkinson's disease</h3>
+              <p>Machine-learning classifier for Parkinson's disease detection, built on gradient-boosted trees.</p>
+              <p class="tools">XGBoost, scikit-learn, May 2024</p>
+            </li>
+            <li class="project" data-cat="rf">
+              <h3>Mutual coupling pre-distortion for FDA</h3>
+              <p>Real-time correction of mutual coupling in linear arrays by pre-distorting jointly estimated coupling coefficients, validated in HFSS.</p>
+              <p class="tools">HFSS</p>
+            </li>
+            <li class="project" data-cat="rf">
+              <h3>RCS reduction in a compact UWB antipodal Vivaldi antenna</h3>
+              <p>Radar cross-section reduction for a compact ultra-wideband antipodal Vivaldi antenna, with closed-boundary high-frequency structure design and analysis.</p>
+              <p class="tools">HFSS, November 2019</p>
+            </li>
+            <li class="project" data-cat="rf">
+              <h3>Seventh-order stepped-impedance low-pass filter</h3>
+              <p>Design, analysis and realization of a seventh-order stepped-impedance LPF, compared with other realizations through microwave circuit and multiport network analysis.</p>
+              <p class="tools">ADS, March 2021</p>
+            </li>
+            <li class="project" data-cat="rf">
+              <h3>X-band patch array design</h3>
+              <p>Microstrip patch array for X-band radar, with element coupling characterization, beamforming network synthesis and matching network optimization.</p>
+              <p class="tools">HFSS, ADS</p>
+            </li>
+            <li class="project" data-cat="rf">
+              <h3>Fighter cockpit CAD and avionics suite</h3>
+              <p>CAD contribution to a fifth-generation fighter cockpit: anthropometric layout, MIL-STD compliance and integration with mission avionics.</p>
+              <p class="tools">CAD</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>Channel model library</h3>
+              <p>Modular channel-modeling library covering Rician, Rayleigh, multipath, AWGN, TIREM and ITU standards, with a plug-in interface for radar and SDR simulators.</p>
+              <p class="tools">MATLAB</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>Waveform synthesis toolkit</h3>
+              <p>Parametric generator for FMCW, CW, pulse, M-PSK, FSK and QAM waveforms. The transmit-side reference inside the radar simulator and for SDR experiments.</p>
+              <p class="tools">MATLAB</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>Real-time tracker on UBX-160</h3>
+              <p>Embedded tracker that combines multilateration estimates with motion models, deployed and field-tested on UBX-160 hardware.</p>
+              <p class="tools">Embedded C</p>
+            </li>
+            <li class="project" data-cat="data">
+              <h3>Ride data analysis and visualization</h3>
+              <p>Analysis of personal endurance-training data, synced daily into the <a href="strava.html">training log</a>. In progress.</p>
+              <p class="tools">Python, pandas, Power BI</p>
             </li>
           </ul>
+          <div class="more-row">
+            <button class="btn" type="button" id="moreProjects" aria-controls="projectList" aria-expanded="false">Show all 22 projects</button>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="education" aria-labelledby="edu-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="edu-h">Education</h2></div>
+        <div class="facts two">
+          <div class="fact">
+            <h3>MS, Electrical Engineering</h3>
+            <p class="where">American University of Sharjah, UAE</p>
+            <p class="when">2019 to 2021</p>
+            <p>CGPA 3.78 / 4.00. Specialization in radar signal processing and deep learning. International Graduate Scholarship.</p>
+          </div>
+          <div class="fact">
+            <h3>BE, Avionics Engineering</h3>
+            <p class="where">National University of Sciences and Technology (NUST), Pakistan</p>
+            <p class="when">2014 to 2019</p>
+            <p>CGPA 3.32 / 4.00. University Gold Medal for the best final year project, Best Avionics System Design, Commandant's Honors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="skills-h">Skills</h2></div>
+        <dl class="skills">
+          <div><dt>Methods</dt><dd>Passive geolocation (TDoA, FDoA), closed-form TDoA (QCLS), multilateration, GDoP analysis, CRLB and ANEES evaluation, Monte Carlo analysis, Kalman and EKF filtering, wavelet MRA, FDA radar, FDTD, channel modeling, waveform synthesis</dd></div>
+          <div><dt>Languages</dt><dd>MATLAB (advanced), Python (advanced), C++, SQL, LabVIEW, Verilog</dd></div>
+          <div><dt>Numerics and ML</dt><dd>NumPy, SciPy, pandas, scikit-learn, XGBoost, TensorFlow, Keras, OpenCV, YALMIP, MOSEK</dd></div>
+          <div><dt>Engineering software</dt><dd>Ansys HFSS, Keysight ADS, Multisim, Vivado</dd></div>
+          <div><dt>Systems engineering</dt><dd>Requirements definition, traceability and compliance matrices, risk registers, ISO 9001:2015, ISO 19011:2018</dd></div>
+          <div><dt>Tools</dt><dd>Git, LaTeX, Notion, Power BI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block" id="recognition" aria-labelledby="rec-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="rec-h">Awards and memberships</h2></div>
+        <div>
+          <ul class="awards" role="list">
+            <li><span class="yr">2023</span><span class="what">Marie Skłodowska-Curie Actions Doctoral Networks fellowship<span>Project INTEGRATE</span></span></li>
+            <li><span class="yr">2023</span><span class="what">University International Postgraduate Award (UIPA)<span>University of New South Wales, Australia</span></span></li>
+            <li><span class="yr">2019–2021</span><span class="what">International Graduate Student Scholarship<span>American University of Sharjah</span></span></li>
+            <li><span class="yr">2019</span><span class="what">Rector's Gold Medal for the best final year project<span>Avionics Engineering, NUST</span></span></li>
+            <li><span class="yr">2019</span><span class="what">Best Avionics Suite Design</span></li>
+            <li><span class="yr">2019</span><span class="what">Best Community Service</span></li>
+            <li><span class="yr">2017–2019</span><span class="what">Academic mentor<span>College of Aeronautical Engineering, NUST</span></span></li>
+            <li><span class="yr">Member</span><span class="what">Pakistan Engineering Council<span>Registered engineer, AERO/2597</span></span></li>
+            <li><span class="yr">Member</span><span class="what">Royal Aeronautical Society<span>Young member</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="english" aria-labelledby="eng-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="eng-h">English tests</h2></div>
+        <div class="facts two">
+          <div class="fact">
+            <h3>PTE Academic: 90 / 90</h3>
+            <p class="when">June 2023</p>
+            <p>90 in listening, reading, speaking and writing.</p>
+          </div>
+          <div class="fact">
+            <h3>TOEFL iBT: 102 / 120</h3>
+            <p class="when">July 2019</p>
+            <p>Reading 25, listening 27, speaking 25, writing 25.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="outside" aria-labelledby="out-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="out-h">Outside work</h2></div>
+        <div class="prose">
+          <p>I ride, run and swim long distances, fly a drone for aerial photography, and travel when work allows. The ride data feeds my training log. I also volunteer with Acts of Kindness Pakistan.</p>
+          <p class="pub-links">
+            <a href="strava.html">Training log</a>
+            <a class="ext" href="https://www.strava.com/athletes/29825060" target="_blank" rel="noopener">Strava profile<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="contact-h">Contact</h2></div>
+        <ul class="contact-list" role="list">
+          <li><a href="mailto:abeerchaudhryofficial@gmail.com"><span class="label">Email</span><span class="value">abeerchaudhryofficial@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/abeer-ch/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/abeer-ch</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="https://github.com/abeernch" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="value">github.com/abeernch</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
+          <li><a href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf"><span class="label">Resume</span><span class="value">PDF, 2 pages</span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
@@ -829,13 +503,16 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
-      <a class="footer-top" href="#">Top ↑</a>
+      <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
+      <nav aria-label="Footer">
+        <a href="research.html">Research</a>
+        <a href="learning.html">Learning lab</a>
+        <a href="strava.html">Training log</a>
+      </nav>
     </div>
   </footer>
 
-  <img class="analytics-tracker" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fabeernch.github.io%2Fportfolio%2F&label=Portfolio%20Views&countColor=%23161614&labelColor=%23F1EDE5&style=flat" alt="" aria-hidden="true" width="1" height="1" decoding="async" />
+  <img class="sr-only" src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fabeernch.github.io%2Fportfolio%2F&label=Portfolio%20Views&countColor=%23161614&labelColor=%23F1EDE5&style=flat" alt="" aria-hidden="true" width="1" height="1" decoding="async" />
   <script src="main.js"></script>
-
 </body>
 </html>

@@ -1,197 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learning Lab &middot; Abeer Nasir Chaudhry</title>
-  <meta name="description" content="Interactive signal processing learning modules by Abeer Nasir Chaudhry, starting with the TDoA Suite for passive geolocation principles." />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
-  <script>
-    (function() {
-      var stored = localStorage.getItem('theme');
-      var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var theme = stored || (sysDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Learning lab | Abeer Nasir Chaudhry</title>
+ <meta name="description" content="Interactive modules on TDoA localization and signal processing: hyperbolic geometry, estimator behaviour and receiver placement, explored directly." />
+ <link rel="canonical" href="https://abeernch.github.io/portfolio/learning.html" />
+ <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+ <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
+ <meta property="og:type" content="article" />
+ <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
+ <meta property="og:title" content="Learning lab | Abeer Nasir Chaudhry" />
+ <meta property="og:description" content="Interactive modules on TDoA localization and signal processing: hyperbolic geometry, estimator behaviour and receiver placement, explored directly." />
+ <meta property="og:url" content="https://abeernch.github.io/portfolio/learning.html" />
+ <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
+ <meta name="twitter:card" content="summary_large_image" />
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+ <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+ <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ <link rel="stylesheet" href="styles.css" />
+ <script>
+   (function() {
+     var stored = localStorage.getItem('theme');
+     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+     document.documentElement.setAttribute('data-theme', stored || (sysDark ? 'dark' : 'light'));
+   })();
+ </script>
 </head>
-<body class="learning-page">
-
-  <div class="ambient-signal" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="signalFade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="currentColor" stop-opacity="0"/>
-          <stop offset="15%" stop-color="currentColor" stop-opacity="1"/>
-          <stop offset="85%" stop-color="currentColor" stop-opacity="1"/>
-          <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <path class="ambient-wave w1" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w2" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w3" d="" stroke="url(#signalFade)"/>
-      <path class="ambient-wave w4" d="" stroke="url(#signalFade)"/>
-    </svg>
-  </div>
-
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav" aria-label="Primary">
-      <a href="index.html" class="brand">
-        <span class="glyph">A</span>
-        <span>Abeer Nasir Chaudhry</span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+      <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
       <div class="nav-links" id="navLinks">
-        <a href="index.html#work">Work</a>
-        <a href="learning.html" class="active">Learning Lab</a>
-        <a href="research.html">Research</a>
-        <a href="strava.html">Strava</a>
-        <a href="photography.html">Photography</a>
-        <a href="index.html#contact">Contact</a>
+      <a href="research.html">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#work">Projects</a>
+      <a href="learning.html" aria-current="page">Learning lab</a>
+      <a href="index.html#contact">Contact</a>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </nav>
   </header>
 
-  <main>
-    <section class="learning-hero">
-      <div class="container">
-        <div class="learning-hero-grid reveal-stagger">
-          <div class="learning-kicker mono">
-            <span class="caret">&gt;</span>
-            <span>Learning Lab &middot; Interactive signal processing</span>
-          </div>
-          <h1 class="learning-title">Learning <em>Lab</em></h1>
-          <p class="learning-lead">
-            Interactive modules for engineering concepts whose equations, geometry and failure modes are more readily understood when explored directly.
-          </p>
-          <div class="learning-hero-actions">
-            <a class="btn btn-primary" href="#modules">Browse Modules <span class="arrow">&rarr;</span></a>
-          </div>
-        </div>
+  <main id="main">
+    <section class="research-hero">
+      <div class="research-hero-inner">
+        <h1 class="research-hero-title">Learning lab</h1>
+        <p class="research-hero-standfirst">Interactive modules for engineering ideas that are easier to understand by moving things than by reading equations. Each module comes with a PDF of the theory.</p>
       </div>
     </section>
 
-    <section id="modules" class="learning-modules">
-      <div class="container">
-        <header class="section-head reveal">
-          <div class="section-num">01</div>
-          <h2 class="section-title">Modules</h2>
-        </header>
-
-        <div class="learning-shell reveal">
-          <div class="learning-tabs" id="learningTabs" role="tablist" aria-label="Learning Lab modules"></div>
-          <div class="learning-panels" id="learningPanels"></div>
-        </div>
+    <section class="paper-section" aria-label="Modules">
+      <div class="container narrow">
+        <ul class="modules" id="modules" role="list"></ul>
       </div>
     </section>
-
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="brand-block">Abeer Nasir Chaudhry<br/>
-        <span style="font-family:var(--mono);font-size:0.78rem;color:var(--ink-muted);letter-spacing:0.06em;">Signal Processing &middot; Algorithm Engineering</span>
-      </div>
-      <div class="meta">
-        <span><span class="signal-dot"></span> Available for collaboration</span>
-        <span>Last revised, <span id="footerYear">2026</span></span>
-        <span>Built with restraint &middot; <a href="#" style="border-bottom:1px solid currentColor;">Top &uarr;</a></span>
-      </div>
+      <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="strava.html">Training log</a>
+        <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fabeernch.github.io%2Fportfolio%2Fassets%2Flearning%2Ftdoa%2FTDoA_Interactive.html" target="_blank" rel="noopener">Visitor counts</a>
+      </nav>
     </div>
   </footer>
-
-  <div class="traffic-tools" id="trafficTools">
-    <div class="traffic-panel" id="trafficPanel" hidden>
-      <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fabeernch.github.io%2Fportfolio%2F" target="_blank" rel="noopener noreferrer">Portfolio Home</a>
-      <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fabeernch.github.io%2Fportfolio%2Fassets%2Flearning%2Ftdoa%2FTDoA_Interactive.html" target="_blank" rel="noopener noreferrer">TDoA Suite</a>
-    </div>
-    <button class="traffic-toggle" id="trafficToggle" type="button" aria-controls="trafficPanel" aria-expanded="false">Traffic</button>
-  </div>
 
   <script src="assets/learning/modules.js"></script>
   <script>
     (function () {
+      var list = document.getElementById('modules');
       var modules = window.learningLabModules || [];
-      var tabs = document.getElementById('learningTabs');
-      var panels = document.getElementById('learningPanels');
-      if (!tabs || !panels || !modules.length) return;
-
-      function escapeHtml(value) {
-        return String(value || '').replace(/[&<>"']/g, function (ch) {
+      if (!list || !modules.length) return;
+      function esc(v) {
+        return String(v || '').replace(/[&<>"']/g, function (ch) {
           return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
         });
       }
-
-      function actionLink(href, label, extraAttrs) {
-        if (!href) return '<span class="btn module-action-disabled" aria-disabled="true">' + escapeHtml(label) + '</span>';
-        return '<a class="btn' + (label.indexOf('Launch') === 0 ? ' btn-primary' : '') + '" href="' + escapeHtml(href) + '"' + (extraAttrs || '') + '>' + escapeHtml(label) + '</a>';
-      }
-
-      tabs.innerHTML = modules.map(function (module, index) {
-        var selected = index === 0;
-        return '<button class="learning-tab' + (selected ? ' is-active' : '') + '" role="tab" id="tab-' + escapeHtml(module.id) + '" aria-controls="panel-' + escapeHtml(module.id) + '" aria-selected="' + selected + '" data-module="' + escapeHtml(module.id) + '">' +
-          '<span class="learning-tab-title">' + escapeHtml(module.title) + '</span>' +
-          '<span class="learning-tab-status">' + escapeHtml(module.status) + '</span>' +
-        '</button>';
+      list.innerHTML = modules.map(function (m) {
+        var planned = !m.launchHref;
+        var actions = planned ? '' :
+          '<div class="actions">' +
+            '<a class="btn btn-primary" href="' + esc(m.launchHref) + '" target="_blank" rel="noopener">Open the interactive module' +
+              '<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>' +
+            (m.pdfHref ? '<a class="btn" href="' + esc(m.pdfHref) + '" download>' +
+              '<svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download the theory (PDF)</a>' : '') +
+          '</div>';
+        var topics = (m.tags || []).filter(function (t) { return t !== 'Coming soon'; }).join(', ');
+        return '<li class="module' + (planned ? ' is-planned' : '') + '">' +
+          '<h3>' + esc(m.title) + '</h3>' +
+          '<p class="status">' + (planned ? 'Planned' : 'Published') + '</p>' +
+          (planned ? '' : '<p>' + esc(m.summary) + '</p>') +
+          (planned || !topics ? '' : '<p class="topics">Covers ' + esc(topics.toLowerCase()) + '.</p>') +
+          actions +
+        '</li>';
       }).join('');
-
-      panels.innerHTML = modules.map(function (module, index) {
-        var active = index === 0;
-        var tags = (module.tags || []).map(function (tag) {
-          return '<span>' + escapeHtml(tag) + '</span>';
-        }).join('');
-        return '<article class="learning-panel' + (active ? ' is-active' : '') + '" role="tabpanel" id="panel-' + escapeHtml(module.id) + '" aria-labelledby="tab-' + escapeHtml(module.id) + '"' + (active ? '' : ' hidden') + '>' +
-          '<div class="learning-panel-copy">' +
-            '<div class="card-tag">' + escapeHtml(module.status) + '</div>' +
-            '<h3>' + escapeHtml(module.title) + '</h3>' +
-            '<p>' + escapeHtml(module.summary) + '</p>' +
-            '<div class="card-meta">' + tags + '</div>' +
-          '</div>' +
-          '<div class="learning-panel-actions">' +
-            actionLink(module.launchHref, module.launchHref ? 'Launch Suite' : 'Launch Pending', module.launchHref ? ' target="_blank" rel="noopener"' : '') +
-            actionLink(module.pdfHref, module.pdfHref ? 'Download PDF' : 'PDF Pending', module.pdfHref ? ' target="_blank" rel="noopener" download' : '') +
-          '</div>' +
-        '</article>';
-      }).join('');
-
-      tabs.addEventListener('click', function (event) {
-        var btn = event.target.closest('.learning-tab');
-        if (!btn) return;
-        var id = btn.getAttribute('data-module');
-        tabs.querySelectorAll('.learning-tab').forEach(function (tab) {
-          var selected = tab === btn;
-          tab.classList.toggle('is-active', selected);
-          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-        });
-        panels.querySelectorAll('.learning-panel').forEach(function (panel) {
-          var active = panel.id === 'panel-' + id;
-          panel.classList.toggle('is-active', active);
-          panel.hidden = !active;
-        });
-      });
-
-      var trafficTools = document.getElementById('trafficTools');
-      var trafficToggle = document.getElementById('trafficToggle');
-      var trafficPanel = document.getElementById('trafficPanel');
-
-      if (trafficTools && trafficToggle && trafficPanel) {
-        trafficToggle.addEventListener('click', function () {
-          var open = trafficToggle.getAttribute('aria-expanded') === 'true';
-          trafficToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-          trafficPanel.hidden = open;
-        });
-
-        document.addEventListener('click', function (event) {
-          if (trafficPanel.hidden || trafficTools.contains(event.target)) return;
-          trafficPanel.hidden = true;
-          trafficToggle.setAttribute('aria-expanded', 'false');
-        });
-      }
     })();
   </script>
   <script src="main.js"></script>

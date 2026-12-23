@@ -1,868 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Training Log · Abeer Nasir Chaudhry</title>
-  <meta name="description" content="A live dashboard of cycling, running, and swimming activity. Distance, elevation, pace, and trends." />
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    /* Inline analytics styles. These travel with the HTML so the new sections render
-       even when integrated into a different styles.css build. */
-    .load-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(232,234,255,0.62); letter-spacing: 0.06em; text-transform: uppercase; }
-    .load-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .load-legend i { width: 12px; height: 2px; display: inline-block; }
-    .load-readout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding: 1rem 0 0; margin-top: 1rem; border-top: 1px solid rgba(232,234,255,0.1); }
-    .load-readout > div { display: flex; flex-direction: column; gap: 0.2rem; }
-    .lr-label { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.12em; color: rgba(232,234,255,0.35); text-transform: uppercase; }
-    .lr-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; font-weight: 600; line-height: 1; color: #E8EAFF; letter-spacing: -0.02em; }
-    .lr-trend { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(232,234,255,0.62); }
-
-    .zone-bar { display: flex; height: 64px; border-radius: 6px; overflow: hidden; border: 1px solid rgba(232,234,255,0.1); margin: 1rem 0 0.9rem; }
-    .zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; }
-    .zone .zlabel { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; }
-    .zone .ztime  { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; }
-    .zone.z1 { background: #4A6FA5; } .zone.z1 .zlabel, .zone.z1 .ztime { color: rgba(232,234,255,0.92); }
-    .zone.z2 { background: #6FB07A; } .zone.z2 .zlabel, .zone.z2 .ztime { color: rgba(6,9,26,0.85); }
-    .zone.z3 { background: #E6C24A; } .zone.z3 .zlabel, .zone.z3 .ztime { color: rgba(6,9,26,0.85); }
-    .zone.z4 { background: #E68A3D; } .zone.z4 .zlabel, .zone.z4 .ztime { color: rgba(6,9,26,0.85); }
-    .zone.z5 { background: #D94B3D; } .zone.z5 .zlabel, .zone.z5 .ztime { color: rgba(232,234,255,0.95); }
-    .zone-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: rgba(232,234,255,0.62); letter-spacing: 0.04em; text-transform: uppercase; }
-    .zone-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .zone-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-    .zone-legend i.z1 { background: #4A6FA5; } .zone-legend i.z2 { background: #6FB07A; } .zone-legend i.z3 { background: #E6C24A; } .zone-legend i.z4 { background: #E68A3D; } .zone-legend i.z5 { background: #D94B3D; }
-
-    .polar-stack { display: flex; flex-direction: column; gap: 0.9rem; margin: 1rem 0 0.6rem; }
-    .polar-row { display: grid; grid-template-columns: 80px 1fr 50px; align-items: center; gap: 0.8rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: rgba(232,234,255,0.62); }
-    .pr-lbl { letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.7rem; }
-    .pr-track { height: 10px; background: rgba(232,234,255,0.06); border-radius: 999px; overflow: hidden; }
-    .pr-fill { height: 100%; border-radius: 999px; transition: width 0.8s ease; }
-    .pr-val { text-align: right; color: #E8EAFF; }
-    .polar-note { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: rgba(232,234,255,0.35); letter-spacing: 0.06em; text-transform: uppercase; margin: 0.4rem 0 0; }
-
-    .pr-section { padding: 0 2rem 3rem; max-width: 1400px; margin: 0 auto; }
-    .pr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-top: 1rem; }
-    .pr-card { background: rgba(232,234,255,0.04); border: 1px solid rgba(232,234,255,0.1); border-radius: 10px; padding: 1.2rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: border-color 0.25s, transform 0.25s; }
-    .pr-card:hover { border-color: rgba(232,234,255,0.18); transform: translateY(-2px); }
-    .pr-card .pr-sport { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.16em; padding: 0.2rem 0.5rem; border-radius: 4px; display: inline-block; width: max-content; }
-    .pr-card .pr-sport.ride { background: rgba(255,79,31,0.14); color: #FF4F1F; border: 1px solid rgba(255,79,31,0.3); }
-    .pr-card .pr-sport.run  { background: rgba(0,217,255,0.14); color: #00D9FF; border: 1px solid rgba(0,217,255,0.3); }
-    .pr-card .pr-sport.swim { background: rgba(184,176,255,0.14); color: #B8B0FF; border: 1px solid rgba(184,176,255,0.3); }
-    .pr-card .pr-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.9rem; font-weight: 500; color: #E8EAFF; letter-spacing: -0.02em; line-height: 1; margin-top: 0.2rem; }
-    .pr-card .pr-num i, .pr-card .pr-num .pr-unit { font-style: normal; font-size: 0.9rem; font-weight: 400; color: rgba(232,234,255,0.62); margin-left: 0.15rem; letter-spacing: 0; }
-    .pr-card .pr-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: rgba(232,234,255,0.62); letter-spacing: 0.04em; }
-    .pr-card .pr-when  { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: rgba(232,234,255,0.35); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem; }
-
-    .gear-list { display: flex; flex-direction: column; gap: 0.95rem; margin-top: 1rem; }
-    .gear-row { display: grid; grid-template-columns: minmax(180px, 1.6fr) 2fr minmax(160px, 1fr); align-items: center; gap: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: rgba(232,234,255,0.62); }
-    .gear-name { color: #E8EAFF; }
-    .gear-bar { height: 8px; background: rgba(232,234,255,0.06); border-radius: 999px; overflow: hidden; }
-    .gear-fill { height: 100%; border-radius: 999px; transition: width 0.8s ease; }
-    .gear-val { text-align: right; font-size: 0.72rem; color: rgba(232,234,255,0.35); }
-    .gear-val .warn { color: #FF4F1F; font-style: normal; margin-left: 0.4rem; }
-    @media (max-width: 760px) { .gear-row { grid-template-columns: 1fr; gap: 0.3rem; } .gear-val { text-align: left; } }
-
-    .rhythm-grid { display: grid; grid-template-columns: repeat(24, 1fr); grid-template-rows: repeat(7, 1fr); gap: 2px; margin: 1rem 0 0.4rem; aspect-ratio: 24 / 7; }
-    .rh-cell { background: rgba(232,234,255,0.04); border-radius: 2px; }
-    .rh-cell[data-lvl="1"] { background: rgba(0,217,255,0.14); }
-    .rh-cell[data-lvl="2"] { background: rgba(0,217,255,0.30); }
-    .rh-cell[data-lvl="3"] { background: rgba(0,217,255,0.50); }
-    .rh-cell[data-lvl="4"] { background: rgba(255,79,31,0.65); }
-    .rh-cell[data-lvl="5"] { background: rgba(255,79,31,0.90); }
-    .rhythm-axis { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: rgba(232,234,255,0.35); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.3rem; }
-    .rhythm-note { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: rgba(232,234,255,0.62); letter-spacing: 0.06em; text-transform: uppercase; margin: 0.6rem 0 0; }
-  </style>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2306091a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%2300D9FF'%3EA%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Training log | Abeer Nasir Chaudhry</title>
+ <meta name="description" content="Twelve months of cycling, running and swimming, synced from Strava: weekly distance, activity mix, a calendar of active days, running pace and recent activities." />
+ <link rel="canonical" href="https://abeernch.github.io/portfolio/strava.html" />
+ <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+ <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
+ <meta property="og:type" content="article" />
+ <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
+ <meta property="og:title" content="Training log | Abeer Nasir Chaudhry" />
+ <meta property="og:description" content="Twelve months of cycling, running and swimming, synced from Strava: weekly distance, activity mix, a calendar of active days, running pace and recent activities." />
+ <meta property="og:url" content="https://abeernch.github.io/portfolio/strava.html" />
+ <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
+ <meta name="twitter:card" content="summary_large_image" />
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+ <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+ <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ <link rel="stylesheet" href="styles.css" />
+ <script>
+   (function() {
+     var stored = localStorage.getItem('theme');
+     var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+     document.documentElement.setAttribute('data-theme', stored || (sysDark ? 'dark' : 'light'));
+   })();
+ </script>
 </head>
-<body class="strava-immersive">
-
-  <!-- Background animated gradient layers -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-blob a"></div>
-    <div class="aurora-blob b"></div>
-    <div class="aurora-blob c"></div>
-    <div class="aurora-grid"></div>
-    <div class="aurora-grain"></div>
-  </div>
-
-  <!-- ============== HEADER ============== -->
-  <header class="strava-header" id="stravaHeader">
-    <nav class="strava-nav">
-      <a href="index.html" class="strava-brand">
-        <span class="brand-pulse"></span>
-        <span class="brand-name">Abeer Nasir Chaudhry</span>
-      </a>
-      <button class="strava-toggle" aria-label="Menu"><span></span><span></span></button>
-      <div class="strava-links" id="stravaLinks">
-        <a href="index.html#work">Work</a>
-        <a href="learning.html">Learning Lab</a>
-        <a href="research.html">Research</a>
-        <a href="strava.html" class="active">Strava</a>
-        <a href="photography.html">Photography</a>
-        <a href="index.html#contact">Contact</a>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
+      <div class="nav-links" id="navLinks">
+      <a href="research.html">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#work">Projects</a>
+      <a href="learning.html">Learning lab</a>
+      <a href="index.html#contact">Contact</a>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </nav>
   </header>
 
-  <main>
-
-    <!-- ============== HERO ============== -->
-    <section class="strava-hero">
-      <div class="strava-hero-inner">
-        <div class="hero-tag">
-          <span class="tag-dot"></span>
-          <span>Live Training Dashboard</span>
+  <main id="main">
+    <section class="research-hero">
+      <div class="research-hero-inner">
+        <h1 class="research-hero-title">Training log</h1>
+        <p class="research-hero-standfirst" id="logSummary">Cycling, running and swimming over the last twelve months, synced from Strava.</p>
+        <p class="log-sync" id="logSync"></p>
+        <div class="research-hero-actions">
+          <a class="btn ext" href="https://www.strava.com/athletes/29825060" target="_blank" rel="noopener">Follow on Strava<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
-        <h1 class="strava-hero-title">
-          The <em>endurance</em><br/>
-          dashboard.
-        </h1>
-        <p class="strava-hero-sub">
-          Twelve months of cycling, running and swimming. Distance, elevation gain, pace and training load.
-        </p>
       </div>
     </section>
 
-    <!-- ============== KPI STRIP ============== -->
-    <section class="kpi-strip">
-      <div class="kpi-grid">
-        <article class="kpi reveal">
-          <div class="kpi-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17 L11 7 L15 11 L18 7"/><circle cx="11" cy="7" r="1.5" fill="currentColor"/></svg>
-          </div>
-          <div class="kpi-num" data-target="7174">0</div>
-          <div class="kpi-unit">km total distance</div>
-          <div class="kpi-trend">↗ 18% YoY</div>
-        </article>
-
-        <article class="kpi reveal">
-          <div class="kpi-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6 V12 L16 14"/></svg>
-          </div>
-          <div class="kpi-num" data-target="412">0</div>
-          <div class="kpi-unit">moving hours</div>
-          <div class="kpi-trend">↗ 22% YoY</div>
-        </article>
-
-        <article class="kpi reveal">
-          <div class="kpi-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 19 L8 11 L12 14 L16 7 L21 13"/><path d="M3 19 H21"/></svg>
-          </div>
-          <div class="kpi-num" data-target="62400">0</div>
-          <div class="kpi-unit">m elevation gained</div>
-          <div class="kpi-trend">≈ 7× Everest</div>
-        </article>
-
-        <article class="kpi reveal">
-          <div class="kpi-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12 H21 M3 6 H21 M3 18 H21"/><circle cx="6" cy="6" r="1.4" fill="currentColor"/><circle cx="14" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="18" r="1.4" fill="currentColor"/></svg>
-          </div>
-          <div class="kpi-num" data-target="287">0</div>
-          <div class="kpi-unit">activities logged</div>
-          <div class="kpi-trend">5.5 / week</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============== WEEKLY BARS + DONUT ============== -->
-    <section class="charts-row">
-      <article class="glass-card chart-card-wide reveal">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Weekly Distance</h3>
-            <p class="card-sub">Last 26 weeks · stacked by sport</p>
-          </div>
-          <div class="card-toggle">
-            <button class="active" data-sport="all">All</button>
-            <button data-sport="ride">Ride</button>
-            <button data-sport="run">Run</button>
-            <button data-sport="swim">Swim</button>
-          </div>
-        </div>
-        <div class="card-canvas-wrap">
-          <canvas id="weeklyChart"></canvas>
-        </div>
-      </article>
-
-      <article class="glass-card chart-card-narrow reveal">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Activity Mix</h3>
-            <p class="card-sub">By distance, last 12 mo</p>
-          </div>
-        </div>
-        <div class="card-canvas-wrap donut-wrap">
-          <canvas id="mixChart"></canvas>
-          <div class="donut-center">
-            <span class="donut-num">287</span>
-            <span class="donut-lbl">activities</span>
-          </div>
-        </div>
-        <ul class="legend">
-          <li><span class="sw" style="background:#FF4F1F"></span>Cycling<span class="pct">62%</span></li>
-          <li><span class="sw" style="background:#00D9FF"></span>Running<span class="pct">26%</span></li>
-          <li><span class="sw" style="background:#B8B0FF"></span>Swimming<span class="pct">9%</span></li>
-          <li><span class="sw" style="background:#5A6485"></span>Other<span class="pct">3%</span></li>
+    <section class="paper-section">
+      <div class="container narrow log">
+        <h2>Weekly distance</h2>
+        <p class="block-intro">Kilometres per week over the last 26 weeks.</p>
+        <ul class="log-legend" role="list">
+          <li><i class="sw-ride"></i>Ride</li><li><i class="sw-run"></i>Run</li><li><i class="sw-swim"></i>Swim</li>
         </ul>
-      </article>
-    </section>
+        <canvas id="weeklyChart" class="log-chart" role="img" aria-label="Stacked bar chart of weekly distance by sport"></canvas>
 
-    <!-- ============== HEATMAP ============== -->
-    <section class="heatmap-section reveal">
-      <div class="card-head">
-        <div>
-          <h3 class="card-title">Activity Heatmap</h3>
-          <p class="card-sub">365 days · color = intensity (km)</p>
-        </div>
-        <div class="legend-pill">
-          <span class="lp-lbl">low</span>
-          <span class="lp-cell l1"></span>
-          <span class="lp-cell l2"></span>
-          <span class="lp-cell l3"></span>
-          <span class="lp-cell l4"></span>
-          <span class="lp-cell l5"></span>
-          <span class="lp-lbl">high</span>
-        </div>
-      </div>
-      <div class="heatmap-wrap glass-card">
-        <div class="heatmap" id="heatmap"></div>
-      </div>
-    </section>
+        <h2>Activity mix</h2>
+        <p class="block-intro">Share of activities by sport.</p>
+        <ul class="log-mix" id="mixList" role="list"></ul>
 
-    <!-- ============== PACE LINE ============== -->
-    <section class="charts-row single">
-      <article class="glass-card reveal">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Average Pace by Month</h3>
-            <p class="card-sub">Running pace (min/km), 12 months</p>
-          </div>
-        </div>
-        <div class="card-canvas-wrap">
-          <canvas id="paceChart"></canvas>
-        </div>
-      </article>
-    </section>
+        <h2>Active days</h2>
+        <p class="block-intro">Each square is one day. Darker squares are longer days. Scroll sideways on a phone.</p>
+        <div class="log-cal-wrap"><div class="log-cal" id="calendar" role="img" aria-label="Calendar of active days over the last year"></div></div>
+        <p class="log-cal-key"><span>Less</span><i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i><span>More</span></p>
 
-    <!-- ============== RECENT ACTIVITIES ============== -->
-    <section class="recent-section reveal">
-      <div class="card-head">
-        <div>
-          <h3 class="card-title">Recent Activities</h3>
-          <p class="card-sub">Latest 8 sessions</p>
+        <h2>Running pace by month</h2>
+        <p class="block-intro">Average pace in minutes per kilometre. Lower is faster.</p>
+        <canvas id="paceChart" class="log-chart" role="img" aria-label="Line chart of average running pace by month"></canvas>
+
+        <h2>Recent activities</h2>
+        <div class="table-scroll">
+          <table class="result-table log-table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Distance</th><th scope="col">Time</th><th scope="col">Climb</th><th scope="col">Average</th></tr></thead>
+            <tbody id="recentRows"></tbody>
+          </table>
         </div>
-      </div>
-      <div class="recent-list glass-card" id="recentList">
-        <div class="ra-row ra-head">
-          <span>Date</span>
-          <span>Activity</span>
-          <span>Distance</span>
-          <span>Time</span>
-          <span>Elev</span>
-          <span>Avg</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 28</span>
-          <span class="ra-name"><span class="ra-pill ride">Ride</span>Margalla loop</span>
-          <span>74.2 km</span>
-          <span>2:48:11</span>
-          <span>1,140 m</span>
-          <span>26.4 km/h</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 26</span>
-          <span class="ra-name"><span class="ra-pill run">Run</span>Trail repeats</span>
-          <span>14.6 km</span>
-          <span>1:14:30</span>
-          <span>320 m</span>
-          <span>5:06 / km</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 24</span>
-          <span class="ra-name"><span class="ra-pill swim">Swim</span>Pool 50m</span>
-          <span>2.0 km</span>
-          <span>0:42:18</span>
-          <span>n/a</span>
-          <span>2:06 / 100m</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 22</span>
-          <span class="ra-name"><span class="ra-pill ride">Ride</span>Indoor trainer</span>
-          <span>40.0 km</span>
-          <span>1:20:00</span>
-          <span>n/a</span>
-          <span>30.0 km/h</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 20</span>
-          <span class="ra-name"><span class="ra-pill run">Run</span>Long base</span>
-          <span>22.4 km</span>
-          <span>2:03:45</span>
-          <span>180 m</span>
-          <span>5:31 / km</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 18</span>
-          <span class="ra-name"><span class="ra-pill ride">Ride</span>Murree climb</span>
-          <span>62.8 km</span>
-          <span>2:32:08</span>
-          <span>1,420 m</span>
-          <span>24.8 km/h</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 15</span>
-          <span class="ra-name"><span class="ra-pill swim">Swim</span>Open water</span>
-          <span>3.2 km</span>
-          <span>1:05:50</span>
-          <span>n/a</span>
-          <span>2:03 / 100m</span>
-        </div>
-        <div class="ra-row">
-          <span class="ra-date">Apr 13</span>
-          <span class="ra-name"><span class="ra-pill run">Run</span>Tempo</span>
-          <span>10.1 km</span>
-          <span>0:48:22</span>
-          <span>90 m</span>
-          <span>4:47 / km</span>
-        </div>
+        <p class="log-error" id="logError" hidden>The training data did not load. The same activities are on the Strava profile.</p>
       </div>
     </section>
-
-    <!-- ============== TRAINING LOAD ============== -->
-    <section class="charts-row single reveal">
-      <article class="glass-card">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Training Load</h3>
-            <p class="card-sub">Fitness · Fatigue · Form (CTL / ATL / TSB) · 180 days</p>
-          </div>
-          <div class="load-legend">
-            <span><i style="background:#00D9FF"></i>Fitness (CTL)</span>
-            <span><i style="background:#FF4F1F"></i>Fatigue (ATL)</span>
-            <span><i style="background:#B8B0FF"></i>Form (TSB)</span>
-          </div>
-        </div>
-        <div class="card-canvas-wrap">
-          <canvas id="loadChart"></canvas>
-        </div>
-        <div class="load-readout" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-top:1rem;margin-top:1rem;border-top:1px solid rgba(232,234,255,0.1);">
-          <div style="display:flex;flex-direction:column;gap:0.2rem;"><span style="font:0.66rem/1 'JetBrains Mono',monospace;letter-spacing:0.12em;color:rgba(232,234,255,0.35);text-transform:uppercase;">CTL</span><span style="font:600 1.8rem/1 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:#00D9FF;">68</span><span style="font:0.7rem/1 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);">↗ +4 / 7d</span></div>
-          <div style="display:flex;flex-direction:column;gap:0.2rem;"><span style="font:0.66rem/1 'JetBrains Mono',monospace;letter-spacing:0.12em;color:rgba(232,234,255,0.35);text-transform:uppercase;">ATL</span><span style="font:600 1.8rem/1 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:#FF4F1F;">82</span><span style="font:0.7rem/1 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);">↗ +9 / 7d</span></div>
-          <div style="display:flex;flex-direction:column;gap:0.2rem;"><span style="font:0.66rem/1 'JetBrains Mono',monospace;letter-spacing:0.12em;color:rgba(232,234,255,0.35);text-transform:uppercase;">TSB</span><span style="font:600 1.8rem/1 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:#B8B0FF;">−14</span><span style="font:0.7rem/1 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);">building</span></div>
-          <div style="display:flex;flex-direction:column;gap:0.2rem;"><span style="font:0.66rem/1 'JetBrains Mono',monospace;letter-spacing:0.12em;color:rgba(232,234,255,0.35);text-transform:uppercase;">RAMP</span><span style="font:600 1.8rem/1 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:#E8EAFF;">6.2</span><span style="font:0.7rem/1 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);">healthy</span></div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============== HR ZONES ============== -->
-    <section class="charts-row reveal">
-      <article class="glass-card chart-card-wide">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Time in Heart-Rate Zones</h3>
-            <p class="card-sub">Last 30 days · 142 hours total</p>
-          </div>
-        </div>
-        <div class="zone-bar" style="display:flex;height:64px;border-radius:6px;overflow:hidden;border:1px solid rgba(232,234,255,0.1);margin:1rem 0 0.9rem;">
-          <div style="flex:18;background:#4A6FA5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;color:rgba(232,234,255,0.92);"><span style="font:600 0.72rem/1 'JetBrains Mono',monospace;letter-spacing:0.08em;">Z1</span><span style="font:0.66rem/1 'JetBrains Mono',monospace;">25h</span></div>
-          <div style="flex:34;background:#6FB07A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;color:rgba(6,9,26,0.85);"><span style="font:600 0.72rem/1 'JetBrains Mono',monospace;letter-spacing:0.08em;">Z2</span><span style="font:0.66rem/1 'JetBrains Mono',monospace;">48h</span></div>
-          <div style="flex:24;background:#E6C24A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;color:rgba(6,9,26,0.85);"><span style="font:600 0.72rem/1 'JetBrains Mono',monospace;letter-spacing:0.08em;">Z3</span><span style="font:0.66rem/1 'JetBrains Mono',monospace;">34h</span></div>
-          <div style="flex:16;background:#E68A3D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;color:rgba(6,9,26,0.85);"><span style="font:600 0.72rem/1 'JetBrains Mono',monospace;letter-spacing:0.08em;">Z4</span><span style="font:0.66rem/1 'JetBrains Mono',monospace;">23h</span></div>
-          <div style="flex:8;background:#D94B3D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;color:rgba(232,234,255,0.95);"><span style="font:600 0.72rem/1 'JetBrains Mono',monospace;letter-spacing:0.08em;">Z5</span><span style="font:0.66rem/1 'JetBrains Mono',monospace;">12h</span></div>
-        </div>
-        <div class="zone-legend" style="display:flex;flex-wrap:wrap;gap:1rem;font:0.66rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);letter-spacing:0.04em;text-transform:uppercase;">
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#4A6FA5;"></i>Recovery &lt;120</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#6FB07A;"></i>Endurance 120-140</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E6C24A;"></i>Tempo 140-160</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#E68A3D;"></i>Threshold 160-175</span>
-          <span style="display:inline-flex;align-items:center;gap:0.4rem;"><i style="width:10px;height:10px;border-radius:2px;background:#D94B3D;"></i>VO₂ max &gt;175</span>
-        </div>
-      </article>
-
-      <article class="glass-card chart-card-narrow">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Training Polarisation</h3>
-            <p class="card-sub">Easy / Mod / Hard split</p>
-          </div>
-        </div>
-        <div class="polar-stack" style="display:flex;flex-direction:column;gap:0.9rem;margin:1rem 0 0.6rem;">
-          <div style="display:grid;grid-template-columns:80px 1fr 50px;align-items:center;gap:0.8rem;font:0.78rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);"><span style="font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;">Easy</span><div style="height:10px;background:rgba(232,234,255,0.06);border-radius:999px;overflow:hidden;"><div style="width:78%;background:#00D9FF;height:100%;border-radius:999px;"></div></div><span style="text-align:right;color:#E8EAFF;">78%</span></div>
-          <div style="display:grid;grid-template-columns:80px 1fr 50px;align-items:center;gap:0.8rem;font:0.78rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);"><span style="font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;">Moderate</span><div style="height:10px;background:rgba(232,234,255,0.06);border-radius:999px;overflow:hidden;"><div style="width:6%;background:#B8B0FF;height:100%;border-radius:999px;"></div></div><span style="text-align:right;color:#E8EAFF;">6%</span></div>
-          <div style="display:grid;grid-template-columns:80px 1fr 50px;align-items:center;gap:0.8rem;font:0.78rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.62);"><span style="font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;">Hard</span><div style="height:10px;background:rgba(232,234,255,0.06);border-radius:999px;overflow:hidden;"><div style="width:16%;background:#FF4F1F;height:100%;border-radius:999px;"></div></div><span style="text-align:right;color:#E8EAFF;">16%</span></div>
-        </div>
-        <p style="font:0.68rem/1.4 'JetBrains Mono',monospace;color:rgba(232,234,255,0.35);letter-spacing:0.06em;text-transform:uppercase;margin:0.4rem 0 0;">Pyramidal model · target was 80 / 5 / 15</p>
-      </article>
-    </section>
-
-    <!-- ============== PERSONAL RECORDS ============== -->
-    <section class="pr-section reveal">
-      <div class="card-head">
-        <div>
-          <h3 class="card-title">Personal Records</h3>
-          <p class="card-sub">All-time best efforts across sports</p>
-        </div>
-      </div>
-      <div class="pr-grid">
-        <div class="pr-card"><span class="pr-sport ride">RIDE</span><span class="pr-num">312<i>w</i></span><span class="pr-label">FTP · functional threshold</span><span class="pr-when">set Mar 14</span></div>
-        <div class="pr-card"><span class="pr-sport ride">RIDE</span><span class="pr-num">478<i>w</i></span><span class="pr-label">Best 5-min power</span><span class="pr-when">set Feb 02</span></div>
-        <div class="pr-card"><span class="pr-sport ride">RIDE</span><span class="pr-num">186<span class="pr-unit">km</span></span><span class="pr-label">Longest single ride</span><span class="pr-when">set Oct 21</span></div>
-        <div class="pr-card"><span class="pr-sport ride">RIDE</span><span class="pr-num">2,140<span class="pr-unit">m</span></span><span class="pr-label">Biggest climb day</span><span class="pr-when">set Nov 09</span></div>
-        <div class="pr-card"><span class="pr-sport run">RUN</span><span class="pr-num">18:42</span><span class="pr-label">5 km</span><span class="pr-when">set Jan 28</span></div>
-        <div class="pr-card"><span class="pr-sport run">RUN</span><span class="pr-num">39:14</span><span class="pr-label">10 km</span><span class="pr-when">set Mar 06</span></div>
-        <div class="pr-card"><span class="pr-sport run">RUN</span><span class="pr-num">1:28:30</span><span class="pr-label">Half marathon</span><span class="pr-when">set Apr 02</span></div>
-        <div class="pr-card"><span class="pr-sport swim">SWIM</span><span class="pr-num">1:42</span><span class="pr-label">100 m freestyle</span><span class="pr-when">set Feb 18</span></div>
-      </div>
-    </section>
-
-    <!-- ============== GEAR MILEAGE ============== -->
-    <section class="charts-row reveal">
-      <article class="glass-card chart-card-wide">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Gear Mileage</h3>
-            <p class="card-sub">Tracking wear toward replacement intervals</p>
-          </div>
-        </div>
-        <div class="gear-list">
-          <div class="gear-row">
-            <span class="gear-name">Cannondale SuperSix · road</span>
-            <div class="gear-bar"><div class="gear-fill" style="width:64%;background:#FF4F1F"></div></div>
-            <span class="gear-val">5,180 / 8,000 km</span>
-          </div>
-          <div class="gear-row">
-            <span class="gear-name">Trek Marlin · gravel</span>
-            <div class="gear-bar"><div class="gear-fill" style="width:31%;background:#FF4F1F"></div></div>
-            <span class="gear-val">1,540 / 5,000 km</span>
-          </div>
-          <div class="gear-row">
-            <span class="gear-name">Hoka Mach 6 · daily trainer</span>
-            <div class="gear-bar"><div class="gear-fill" style="width:84%;background:#00D9FF"></div></div>
-            <span class="gear-val">680 / 800 km <em class="warn">⚠ replace soon</em></span>
-          </div>
-          <div class="gear-row">
-            <span class="gear-name">Saucony Endorphin Pro 3 · race</span>
-            <div class="gear-bar"><div class="gear-fill" style="width:42%;background:#00D9FF"></div></div>
-            <span class="gear-val">210 / 500 km</span>
-          </div>
-          <div class="gear-row">
-            <span class="gear-name">Speedo Aquablade · goggles</span>
-            <div class="gear-bar"><div class="gear-fill" style="width:58%;background:#B8B0FF"></div></div>
-            <span class="gear-val">8 mo / 14 mo</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="glass-card chart-card-narrow">
-        <div class="card-head">
-          <div>
-            <h3 class="card-title">Training Rhythm</h3>
-            <p class="card-sub">When sessions happen</p>
-          </div>
-        </div>
-        <div class="rhythm-grid" id="rhythmGrid"></div>
-        <div class="rhythm-axis">
-          <span>4am</span><span>9am</span><span>2pm</span><span>7pm</span><span>11pm</span>
-        </div>
-        <p class="rhythm-note">Early-bird: 71% before 9am</p>
-      </article>
-    </section>
-
-    <!-- ============== CTA ============== -->
-    <section class="strava-cta">
-      <div class="cta-inner">
-        <a href="index.html" class="cta-btn">← Back to portfolio</a>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="strava-footer">
-    <div class="strava-footer-inner">
-      <span>Abeer Nasir Chaudhry</span>
-      <span class="dot">·</span>
-      <span>Training Log</span>
+  <footer class="site-footer">
+    <div class="container">
+      <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="learning.html">Learning lab</a>
+        <a href="strava.html">Training log</a>
+      </nav>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="main.js"></script>
   <script>
-    // -------- Strava Page Behaviour --------
-    (() => {
-      // ---------- Header scroll & mobile nav (UI, no data) ----------
-      const sh = document.getElementById('stravaHeader');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 60) sh.classList.add('scrolled');
-        else sh.classList.remove('scrolled');
-      }, { passive: true });
+  (function () {
+    var css = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+    var DATA = null;
 
-      const t = document.querySelector('.strava-toggle');
-      const l = document.getElementById('stravaLinks');
-      if (t && l) t.addEventListener('click', () => l.classList.toggle('open'));
+    function fmtDate(iso) {
+      var d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
 
-      // Reveal animations
-      if ('IntersectionObserver' in window) {
-        const revealIO = new IntersectionObserver(entries => {
-          entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
-          });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
-      }
+    function setupCanvas(cv, h) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = cv.getBoundingClientRect().width;
+      cv.style.height = h + 'px';
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, w: w, h: h };
+    }
 
-      // Card-toggle visual state (Ride/Run/Swim/All)
-      document.querySelectorAll('.card-toggle button').forEach(b => {
-        b.addEventListener('click', () => {
-          b.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-        });
+    function axisLabel(ctx, text, x, y, align) {
+      ctx.fillStyle = css('--ink-3'); ctx.font = '500 11px ' + css('--font');
+      ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y);
+    }
+
+    function drawWeekly(d) {
+      var cv = document.getElementById('weeklyChart'); if (!cv) return;
+      var c = setupCanvas(cv, 220), ctx = c.ctx;
+      var n = d.labels.length, top = 10, bottom = 24, left = 34, right = 4;
+      var tot = d.labels.map(function (_, i) { return (d.ride[i] || 0) + (d.run[i] || 0) + (d.swim[i] || 0); });
+      var max = Math.max(10, Math.ceil(Math.max.apply(null, tot) / 10) * 10);
+      var ph = c.h - top - bottom, bw = (c.w - left - right) / n;
+      ctx.strokeStyle = css('--plot-grid'); ctx.lineWidth = 1;
+      [0, 0.5, 1].forEach(function (f) {
+        var y = top + ph * (1 - f);
+        ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(c.w - right, y); ctx.stroke();
+        axisLabel(ctx, Math.round(max * f) + '', left - 6, y, 'right');
       });
-
-      Chart.defaults.font.family = "'JetBrains Mono', monospace";
-      Chart.defaults.font.size = 11;
-      Chart.defaults.color = 'rgba(232,234,255,0.55)';
-      Chart.defaults.borderColor = 'rgba(232,234,255,0.08)';
-
-      // ---------- Demo dataset (used as fallback) ----------
-      const buildDemo = () => {
-        let seed = 1729;
-        const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-        const weeklyLabels = Array.from({ length: 26 }, (_, i) => `W${i + 1}`);
-        const ride = weeklyLabels.map(() => +(60 + rnd() * 180).toFixed(1));
-        const run  = weeklyLabels.map(() => +(18 + rnd() * 35).toFixed(1));
-        const swim = weeklyLabels.map(() => +(4  + rnd() * 8).toFixed(1));
-
-        let s = 41;
-        const r2 = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-        const heatmap = [];
-        const today = new Date();
-        for (let i = 364; i >= 0; i--) {
-          const d = new Date(today); d.setDate(today.getDate() - i);
-          const v = r2();
-          let level = 0;
-          if (v > 0.35) level = 1;
-          if (v > 0.55) level = 2;
-          if (v > 0.72) level = 3;
-          if (v > 0.86) level = 4;
-          if (v > 0.95) level = 5;
-          heatmap.push({ date: d.toISOString().slice(0,10), distanceKm: +(v * 60).toFixed(1), level });
-        }
-
-        return {
-          lastSync: null, // marker for demo
-          totals: { distanceKm: 7174, movingHours: 412, elevationM: 62400, activityCount: 287 },
-          mix: [
-            { label: 'Cycling',  value: 62, color: '#FF4F1F' },
-            { label: 'Running',  value: 26, color: '#00D9FF' },
-            { label: 'Swimming', value:  9, color: '#B8B0FF' },
-            { label: 'Other',    value:  3, color: '#5A6485' }
-          ],
-          weekly: { labels: weeklyLabels, ride, run, swim },
-          heatmap,
-          paceByMonth: {
-            labels: ['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
-            data:   [5.42, 5.31, 5.20, 5.18, 5.10, 5.05, 4.98, 5.02, 4.95, 4.90, 4.86, 4.82]
-          },
-          recent: [
-            { date: 'Apr 28', name: 'Margalla loop',  type: 'Ride', distanceKm: 74.2, movingTime: '2:48:11', elevationM: 1140, avgDisplay: '26.4 km/h' },
-            { date: 'Apr 26', name: 'Trail repeats',  type: 'Run',  distanceKm: 14.6, movingTime: '1:14:30', elevationM:  320, avgDisplay: '5:06 / km' },
-            { date: 'Apr 24', name: 'Pool 50m',       type: 'Swim', distanceKm:  2.0, movingTime: '0:42:18', elevationM: null, avgDisplay: '2:06 / 100m' },
-            { date: 'Apr 22', name: 'Indoor trainer', type: 'Ride', distanceKm: 40.0, movingTime: '1:20:00', elevationM: null, avgDisplay: '30.0 km/h' },
-            { date: 'Apr 20', name: 'Long base',      type: 'Run',  distanceKm: 22.4, movingTime: '2:03:45', elevationM:  180, avgDisplay: '5:31 / km' },
-            { date: 'Apr 18', name: 'Murree climb',   type: 'Ride', distanceKm: 62.8, movingTime: '2:32:08', elevationM: 1420, avgDisplay: '24.8 km/h' },
-            { date: 'Apr 15', name: 'Open water',     type: 'Swim', distanceKm:  3.2, movingTime: '1:05:50', elevationM: null, avgDisplay: '2:03 / 100m' },
-            { date: 'Apr 13', name: 'Tempo',          type: 'Run',  distanceKm: 10.1, movingTime: '0:48:22', elevationM:   90, avgDisplay: '4:47 / km' }
-          ]
-        };
-      };
-
-      // ---------- Renderers ----------
-      const animateCounter = (el, target, duration = 1800) => {
-        const start = performance.now();
-        const fmt = target >= 1000 ? n => Math.floor(n).toLocaleString() : n => Math.floor(n);
-        const tick = (now) => {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmt(target * eased);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      };
-
-      const renderKPIs = (data) => {
-        const targets = [
-          data.totals.distanceKm,
-          data.totals.movingHours,
-          data.totals.elevationM,
-          data.totals.activityCount
-        ];
-        const els = document.querySelectorAll('.kpi-num');
-        els.forEach((el, i) => {
-          el.dataset.target = targets[i];
-          el.textContent = '0';
+      var cols = [['ride', css('--accent')], ['run', css('--ink')], ['swim', css('--ink-3')]];
+      for (var i = 0; i < n; i++) {
+        var y = top + ph, x = left + i * bw + bw * 0.18, w = bw * 0.64;
+        cols.forEach(function (cc) {
+          var v = d[cc[0]][i] || 0; if (!v) return;
+          var hh = ph * v / max; y -= hh;
+          ctx.fillStyle = cc[1]; ctx.fillRect(x, y, w, hh);
         });
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-              if (e.isIntersecting) {
-                animateCounter(e.target, parseInt(e.target.dataset.target, 10));
-                io.unobserve(e.target);
-              }
-            });
-          }, { threshold: 0.4 });
-          els.forEach(el => io.observe(el));
-        } else {
-          els.forEach((el, i) => el.textContent = targets[i].toLocaleString());
-        }
-      };
-
-      const renderWeekly = (data) => {
-        new Chart(document.getElementById('weeklyChart').getContext('2d'), {
-          type: 'bar',
-          data: {
-            labels: data.weekly.labels,
-            datasets: [
-              { label: 'Ride', data: data.weekly.ride, backgroundColor: '#FF4F1F', stack: 's', borderRadius: 2 },
-              { label: 'Run',  data: data.weekly.run,  backgroundColor: '#00D9FF', stack: 's', borderRadius: 2 },
-              { label: 'Swim', data: data.weekly.swim, backgroundColor: '#B8B0FF', stack: 's', borderRadius: 2 }
-            ]
-          },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: {
-              legend: { position: 'top', labels: { color: 'rgba(232,234,255,0.85)', usePointStyle: true, pointStyle: 'rectRounded', padding: 14 } },
-              tooltip: {
-                backgroundColor: 'rgba(6,9,26,0.95)', titleColor: '#00D9FF', bodyColor: '#E8EAFF',
-                borderColor: 'rgba(0,217,255,0.3)', borderWidth: 1,
-                callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)} km` }
-              }
-            },
-            scales: {
-              x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, autoSkipPadding: 18 } },
-              y: { stacked: true, grid: { color: 'rgba(232,234,255,0.06)' }, ticks: { callback: (v) => v + ' km' }, beginAtZero: true }
-            }
-          }
-        });
-      };
-
-      const renderMix = (data) => {
-        const colors = data.mix.map(m => m.color);
-        const labels = data.mix.map(m => m.label);
-        const values = data.mix.map(m => m.value);
-        // Update legend swatches/percentages too
-        const legend = document.querySelector('.legend');
-        if (legend) {
-          legend.innerHTML = data.mix.map(m =>
-            `<li><span class="sw" style="background:${m.color}"></span>${m.label}<span class="pct">${m.value}%</span></li>`
-          ).join('');
-        }
-        new Chart(document.getElementById('mixChart').getContext('2d'), {
-          type: 'doughnut',
-          data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: 'rgba(6,9,26,0.7)', borderWidth: 3, hoverOffset: 8 }] },
-          options: {
-            responsive: true, maintainAspectRatio: false, cutout: '70%',
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: 'rgba(6,9,26,0.95)', titleColor: '#00D9FF', bodyColor: '#E8EAFF',
-                callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed}%` }
-              }
-            }
-          }
-        });
-        // Update donut center label
-        const dn = document.querySelector('.donut-num');
-        if (dn) dn.textContent = data.totals ? data.totals.activityCount : 0;
-      };
-
-      const renderHeatmap = (data) => {
-        const hm = document.getElementById('heatmap');
-        if (!hm) return;
-        hm.innerHTML = '';
-        // The CSS expects column-major order: 53 columns × 7 rows.
-        // Our heatmap data is oldest-to-newest by day. Pad to a multiple-of-7 boundary
-        // aligned to the day-of-week of the first entry.
-        const cells = data.heatmap.slice();
-        if (cells.length === 0) return;
-        // Pad at the start so the first day in the array lands on its actual weekday row.
-        const firstDow = (new Date(cells[0].date).getDay() + 6) % 7; // make Monday=0
-        for (let i = 0; i < firstDow; i++) cells.unshift({ date: '', level: 0, distanceKm: 0, _pad: true });
-        // Truncate or pad at end to 53*7=371 cells
-        while (cells.length < 371) cells.push({ date: '', level: 0, distanceKm: 0, _pad: true });
-        cells.length = 371;
-        cells.forEach((cell, idx) => {
-          const c = document.createElement('div');
-          c.className = `hm-cell l${cell.level || 0}`;
-          if (cell._pad) c.style.opacity = '0';
-          else if (cell.date) c.title = `${cell.date} · ${cell.distanceKm} km`;
-          c.style.animationDelay = `${idx * 4}ms`;
-          hm.appendChild(c);
-        });
-      };
-
-      const renderPace = (data) => {
-        const ctx = document.getElementById('paceChart').getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, 0, 280);
-        grad.addColorStop(0, 'rgba(0, 217, 255, 0.35)');
-        grad.addColorStop(1, 'rgba(0, 217, 255, 0)');
-        new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: data.paceByMonth.labels,
-            datasets: [{
-              label: 'Pace (min/km)',
-              data: data.paceByMonth.data,
-              borderColor: '#00D9FF',
-              backgroundColor: grad,
-              tension: 0.4,
-              fill: true,
-              pointBackgroundColor: '#06091a',
-              pointBorderColor: '#00D9FF',
-              pointBorderWidth: 2,
-              pointRadius: 4,
-              pointHoverRadius: 6,
-              spanGaps: true
-            }]
-          },
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: 'rgba(6,9,26,0.95)', titleColor: '#00D9FF', bodyColor: '#E8EAFF',
-                callbacks: { label: (ctx) => ctx.parsed.y == null ? 'No runs' : `${ctx.parsed.y.toFixed(2)} min/km` }
-              }
-            },
-            scales: {
-              x: { grid: { color: 'rgba(232,234,255,0.06)' } },
-              y: { grid: { color: 'rgba(232,234,255,0.06)' }, reverse: true, ticks: { callback: v => v.toFixed(1) } }
-            }
-          }
-        });
-      };
-
-      const renderRecent = (data) => {
-        const list = document.getElementById('recentList');
-        if (!list) return;
-        // Remove all existing rows except the head
-        list.querySelectorAll('.ra-row:not(.ra-head)').forEach(el => el.remove());
-        const escape = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-        data.recent.forEach(a => {
-          const row = document.createElement('div');
-          row.className = 'ra-row';
-          const elev = a.elevationM == null ? 'n/a' : `${Number(a.elevationM).toLocaleString()} m`;
-          const pillCls = a.type === 'Ride' ? 'ride' : a.type === 'Run' ? 'run' : a.type === 'Swim' ? 'swim' : 'ride';
-          row.innerHTML = `
-            <span class="ra-date">${escape(a.date)}</span>
-            <span class="ra-name"><span class="ra-pill ${pillCls}">${escape(a.type)}</span>${escape(a.name)}</span>
-            <span>${a.distanceKm.toFixed(1)} km</span>
-            <span>${escape(a.movingTime)}</span>
-            <span>${elev}</span>
-            <span>${escape(a.avgDisplay)}</span>
-          `;
-          list.appendChild(row);
-        });
-      };
-
-      const setStatus = (data, isLive) => {
-        const statusEl = document.getElementById('stravaStatus');
-        const textEl = document.getElementById('stravaStatusText');
-        if (!textEl) return;
-        if (isLive && data.lastSync) {
-          const d = new Date(data.lastSync);
-          const ago = Math.floor((Date.now() - d.getTime()) / 60000);
-          let agoStr;
-          if (ago < 60) agoStr = `${ago} min ago`;
-          else if (ago < 1440) agoStr = `${Math.floor(ago/60)} hr ago`;
-          else agoStr = `${Math.floor(ago/1440)} days ago`;
-          textEl.textContent = `Live data · last sync ${agoStr}`;
-          if (statusEl) statusEl.style.borderLeftColor = '#00D9FF';
-          const dot = statusEl && statusEl.querySelector('.disc-dot');
-          if (dot) dot.style.background = '#00D9FF';
-        } else {
-          textEl.textContent = 'Training data loaded';
-        }
-      };
-
-      const renderLoad = () => {
-        const el = document.getElementById('loadChart');
-        if (!el) return;
-        const days = 180;
-        const labels = Array.from({length: days}, (_, i) => i);
-        let s = 7;
-        const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-        const tss = Array.from({length: days}, () => 30 + r() * 110);
-        // Exponentially weighted moving averages
-        const ema = (arr, tc) => { const a = 1 - Math.exp(-1/tc); let v = 0; return arr.map(x => v = v + a * (x - v)); };
-        const ctl = ema(tss, 42);
-        const atl = ema(tss, 7);
-        const tsb = ctl.map((c, i) => c - atl[i]);
-        new Chart(el.getContext('2d'), {
-          type: 'line',
-          data: { labels, datasets: [
-            { label: 'Fitness',  data: ctl, borderColor: '#00D9FF', backgroundColor: 'rgba(0,217,255,0.10)', fill: true,  borderWidth: 2, pointRadius: 0, tension: 0.35 },
-            { label: 'Fatigue',  data: atl, borderColor: '#FF4F1F', backgroundColor: 'rgba(255,79,31,0.06)', fill: false, borderWidth: 2, pointRadius: 0, tension: 0.35 },
-            { label: 'Form',     data: tsb, borderColor: '#B8B0FF', borderDash: [4,4], borderWidth: 1.5, pointRadius: 0, tension: 0.35 }
-          ]},
-          options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
-            scales: {
-              x: { grid: { color: 'rgba(232,234,255,0.04)' }, ticks: { maxTicksLimit: 8, callback: (v,i) => i % 30 === 0 ? `d-${days-i}` : '' } },
-              y: { grid: { color: 'rgba(232,234,255,0.06)' }, ticks: { stepSize: 30 } }
-            },
-            animation: { duration: 700 }
-          }
-        });
-      };
-
-      const renderRhythm = () => {
-        const g = document.getElementById('rhythmGrid');
-        if (!g) return;
-        let s = 99;
-        const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-        for (let d = 0; d < 7; d++) {
-          for (let h = 0; h < 24; h++) {
-            const cell = document.createElement('span');
-            cell.className = 'rh-cell';
-            // weight: early morning (5-9) and evening (17-20) get more activity
-            let w = 0;
-            if (h >= 5 && h <= 9) w = 0.55 + r() * 0.45;
-            else if (h >= 17 && h <= 20) w = 0.25 + r() * 0.45;
-            else if (h >= 4 && h <= 22) w = r() * 0.25;
-            const lvl = Math.min(5, Math.floor(w * 6));
-            cell.dataset.lvl = lvl;
-            g.appendChild(cell);
-          }
-        }
-      };
-
-      // ---------- Bootstrap: try real data, fall back locally ----------
-      const render = (data, isLive) => {
-        setStatus(data, isLive);
-        renderKPIs(data);
-        renderWeekly(data);
-        renderMix(data);
-        renderHeatmap(data);
-        renderPace(data);
-        renderRecent(data);
-        renderLoad();
-        renderRhythm();
-      };
-
-      if (window.location.protocol === 'file:') {
-        render(buildDemo(), false);
-      } else {
-        fetch('assets/strava-data.json', { cache: 'no-store' })
-          .then(r => r.ok ? r.json() : Promise.reject('http-' + r.status))
-          .then(data => render(data, true))
-          .catch(() => render(buildDemo(), false));
       }
-    })();
+      axisLabel(ctx, '26 weeks ago', left, c.h - 8, 'left');
+      axisLabel(ctx, 'This week', c.w - right, c.h - 8, 'right');
+    }
+
+    function drawPace(p) {
+      var cv = document.getElementById('paceChart'); if (!cv) return;
+      var c = setupCanvas(cv, 200), ctx = c.ctx;
+      var vals = p.data.filter(function (v) { return v != null; });
+      if (!vals.length) return;
+      var lo = Math.floor(Math.min.apply(null, vals) * 2) / 2, hi = Math.ceil(Math.max.apply(null, vals) * 2) / 2;
+      if (hi - lo < 1) hi = lo + 1;
+      var top = 12, bottom = 24, left = 34, right = 8, ph = c.h - top - bottom, n = p.labels.length;
+      var X = function (i) { return left + (c.w - left - right) * (i + 0.5) / n; };
+      var Y = function (v) { return top + ph * (v - lo) / (hi - lo); };   // faster pace sits higher
+      ctx.strokeStyle = css('--plot-grid'); ctx.lineWidth = 1;
+      [lo, (lo + hi) / 2, hi].forEach(function (v) {
+        ctx.beginPath(); ctx.moveTo(left, Y(v)); ctx.lineTo(c.w - right, Y(v)); ctx.stroke();
+        var m = Math.floor(v), s = Math.round((v - m) * 60);
+        axisLabel(ctx, m + ':' + (s < 10 ? '0' : '') + s, left - 6, Y(v), 'right');
+      });
+      ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2; ctx.beginPath();
+      var started = false;
+      p.data.forEach(function (v, i) {
+        if (v == null) { started = false; return; }
+        if (!started) { ctx.moveTo(X(i), Y(v)); started = true; } else ctx.lineTo(X(i), Y(v));
+      });
+      ctx.stroke();
+      p.data.forEach(function (v, i) {
+        if (v != null) { ctx.fillStyle = css('--accent'); ctx.beginPath(); ctx.arc(X(i), Y(v), 3, 0, 7); ctx.fill(); }
+        if (n <= 12 || i % 2 === 0) axisLabel(ctx, p.labels[i], X(i), c.h - 8, 'center');
+      });
+    }
+
+    function renderMix(mix) {
+      var ul = document.getElementById('mixList'); if (!ul) return;
+      ul.innerHTML = mix.map(function (m) {
+        return '<li><span class="lbl">' + m.label + '</span><span class="track"><span style="width:' + Math.max(0, Math.min(100, m.value)) + '%"></span></span><span class="val">' + m.value + '%</span></li>';
+      }).join('');
+    }
+
+    function renderCalendar(days) {
+      var el = document.getElementById('calendar'); if (!el || !days.length) return;
+      var first = new Date(days[0].date + 'T00:00:00');
+      var pad = (first.getDay() + 6) % 7;   // weeks start on Monday
+      var html = '';
+      for (var k = 0; k < pad; k++) html += '<i class="pad"></i>';
+      days.forEach(function (d) {
+        html += '<i data-l="' + (d.level || 0) + '" title="' + d.date + ': ' + d.distanceKm + ' km"></i>';
+      });
+      el.innerHTML = html;
+    }
+
+    function renderRecent(rows) {
+      var tb = document.getElementById('recentRows'); if (!tb) return;
+      tb.innerHTML = rows.map(function (r) {
+        return '<tr><td>' + r.date + '</td><td>' + r.name + ' <span class="muted">' + r.type + '</span></td><td>' + r.distanceKm + ' km</td><td>' + r.movingTime + '</td><td>' + r.elevationM + ' m</td><td>' + r.avgDisplay + '</td></tr>';
+      }).join('');
+    }
+
+    function drawAll() { if (DATA) { drawWeekly(DATA.weekly); drawPace(DATA.paceByMonth); } }
+
+    fetch('assets/strava-data.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        DATA = d;
+        var t = d.totals;
+        document.getElementById('logSummary').textContent =
+          t.distanceKm.toLocaleString('en-GB') + ' km over ' + t.activityCount + ' activities in the last twelve months: ' +
+          t.movingHours + ' hours moving and ' + t.elevationM.toLocaleString('en-GB') + ' m of climbing.';
+        if (d.lastSync) document.getElementById('logSync').textContent = 'Last synced from Strava on ' + fmtDate(d.lastSync) + '.';
+        renderMix(d.mix || []); renderCalendar(d.heatmap || []); renderRecent(d.recent || []);
+        drawAll();
+      })
+      .catch(function () { document.getElementById('logError').hidden = false; });
+
+    window.addEventListener('resize', drawAll);
+    document.addEventListener('themechange', drawAll);
+  })();
   </script>
 </body>
 </html>

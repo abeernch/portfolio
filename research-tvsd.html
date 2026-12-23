@@ -3,10 +3,23 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Noise-sensitivity asymmetry for TDoA branch selection · Research · Abeer Nasir Chaudhry</title>
+ <title>Noise-sensitivity asymmetry for TDoA branch selection | Research | Abeer Nasir Chaudhry</title>
  <meta name="description" content="Walkthrough of the TVSD paper: why both roots of the minimal-array TDoA quadratic share a sensitivity denominator, why the physical root is the noisier one, and why smoothness-based branch selectors invert under timing noise." />
+ <link rel="canonical" href="https://abeernch.github.io/portfolio/research-tvsd.html" />
+ <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+ <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
+ <meta property="og:type" content="article" />
+ <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
+ <meta property="og:title" content="Noise-sensitivity asymmetry for TDoA branch selection | Research | Abeer Nasir Chaudhry" />
+ <meta property="og:description" content="Walkthrough of the TVSD paper: why both roots of the minimal-array TDoA quadratic share a sensitivity denominator, why the physical root is the noisier one, and why smoothness-based branch selectors invert under timing noise." />
+ <meta property="og:url" content="https://abeernch.github.io/portfolio/research-tvsd.html" />
+ <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
+ <meta name="twitter:card" content="summary_large_image" />
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+ <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+ <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
  <link rel="stylesheet" href="styles.css" />
- <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
  <script>
    (function() {
      var stored = localStorage.getItem('theme');
@@ -41,98 +54,67 @@
  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body class="research-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============== HEADER ============== -->
 <header class="site-header">
- <nav class="nav" aria-label="Primary">
- <a href="index.html" class="brand">
- <span class="glyph">A</span>
- <span>Abeer Nasir Chaudhry</span>
- </a>
- <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
- <div class="nav-links" id="navLinks">
- <a href="index.html#work">Work</a>
- <a href="learning.html">Learning Lab</a>
- <a href="research.html" class="active">Research</a>
- <a href="strava.html">Strava</a>
- <a href="photography.html">Photography</a>
- <a href="index.html#contact">Contact</a>
- </div>
- <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
- </button>
- </nav>
-</header>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
+      <div class="nav-links" id="navLinks">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#work">Projects</a>
+      <a href="learning.html">Learning lab</a>
+      <a href="index.html#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </nav>
+  </header>
 
-<main>
+<main id="main">
 
 
 <!-- ============== HERO ============== -->
 <section class="research-hero">
  <div class="research-hero-inner">
  <div class="research-hero-meta">
- <span class="mono-label">arXiv:2607.10129 · July 2026</span>
- <span class="mono-label dim">Accepted · IEEE TAES</span>
+ <span class="mono-label">arXiv:2607.10129, July 2026</span>
+ <span class="status">Accepted, IEEE TAES</span>
  </div>
  <h1 class="research-hero-title">
- A closed-form <em>noise-sensitivity asymmetry</em> for causal branch selection in minimal-array TDoA localization
+ A closed-form noise-sensitivity asymmetry for causal branch selection in minimal-array TDoA localization
  </h1>
  <p class="research-hero-byline">
- <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>
- <span class="sep">·</span>
- <span>Salman&nbsp;Liaquat</span>
- <span class="sep">·</span>
- <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
+ <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>, <span>Salman&nbsp;Liaquat</span>, <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
  </p>
  <div class="research-hero-actions">
  <a class="btn btn-primary" href="https://arxiv.org/abs/2607.10129" target="_blank" rel="noopener">Read on arXiv</a>
  <a class="btn btn-ghost" href="research.html">All research</a>
  </div>
  </div>
-
- <!-- Two hyperbolae crossing twice; the outer (physical) root jitters, the inner one barely moves -->
- <svg class="research-hero-bg branch-hero" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-   <radialGradient id="branchFade" cx="0.5" cy="0.5" r="0.62">
-    <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.15"/>
-    <stop offset="60%" stop-color="#1E3A5F" stop-opacity="0.05"/>
-    <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
-   </radialGradient>
-  </defs>
-  <circle cx="400" cy="250" r="240" fill="url(#branchFade)"/>
-
-  <g class="bh-hyp" fill="none" stroke="#4A6E8F" stroke-width="1.5" opacity="0.75">
-   <path d="M150 40 C 300 170, 330 300, 300 470"/>
-   <path d="M690 70 C 520 170, 400 280, 330 470"/>
-  </g>
-  <g class="bh-hyp-faint" fill="none" stroke="#4A6E8F" stroke-width="1" stroke-dasharray="5 7" opacity="0.35">
-   <path d="M120 150 C 300 230, 520 240, 700 195"/>
-  </g>
-
-  <g class="bh-sensors" fill="#161614">
-   <path d="M228 274 l11 -19 l11 19 z"/>
-   <path d="M330 306 l11 -19 l11 19 z"/>
-   <path d="M286 214 l11 -19 l11 19 z"/>
-  </g>
-
-  <!-- inner root: spurious, low variance -->
-  <g class="bh-inner" transform="translate(288,232)">
-   <circle r="5" fill="none" stroke="#4A6E8F" stroke-width="1.6"/>
-  </g>
-  <!-- outer root: physical, high variance -->
-  <g class="bh-outer" transform="translate(556,168)">
-   <circle r="6" fill="#B8531C"/>
-   <circle class="bh-outer-ring" r="6" fill="none" stroke="#B8531C" stroke-width="1.2"/>
-  </g>
- </svg>
 </section>
 
-<!-- ============== 01 ABSTRACT ============== -->
+<!-- ============== ABSTRACT ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">01</span>
  <h2 class="section-title">Abstract</h2>
  </div>
  <div class="abstract-grid">
@@ -151,41 +133,36 @@
  </p>
  </div>
  <aside class="abstract-aside">
- <div class="aside-row"><span class="aside-key">Field</span><span class="aside-val">Passive geolocation · Estimation theory</span></div>
- <div class="aside-row"><span class="aside-key">Method</span><span class="aside-val">Implicit differentiation · Vieta invariants · Monte Carlo</span></div>
+ <div class="aside-row"><span class="aside-key">Field</span><span class="aside-val">Passive geolocation, Estimation theory</span></div>
+ <div class="aside-row"><span class="aside-key">Method</span><span class="aside-val">Implicit differentiation, Vieta invariants, Monte Carlo</span></div>
  <div class="aside-row"><span class="aside-key">Selector</span><span class="aside-val">TVSD, temporal-variability solution disambiguation</span></div>
  <div class="aside-row"><span class="aside-key">Atlas</span><span class="aside-val">1558 receiver geometries</span></div>
- <div class="aside-row last"><span class="aside-key">Status</span><span class="aside-val">Accepted for publication in IEEE TAES · doi: 10.1109/TAES.2026.3768140</span></div>
+ <div class="aside-row last"><span class="aside-key">Status</span><span class="aside-val">Accepted for publication in IEEE TAES, doi: 10.1109/TAES.2026.3768140</span></div>
  </aside>
  </div>
  </div>
 </section>
 
-<!-- ============== 02 THE PROBLEM ============== -->
+<!-- ============== THE PROBLEM ============== -->
 <section class="paper-section dark-band">
  <div class="container">
  <div class="section-head light">
- <span class="section-num">02</span>
  <h2 class="section-title">Problem statement</h2>
  </div>
  <div class="challenge-grid">
  <article class="challenge-card">
- <div class="challenge-tag">Minimal arrays</div>
  <h3>Three receivers as the baseline configuration</h3>
  <p>Two range-difference measurements define two hyperbolic loci in the plane, and two hyperbolae intersect at two points. The configuration requires three receivers, no transmitter, and no cooperation from the target. Each additional sensor beyond three buys disambiguation at the cost of siting, synchronizing and powering a further node.</p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Added sensing</div>
  <h3>Disambiguation by a fourth receiver</h3>
  <p>A fourth receiver over-determines the system and removes the ambiguity, at proportionate cost. Angle-of-arrival augmentation is likewise effective, and requires a directional front end at every node.</p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Multi-epoch methods</div>
  <h3>Disambiguation by trajectory consistency</h3>
  <p>Re-solving across epochs and allowing trajectory consistency to eliminate the mirror solution is effective. It is not causal at the first sample, and it carries state per candidate. The consistency criterion on which it relies also has the wrong polarity under noise, as shown below.</p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Gap addressed</div>
  <h3>Per-sample discrimination from noise response</h3>
  <p>Existing closed-form solvers return the position accurately once the branch is fixed. None identifies the physical branch from the per-sample noise response of the analytical roots, causally and without re-solving the geometry across epochs.</p>
  </article>
@@ -193,11 +170,10 @@
  </div>
 </section>
 
-<!-- ============== 03 THE TWO ROOTS ============== -->
+<!-- ============== THE TWO ROOTS ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">03</span>
  <h2 class="section-title">Analytical root model</h2>
  </div>
  <p class="figure-intro">
@@ -213,11 +189,10 @@
  </div>
 </section>
 
-<!-- ============== 04 EQUATIONS ============== -->
+<!-- ============== EQUATIONS ============== -->
 <section class="paper-section equation-band">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">04</span>
  <h2 class="section-title">Principal results</h2>
  </div>
 
@@ -263,11 +238,10 @@
  </div>
 </section>
 
-<!-- ============== 05 THE COUNTERINTUITIVE PART ============== -->
+<!-- ============== THE COUNTERINTUITIVE PART ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">05</span>
  <h2 class="section-title">Branch sensitivity asymmetry</h2>
  </div>
  <p class="figure-intro">
@@ -276,14 +250,11 @@
 
  <div class="tension-grid">
   <div class="tension-side">
-   <div class="tension-icon">&#8943;</div>
    <h3>Smoothness-based selection</h3>
    <p>The premise behind trajectory-energy and constant-velocity selectors: a physical object moves continuously, so the physical track should be the better behaved of the two. <strong>This holds in the absence of noise and inverts once timing error dominates.</strong></p>
    <div class="tension-result loss">selects the phantom</div>
   </div>
-  <div class="tension-divider"><span>vs.</span></div>
   <div class="tension-side">
-   <div class="tension-icon">&#8944;</div>
    <h3>Variability-based selection</h3>
    <p>The physical root has the greater sensitivity to the timing measurements and therefore inherits more of the noise. Its variability is not a defect in the estimate but the property that identifies it. <strong>TVSD applies the same statistic with the opposite polarity.</strong></p>
    <div class="tension-result gain">selects the source</div>
@@ -311,11 +282,10 @@
  </div>
 </section>
 
-<!-- ============== 06 THE SELECTOR ============== -->
+<!-- ============== THE SELECTOR ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">06</span>
  <h2 class="section-title">The TVSD selector</h2>
  </div>
  <p>
@@ -333,11 +303,10 @@
  </div>
 </section>
 
-<!-- ============== 07 VALIDATION ============== -->
+<!-- ============== VALIDATION ============== -->
 <section class="paper-section dark-band">
  <div class="container">
  <div class="section-head light">
- <span class="section-num">07</span>
  <h2 class="section-title">Validation</h2>
  </div>
  <p class="figure-intro band-intro">
@@ -355,33 +324,32 @@
  <div class="challenge-grid">
  <article class="challenge-card">
  <div class="challenge-tag">TVSD</div>
- <h3>0.82 &rarr; 0.98</h3>
+ <h3 class="figure">0.82  0.98</h3>
  <p>Accuracy is 0.82 with no timing noise, since the statistic requires some perturbation before the variance ordering emerges, and saturates near 0.98 once $\sigma_t$ reaches 5&nbsp;ns. Performance therefore improves as timing noise increases.</p>
  </article>
  <article class="challenge-card">
  <div class="challenge-tag">Outer-root rule</div>
- <h3>0.99</h3>
+ <h3 class="figure">0.99</h3>
  <p>Selecting the larger-$\rho$ root directly attains approximately 0.99 on the interior. This is the upper bound for TVSD, and the difference between the two is the cost of inferring the ordering from the measurement stream rather than being given it.</p>
  </article>
  <article class="challenge-card">
  <div class="challenge-tag">Trajectory-energy baseline</div>
- <h3>&rarr; 0.01</h3>
+ <h3 class="figure"> 0.01</h3>
  <p>Accurate in the absence of noise, then falling to approximately 0.01, well below the 0.5 chance line. Performance this far below chance indicates systematic selection of the incorrect branch rather than random failure, as the corollary predicts.</p>
  </article>
  <article class="challenge-card">
  <div class="challenge-tag">Constant-velocity baseline</div>
- <h3>0.92 &rarr; 0.03</h3>
+ <h3 class="figure">0.92  0.03</h3>
  <p>The same inversion arising from a different smoothness criterion. Both baselines perform well without noise and both degrade sharply once timing error is present, in the same direction and for the same reason.</p>
  </article>
  </div>
  </div>
 </section>
 
-<!-- ============== 08 CONCLUSIONS ============== -->
+<!-- ============== CONCLUSIONS ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">08</span>
  <h2 class="section-title">Conclusions and limitations</h2>
  </div>
  <div class="conclusion-prose">
@@ -419,7 +387,6 @@ Preprint: arXiv:2607.10129.</pre>
 <section class="research-tabs-shell" id="research-index">
  <div class="container">
   <div class="research-tabs-intro">
-  <span class="section-num">Index</span>
   <h2 class="section-title">Related work</h2>
  </div>
   <nav class="research-tabs" aria-label="Research index">
@@ -428,19 +395,19 @@ Preprint: arXiv:2607.10129.</pre>
     <span class="research-tab-title">All research</span>
    </a>
    <a class="research-tab" href="research-fda.html">
-    <span class="research-tab-kicker">IEEE TAES · 2023</span>
+    <span class="research-tab-kicker">IEEE TAES, 2023</span>
     <span class="research-tab-title">FDA target motion</span>
    </a>
    <a class="research-tab" href="research-kappa.html">
-    <span class="research-tab-kicker">IEEE TAES · under review</span>
+    <span class="research-tab-kicker">IEEE TAES, under review</span>
     <span class="research-tab-title">κ beyond GDoP</span>
    </a>
    <a class="research-tab is-active" href="research-tvsd.html" aria-current="page">
-    <span class="research-tab-kicker">IEEE TAES · accepted</span>
+    <span class="research-tab-kicker">IEEE TAES, accepted</span>
     <span class="research-tab-title">TVSD branch selection</span>
    </a>
    <a class="research-tab" href="research-thesis.html">
-    <span class="research-tab-kicker">MS thesis · AUS</span>
+    <span class="research-tab-kicker">MS thesis, AUS</span>
     <span class="research-tab-title">FDA extensions</span>
    </a>
   </nav>
@@ -462,11 +429,16 @@ Preprint: arXiv:2607.10129.</pre>
 </main>
 
 <footer class="site-footer">
- <div class="container">
- <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
- <a class="footer-top" href="index.html">← Back to portfolio</a>
- </div>
-</footer>
+    <div class="container">
+      <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="learning.html">Learning lab</a>
+        <a href="strava.html">Training log</a>
+      </nav>
+    </div>
+  </footer>
 
 <script src="main.js"></script>
 </body>

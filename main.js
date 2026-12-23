@@ -5,18 +5,22 @@
 (function () {
   'use strict';
 
-  /* ---------- Mobile nav toggle ---------- */
+  /* ---------- Mobile menu ---------- */
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.getElementById('navLinks');
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', open);
+    };
+    navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); navToggle.focus(); }
     });
-    // Close on link click (mobile)
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 900) setMenu(false); });
   }
 
   /* ---------- Header shadow on scroll ---------- */
@@ -28,101 +32,6 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  /* ---------- Hero grid cursor spotlight + 3D bump ---------- */
-  (function heroSpotlight() {
-    const host = document.querySelector('.hero-signal');
-    if (!host) return;
-    const spot = host.querySelector('.hero-spot');
-    const warp = host.querySelector('.hero-warp');
-    if (!spot || !warp) return;
-    const VW = 900, VH = 700;
-    let raf = null;
-    let tx = VW/2, ty = VH/2, cx = VW/2, cy = VH/2;
-    let active = false;
-    let curR = 0, curBump = 0;
-    function loop() {
-      cx += (tx - cx) * 0.18;
-      cy += (ty - cy) * 0.18;
-      const targetR = active ? 200 : 0;
-      const targetBump = active ? 1 : 0;
-      curR += (targetR - curR) * 0.15;
-      curBump += (targetBump - curBump) * 0.12;
-      spot.setAttribute('cx', cx.toFixed(1));
-      spot.setAttribute('cy', cy.toFixed(1));
-      spot.setAttribute('r', curR.toFixed(1));
-      // 3D bump: normalize cursor to -1..1 around center, tilt opposite axis
-      const nx = (cx - VW/2) / (VW/2);
-      const ny = (cy - VH/2) / (VH/2);
-      const rotX = (-ny * 12 * curBump).toFixed(2);
-      const rotY = (nx * 12 * curBump).toFixed(2);
-      const scale = (1 + 0.04 * curBump).toFixed(3);
-      warp.style.transformOrigin = `${cx}px ${cy}px`;
-      warp.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
-      if (Math.abs(tx-cx) > 0.3 || Math.abs(ty-cy) > 0.3 || Math.abs(targetR-curR) > 0.5 || Math.abs(targetBump-curBump) > 0.01) {
-        raf = requestAnimationFrame(loop);
-      } else { raf = null; }
-    }
-    spot.setAttribute('r', '0');
-    host.addEventListener('mousemove', (e) => {
-      const r = host.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * VW;
-      ty = ((e.clientY - r.top) / r.height) * VH;
-      active = true;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    host.addEventListener('mouseleave', () => {
-      active = false;
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-  })();
-
-  /* ---------- Ambient sinusoidal signal background ---------- */
-  (function ambientSignal() {
-    const waves = document.querySelectorAll('.ambient-wave');
-    if (!waves.length) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // draw static curves once
-    }
-    const W = 1440, H = 900;
-    const steps = 96;
-    // Each wave: amplitude, frequency (cycles across W), vertical center, speed (rad/sec), phaseOffset
-    const config = [
-      { amp: 90,  freq: 1.6, cy: 380, speed: 0.45, phase: 0 },
-      { amp: 60,  freq: 2.4, cy: 470, speed: -0.30, phase: 1.2 },
-      { amp: 130, freq: 1.0, cy: 560, speed: 0.22, phase: 2.6 },
-      { amp: 45,  freq: 3.2, cy: 320, speed: -0.55, phase: 0.8 },
-    ];
-    function build(t) {
-      waves.forEach((p, i) => {
-        const c = config[i];
-        let d = '';
-        for (let s = 0; s <= steps; s++) {
-          const x = (s / steps) * W;
-          const k = (x / W) * c.freq * Math.PI * 2;
-          // Add a slow secondary modulation so it doesn't look like a perfect sine
-          const y = c.cy + Math.sin(k + t * c.speed + c.phase) * c.amp
-                  + Math.sin(k * 0.5 - t * c.speed * 0.6) * (c.amp * 0.18);
-          d += (s === 0 ? 'M ' : 'L ') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-        }
-        p.setAttribute('d', d);
-      });
-    }
-    let start = performance.now();
-    let running = true;
-    function tick(now) {
-      if (!running) return;
-      const t = (now - start) / 1000;
-      build(t);
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-    // Pause when tab is hidden to save CPU
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { running = false; }
-      else { running = true; start = performance.now() - (performance.now() - start); requestAnimationFrame(tick); }
-    });
-  })();
 
   /* ---------- Section stage transitions ---------- */
   const stages = document.querySelectorAll('main > section');
@@ -181,40 +90,214 @@
     sections.forEach(s => navIO.observe(s));
   }
 
-  /* ---------- Experience accordion ---------- */
-  document.querySelectorAll('[data-exp]').forEach(item => {
-    item.addEventListener('click', (e) => {
-      // ignore clicks on the toggle text - whole row is clickable
-      item.classList.toggle('open');
+  /* ---------- Experience: expand and collapse roles ---------- */
+  document.querySelectorAll('.role-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const role = btn.closest('.role');
+      const open = !role.classList.contains('is-open');
+      role.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
 
-  /* ---------- Project filter ---------- */
+  /* ---------- Projects: filter and show more ---------- */
   const workFilter = document.getElementById('workFilter');
-  const workCards = document.querySelectorAll('.work-card[data-cat]');
-  const workCountEl = document.getElementById('workCount');
-  if (workFilter) {
-    const filterButtons = workFilter.querySelectorAll('button');
-    const updateCount = () => {
-      if (!workCountEl) return;
-      const visible = Array.from(workCards).filter(c => !c.classList.contains('hidden')).length;
-      workCountEl.textContent = visible;
+  const projectList = document.getElementById('projectList');
+  if (workFilter && projectList) {
+    const items = Array.from(projectList.querySelectorAll('.project'));
+    const countEl = document.getElementById('workCount');
+    const moreBtn = document.getElementById('moreProjects');
+    const LIMIT = 8;
+    let cat = 'all';
+    let expanded = false;
+    const render = (animate) => {
+      const matches = items.filter(it => cat === 'all' || it.dataset.cat === cat);
+      const limited = cat === 'all' && !expanded;
+      items.forEach(it => {
+        const idx = matches.indexOf(it);
+        const show = idx !== -1 && (!limited || idx < LIMIT);
+        const wasHidden = it.hidden;
+        it.hidden = !show;
+        it.classList.toggle('is-new', !!(animate && show && wasHidden));
+      });
+      if (countEl) countEl.textContent = matches.length;
+      if (moreBtn) {
+        const row = moreBtn.parentElement;
+        row.hidden = !(cat === 'all' && matches.length > LIMIT);
+        moreBtn.textContent = expanded ? 'Show fewer projects' : 'Show all ' + matches.length + ' projects';
+        moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
     };
-    filterButtons.forEach(btn => {
+    workFilter.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.cat;
-        workCards.forEach(card => {
-          const match = filter === 'all' || card.dataset.cat === filter;
-          card.classList.toggle('hidden', !match);
-        });
-        updateCount();
+        workFilter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        cat = btn.dataset.cat;
+        render(true);
       });
     });
-    // Set initial count
-    updateCount();
+    if (moreBtn) moreBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      render(expanded);
+      if (!expanded) document.getElementById('work').scrollIntoView({ block: 'start' });
+    });
+    render(false);
   }
+
+  /* ---------- Live TDoA figure on the home page ----------
+     Receivers S1..S3 are fixed. For an emitter E the time differences are
+     d_i1 = (|E - S_i| - |E - S1|) / c. Each d_i1 defines one hyperbola branch.
+     The candidate positions solve the closed-form quadratic in r1 = |P - S1|:
+       2 S_i.P = |S_i|^2 - d_i^2 - 2 r1 d_i  (S1 at the origin, i = 2, 3)
+       P = alpha + r1 beta,  (beta.beta - 1) r1^2 + 2 alpha.beta r1 + alpha.alpha = 0
+     Both positive roots that reproduce the measured differences are drawn. */
+  (function tdoaFigure() {
+    const canvas = document.getElementById('tdoaCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const KM = 44;                 // plot spans 44 km across
+    const C = 299792.458;          // km per second
+    const S = [[-7, -5], [8, -6], [0, 7]];       // receivers in km, S1 first
+    let E = [14, 4];               // emitter in km
+    let W = 0, H = 0, scale = 1, dpr = 1;
+    const out = {
+      d21: document.getElementById('tdoaD21'),
+      d31: document.getElementById('tdoaD31'),
+      roots: document.getElementById('tdoaRoots')
+    };
+    const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const toPx = (p) => [W / 2 + p[0] * scale, H / 2 - p[1] * scale];
+    const toKm = (x, y) => [(x - W / 2) / scale, -(y - H / 2) / scale];
+
+    function size() {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      scale = W / KM;
+    }
+
+    // One branch of |P - Si| - |P - S1| = d, traced in the frame of the two foci.
+    function branch(Si, d) {
+      const S1 = S[0];
+      const cx = (S1[0] + Si[0]) / 2, cy = (S1[1] + Si[1]) / 2;
+      const f = dist(S1, Si) / 2;
+      const ang = Math.atan2(Si[1] - S1[1], Si[0] - S1[0]);
+      const a = d / 2;
+      if (Math.abs(a) >= f) return [];
+      const b = Math.sqrt(f * f - a * a);
+      const pts = [];
+      for (let t = -3.2; t <= 3.2; t += 0.04) {
+        const lx = -a * Math.cosh(t), ly = b * Math.sinh(t);
+        pts.push([cx + lx * Math.cos(ang) - ly * Math.sin(ang), cy + lx * Math.sin(ang) + ly * Math.cos(ang)]);
+      }
+      return pts;
+    }
+
+    function solve(d2, d3) {
+      const S1 = S[0];
+      const s2 = [S[1][0] - S1[0], S[1][1] - S1[1]], s3 = [S[2][0] - S1[0], S[2][1] - S1[1]];
+      const m = [[2 * s2[0], 2 * s2[1]], [2 * s3[0], 2 * s3[1]]];
+      const det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+      if (Math.abs(det) < 1e-9) return [];
+      const inv = [[m[1][1] / det, -m[0][1] / det], [-m[1][0] / det, m[0][0] / det]];
+      const u = [s2[0] ** 2 + s2[1] ** 2 - d2 * d2, s3[0] ** 2 + s3[1] ** 2 - d3 * d3];
+      const v = [-2 * d2, -2 * d3];
+      const al = [inv[0][0] * u[0] + inv[0][1] * u[1], inv[1][0] * u[0] + inv[1][1] * u[1]];
+      const be = [inv[0][0] * v[0] + inv[0][1] * v[1], inv[1][0] * v[0] + inv[1][1] * v[1]];
+      const A = be[0] ** 2 + be[1] ** 2 - 1, B = 2 * (al[0] * be[0] + al[1] * be[1]), Cc = al[0] ** 2 + al[1] ** 2;
+      const roots = [];
+      if (Math.abs(A) < 1e-9) { roots.push(-Cc / B); }
+      else {
+        const disc = B * B - 4 * A * Cc;
+        if (disc < 0) return [];
+        const q = Math.sqrt(disc);
+        roots.push((-B + q) / (2 * A), (-B - q) / (2 * A));
+      }
+      const sols = [];
+      roots.forEach(r1 => {
+        if (!(r1 > 0)) return;
+        const P = [S1[0] + al[0] + r1 * be[0], S1[1] + al[1] + r1 * be[1]];
+        const ok = Math.abs(dist(P, S[1]) - dist(P, S1) - d2) < 1e-3 && Math.abs(dist(P, S[2]) - dist(P, S1) - d3) < 1e-3;
+        if (ok) sols.push(P);
+      });
+      return sols;
+    }
+
+    function line(pts, color, width, dash) {
+      if (pts.length < 2) return;
+      ctx.beginPath();
+      pts.forEach((p, i) => { const q = toPx(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); });
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+    }
+
+    function draw() {
+      const grid = css('--plot-grid'), ink = css('--plot-ink'), accent = css('--accent'), ink3 = css('--ink-3'), paper = css('--paper');
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = grid; ctx.lineWidth = 1;
+      for (let k = -20; k <= 20; k += 5) {
+        const x = W / 2 + k * scale, y = H / 2 - k * scale;
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      const d2 = dist(E, S[1]) - dist(E, S[0]);
+      const d3 = dist(E, S[2]) - dist(E, S[0]);
+      line(branch(S[1], d2), accent, 2);
+      line(branch(S[2], d3), ink, 2, [6, 5]);
+      const sols = solve(d2, d3);
+      const second = sols.filter(P => dist(P, E) > 0.05);
+      second.forEach(P => {
+        const q = toPx(P);
+        ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, Math.PI * 2);
+        ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+      });
+      ctx.font = '600 12px ' + css('--font');
+      ctx.textBaseline = 'middle';
+      S.forEach((s, i) => {
+        const q = toPx(s);
+        ctx.fillStyle = ink;
+        ctx.beginPath(); ctx.moveTo(q[0], q[1] - 7); ctx.lineTo(q[0] + 6.5, q[1] + 5); ctx.lineTo(q[0] - 6.5, q[1] + 5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = ink3; ctx.fillText('S' + (i + 1), q[0] + 10, q[1]);
+      });
+      const e = toPx(E);
+      ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(e[0], e[1], 6.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = paper; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = ink3; ctx.font = '500 11px ' + css('--font');
+      ctx.fillText('5 km grid', 10, H - 12);
+      const us = (km) => (km / C * 1e6);
+      const fmt = (x) => (x >= 0 ? '+' : '\u2212') + Math.abs(x).toFixed(1) + ' \u00b5s';
+      if (out.d21) out.d21.textContent = fmt(us(d2));
+      if (out.d31) out.d31.textContent = fmt(us(d3));
+      if (out.roots) out.roots.textContent = second.length ? '2, ambiguous' : '1, unique';
+    }
+
+    function setFromEvent(ev) {
+      const r = canvas.getBoundingClientRect();
+      const p = toKm(ev.clientX - r.left, ev.clientY - r.top);
+      E = [Math.max(-21.5, Math.min(21.5, p[0])), Math.max(-16, Math.min(16, p[1]))];
+      draw();
+    }
+    let dragging = false;
+    canvas.addEventListener('pointerdown', (ev) => { dragging = true; canvas.setPointerCapture(ev.pointerId); setFromEvent(ev); });
+    canvas.addEventListener('pointermove', (ev) => { if (dragging) setFromEvent(ev); });
+    const stop = () => { dragging = false; };
+    canvas.addEventListener('pointerup', stop);
+    canvas.addEventListener('pointercancel', stop);
+    canvas.addEventListener('keydown', (ev) => {
+      const step = ev.shiftKey ? 2 : 0.5;
+      const k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[ev.key];
+      if (!k) return;
+      ev.preventDefault();
+      E = [Math.max(-21.5, Math.min(21.5, E[0] + k[0])), Math.max(-16, Math.min(16, E[1] + k[1]))];
+      draw();
+    });
+    const redraw = () => { size(); draw(); };
+    window.addEventListener('resize', redraw);
+    document.addEventListener('themechange', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    redraw();
+  })();
 
   /* ---------- Footer year ---------- */
   const yr = document.getElementById('footerYear');
@@ -228,6 +311,7 @@
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+      document.dispatchEvent(new Event('themechange'));
     });
   }
 

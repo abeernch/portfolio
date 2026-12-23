@@ -28,89 +28,60 @@ STRAVA_CLIENT_ID=… STRAVA_CLIENT_SECRET=… STRAVA_REFRESH_TOKEN=… node scri
 
 ## Architecture
 
-Nine standalone pages share one `styles.css` and one `main.js`. There is no templating, so
-nav markup and `<head>` boilerplate are duplicated per page — a nav change means editing all
-nine.
+Nine standalone pages. Eight share `styles.css` (the design system) and `main.js`. There is no
+templating, so the header, footer, icon sprite and `<head>` meta block are duplicated per page:
+a nav change means editing every page except `photography.html`.
 
 ```
-index.html  learning.html  strava.html  photography.html
-research.html            research opening: threads, index rail, paper cards
-  research-fda.html      IEEE TAES 2023 · FDA / ETB under target motion
-  research-kappa.html    arXiv:2606.14372 · kappa vs GDoP
-  research-tvsd.html     arXiv:2607.10129 · TVSD branch selection
-  research-thesis.html   MS thesis · FDA practical considerations
+index.html      home: hero with live TDoA plot, about, publications, experience, projects, ...
+learning.html   learning lab, rendered from assets/learning/modules.js
+strava.html     training log, drawn from assets/strava-data.json only (no invented numbers)
+research.html            research overview
+  research-fda.html      IEEE TAES 2023, FDA and ETB under target motion
+  research-kappa.html    arXiv:2606.14372, kappa vs GDoP (under review, TAES-2026-2036)
+  research-tvsd.html     IEEE TAES accepted, doi:10.1109/TAES.2026.3768140
+  research-thesis.html   MS thesis, FDA practical considerations
+photography.html  NOT LINKED. Still on legacy.css and still shows picsum.photos placeholders.
+                  Re-link it only once real photographs replace the placeholders.
 ```
 
-**`main.js`** is a single IIFE of independent feature blocks (hero spotlight, ambient waves,
-reveal observers, work filter, lightbox, counters, …), each opening with an
-element-existence guard so the same file is safe on every page. Add new shared behavior the
-same way rather than branching on page identity.
+## Design system ("lab notebook")
 
-**`styles.css`** (~5.3k lines) is ordered by banner-comment sections: tokens/reset → shared
-primitives → per-page blocks (`PAGE: index.html`, `PAGE: strava.html`, …) → dark-theme
-overrides → later fix-up sections appended at the end. New page styles go in a new
-banner-marked section at the end, with its `[data-theme="dark"]` rules inline in the same
-block (the convention the trailing sections use).
+Defined at the top of `styles.css` as tokens. Keep to these rules when editing:
 
-**Theming is split two ways.** `index`, `learning` and the five `research*` pages are
-themeable: each `<head>` carries an inline pre-paint script that reads `localStorage.theme`
-(falling back to `prefers-color-scheme`) and sets `data-theme` on `<html>`, with
-`#themeToggle` in `main.js` flipping it. Copy that inline script verbatim into any new
-themeable page or it will flash. `strava.html` and `photography.html` are fixed-theme with
-their own self-contained visual systems — photography uses different `cinema-*` header
-markup and its own Google Fonts link; strava is dark-only, loads Chart.js from jsDelivr, and
-keeps a block of inline `<style>` plus all its chart logic inline in the page.
+- One typeface, Schibsted Grotesk, self-hosted in `assets/fonts/`. Monospace only for DOIs and code.
+- White paper, graphite ink, one cobalt accent (`--accent`). Dark theme flips the same tokens.
+- No borders, no shadows, no gradients, no glows, no blur. Group with space and flat `--field` surfaces.
+- Radii are concentric: `--radius` 4px outside, `--radius-in` 2px for a control nested 2px inside.
+- No italics (`em` renders upright), no all-caps labels, no eyebrows above headings, no pills or
+  badges, no section numbers except where content is a real sequence (equations, thesis contributions).
+- No middle-dot meta strings ("A · B · C"); use commas or separate lines.
+- Motion only in answer to the visitor: role expand/collapse, project filter, menu sheet, the TDoA plot.
+  No scroll-in reveals. `prefers-reduced-motion` turns transitions off.
+- Mobile first. Grids use `minmax(0, 1fr)` columns so long content never widens the page.
 
-**`learning.html` is data-driven.** Modules render from `window.learningLabModules` in
-`assets/learning/modules.js` — add a module by appending an entry there; no page-structure
-changes needed. Module payloads live under `assets/learning/<id>/`.
+Icons are one inline SVG sprite per page (`#i-menu`, `#i-close`, `#i-sun`, `#i-moon`, `#i-external`,
+`#i-download`, `#i-chevron`, `#i-mail`), 24 grid, 1.75 stroke, round caps. Add new icons in the same style.
 
-## The research page family
+**`main.js`** is a single IIFE of guarded feature blocks: mobile menu, header state, role accordion,
+project filter with "show all", the live TDoA plot (receivers, emitter, closed-form candidates),
+theme toggle (dispatches `themechange` so canvases redraw). Older blocks (reveal, counters,
+lightbox) remain only for `photography.html`.
 
-The five research pages share a navigation rail (`.research-tabs-shell` / `.research-tab`),
-duplicated in each file as plain `<a>` elements with `is-active` + `aria-current="page"` on
-the current one. It used to be a JS tab switcher; that `researchTabs` IIFE has been removed
-from `main.js`.
+Favicon: `assets/favicon.svg` plus PNGs. Share image: `assets/og-image.png` (1200x630).
+Each page carries canonical, Open Graph and Twitter meta tags.
 
-The four paper pages follow one template: `.research-hero` (title, byline,
-`.research-hero-meta`, actions, animated SVG backdrop) then numbered `.paper-section`s using
-the shared component vocabulary — `.abstract-grid` + `.abstract-aside`, `.dark-band` +
-`.problem-grid`/`.challenge-grid`, `.equation-band` + `.eq-block`, `.paper-figure-img`,
-`.tension-grid`, `.conclusion-list`, `.cite-block`. All four load MathJax 3 from jsDelivr;
-`research-fda.html` and `research-thesis.html` declare the radar macros (`\AF`, `\T3dB`),
-the two TDoA pages declare their own (`\kap`, `\A`, `\B`, `\q`, …). `research.html` also
-loads MathJax for two inline expressions.
+## Research pages
 
-Paper media lives in `assets/research/<paper>/`. Figures were rendered from the arXiv PDFs
-at 4x with PyMuPDF rather than taken from the arXiv HTML, which serves downscaled rasters.
+The five research pages share a navigation rail (`.research-tabs-shell`) as plain `<a>` elements with
+`is-active` + `aria-current="page"` on the current one. Paper pages use `.research-hero` then
+`.paper-section`s with `.abstract-grid`, `.dark-band` (now a flat field, not inverted),
+`.challenge-grid`, `.equation-band` + `.eq-block`, `.paper-figure`, `.tension-grid`,
+`.conclusion-list`, `.cite-block`. MathJax 3 loads from jsDelivr with per-page macros.
+Paper media lives in `assets/research/<paper>/`.
 
-## Traps in styles.css
+## Strava sync
 
-**The background stripper** (around line 132) is three rules that fight anything setting a
-background on a top-level `<section>`:
-
-```css
-main > section:not(.cta-strip):not(.dark-band):not(.research-tabs-shell) { background: transparent !important; }
-main > section:nth-of-type(even):not(...)  { background: rgba(248,245,239,.55) !important; }
-main > section:nth-of-type(even):not(...)  { background: var(--bone-light); }   /* ~line 170 */
-```
-
-Any new top-level section that needs its own background must be added to **all three**
-`:not()` lists. The `nth-of-type(even)` pair in particular will silently override
-`.cta-strip` and `.dark-band` otherwise, and the second one has higher specificity than a
-plain class selector even without `!important`.
-
-**`main > section` starts at `opacity: 0`** and is revealed by the `stage-in` class that
-`main.js` adds via IntersectionObserver. When scripting a page for screenshots, add
-`stage-in` to every `main > section` first or the page looks blank below the fold.
-
-**Dark-band colour flips.** `.paper-section.dark-band` is ink-on-bone in light mode, but in
-dark mode the surface flips to the *lighter* `--bone-deep` while the tokens it names
-(`--bone-light`, `--bone-deep`) also flip — so anything inheriting the band's colour, or
-using `var(--ink)` inside it, lands dark-on-dark. New components on a dark band need the
-paired treatment used by `.problem-card`/`.challenge-card` (a forced-light rule plus a
-`[data-theme="dark"]` flip). MathJax is the usual casualty: `mjx-container` is pinned to
-`var(--ink)` globally, so dark bands override it to `color: inherit`.
-
-**`text-transform: uppercase` mangles MathJax** — it turns β into B and ε into E and
-collides superscripts. Keep it off any element that can contain inline math.
+`.github/workflows/strava-sync.yml` has failed daily since 1 July 2026 (token refresh) and GitHub
+disabled it for inactivity. Fix: re-authorize the Strava app, update the `STRAVA_REFRESH_TOKEN`
+repository secret, then re-enable the workflow.

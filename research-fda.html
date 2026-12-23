@@ -3,10 +3,23 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
- <title>Effect of Target Motion on ETB for the FDA · Research · Abeer Nasir Chaudhry</title>
+ <title>Effect of Target Motion on ETB for the FDA | Research | Abeer Nasir Chaudhry</title>
  <meta name="description" content="A walkthrough of Abeer Nasir Chaudhry's IEEE TAES paper on the Frequency Diverse Array and Equivalent Transmit Beamforming under target motion: geometry, equations, beampattern dynamics, and design trade-offs." />
+ <link rel="canonical" href="https://abeernch.github.io/portfolio/research-fda.html" />
+ <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+ <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
+ <meta property="og:type" content="article" />
+ <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
+ <meta property="og:title" content="Effect of Target Motion on ETB for the FDA | Research | Abeer Nasir Chaudhry" />
+ <meta property="og:description" content="A walkthrough of Abeer Nasir Chaudhry's IEEE TAES paper on the Frequency Diverse Array and Equivalent Transmit Beamforming under target motion: geometry, equations, beampattern dynamics, and design trade-offs." />
+ <meta property="og:url" content="https://abeernch.github.io/portfolio/research-fda.html" />
+ <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
+ <meta name="twitter:card" content="summary_large_image" />
+ <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+ <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+ <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
  <link rel="stylesheet" href="styles.css" />
- <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1EDE5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23161614'%3EA%3C/text%3E%3C/svg%3E" />
  <script>
    (function() {
      var stored = localStorage.getItem('theme');
@@ -34,135 +47,59 @@
  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body class="research-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============== HEADER ============== -->
 <header class="site-header">
- <nav class="nav" aria-label="Primary">
- <a href="index.html" class="brand">
- <span class="glyph">A</span>
- <span>Abeer Nasir Chaudhry</span>
- </a>
- <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
- <div class="nav-links" id="navLinks">
- <a href="index.html#work">Work</a>
- <a href="learning.html">Learning Lab</a>
- <a href="research.html" class="active">Research</a>
- <a href="strava.html">Strava</a>
- <a href="photography.html">Photography</a>
- <a href="index.html#contact">Contact</a>
- </div>
- <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-   <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-   <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
- </button>
- </nav>
-</header>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
+      <div class="nav-links" id="navLinks">
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#work">Projects</a>
+      <a href="learning.html">Learning lab</a>
+      <a href="index.html#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </nav>
+  </header>
 
-<main>
+<main id="main">
 
 <section class="research-hero">
  <div class="research-hero-inner">
  <div class="research-hero-meta">
- <span class="mono-label">IEEE TAES · Vol. 59 · No. 6 · 2023</span>
- <span class="mono-label dim">DOI 10.1109/TAES.2023.3282192</span>
+ <span class="mono-label">IEEE TAES, Vol. 59, No. 6, 2023</span>
+ <span class="status">DOI 10.1109/TAES.2023.3282192</span>
  </div>
  <h1 class="research-hero-title">
- <em>Effect of Target Motion</em> on Equivalent Transmit Beamforming for the Frequency Diverse Array
+ Effect of Target Motion on Equivalent Transmit Beamforming for the Frequency Diverse Array
  </h1>
  <p class="research-hero-byline">
- <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>
- <span class="sep">·</span>
- <span>Hasan&nbsp;Saeed&nbsp;Mir</span>
- <span class="sep">·</span>
- <span>Kainam&nbsp;Thomas&nbsp;Wong</span>
+ <span>Abeer&nbsp;Nasir&nbsp;Chaudhry</span>, <span>Hasan&nbsp;Saeed&nbsp;Mir</span>, <span>Kainam&nbsp;Thomas&nbsp;Wong</span>
  </p>
  <div class="research-hero-actions">
  <a class="btn btn-primary" href="https://doi.org/10.1109/TAES.2023.3282192" target="_blank" rel="noopener">Read on IEEE Xplore</a>
  <a class="btn btn-ghost" href="research.html">All research</a>
  </div>
  </div>
- <!-- Animated beampattern visualization in the hero corner -->
- <svg class="research-hero-bg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs>
- <radialGradient id="beamGrad" cx="0.5" cy="0.5" r="0.6">
- <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.18"/>
- <stop offset="55%" stop-color="#1E3A5F" stop-opacity="0.06"/>
- <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
- </radialGradient>
- <linearGradient id="lobe" x1="0" y1="0" x2="1" y2="0">
- <stop offset="0%" stop-color="#B8531C" stop-opacity="0.0"/>
- <stop offset="40%" stop-color="#B8531C" stop-opacity="0.55"/>
- <stop offset="50%" stop-color="#B8531C" stop-opacity="0.85"/>
- <stop offset="60%" stop-color="#B8531C" stop-opacity="0.55"/>
- <stop offset="100%" stop-color="#B8531C" stop-opacity="0.0"/>
- </linearGradient>
- <linearGradient id="rangeSweep" x1="0" y1="0" x2="1" y2="0">
- <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0"/>
- <stop offset="50%" stop-color="#1E3A5F" stop-opacity="0.22"/>
- <stop offset="100%" stop-color="#1E3A5F" stop-opacity="0"/>
- </linearGradient>
- <filter id="rhSoft" x="-10%" y="-10%" width="120%" height="120%">
- <feGaussianBlur stdDeviation="1.6"/>
- </filter>
- <filter id="rhSofter" x="-20%" y="-20%" width="140%" height="140%">
- <feGaussianBlur stdDeviation="3.2"/>
- </filter>
- </defs>
-
- <!-- grid -->
- <g stroke="rgba(22,22,20,0.06)" stroke-width="0.5">
- <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
- <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
- </g>
-
- <!-- soft glow background -->
- <rect width="800" height="500" fill="url(#beamGrad)"/>
-
- <!-- range sweep: vertical bar drifting across, simulating range-bin scan -->
- <g class="rh-rangesweep" filter="url(#rhSofter)">
- <rect x="-160" y="0" width="160" height="500" fill="url(#rangeSweep)"/>
- </g>
-
- <!-- concentric range rings emanating from array origin -->
- <g class="rh-rings" stroke="#1E3A5F" fill="none" stroke-width="0.6" opacity="0.18">
- <circle cx="80" cy="250" r="60"/>
- <circle cx="80" cy="250" r="60"/>
- <circle cx="80" cy="250" r="60"/>
- </g>
-
- <!-- array axis (left edge) with elements -->
- <g transform="translate(80 250)">
- <line x1="0" y1="-90" x2="0" y2="90" stroke="rgba(22,22,20,0.18)" stroke-width="0.8" stroke-dasharray="2 4"/>
- <g class="rh-elements" fill="#1E3A5F">
- <circle cx="0" cy="-72" r="2.4"/>
- <circle cx="0" cy="-48" r="2.4"/>
- <circle cx="0" cy="-24" r="2.4"/>
- <circle cx="0" cy="0" r="2.4"/>
- <circle cx="0" cy="24" r="2.4"/>
- <circle cx="0" cy="48" r="2.4"/>
- <circle cx="0" cy="72" r="2.4"/>
- </g>
- </g>
-
- <!-- ETB main beam (diagonal stripe) and sidelobes; slowly steers in angle -->
- <g class="rh-beam" transform="translate(400 250)" filter="url(#rhSoft)">
- <g class="rh-beam-rot">
- <rect x="-500" y="-4" width="1000" height="8" fill="url(#lobe)" rx="4"/>
- <rect x="-500" y="-24" width="1000" height="3" fill="url(#lobe)" opacity="0.35" rx="1.5"/>
- <rect x="-500" y="21" width="1000" height="3" fill="url(#lobe)" opacity="0.35" rx="1.5"/>
- <rect x="-500" y="-46" width="1000" height="2" fill="url(#lobe)" opacity="0.18" rx="1"/>
- <rect x="-500" y="44" width="1000" height="2" fill="url(#lobe)" opacity="0.18" rx="1"/>
- </g>
- </g>
-
- <!-- target marker; pulses as the beam acquires it -->
- <g class="rh-target" transform="translate(440 230)">
- <circle class="rh-target-ping" r="7" fill="none" stroke="#B8531C" stroke-width="1"/>
- <circle r="14" fill="none" stroke="#B8531C" stroke-width="1" opacity="0.4"/>
- <circle r="7" fill="none" stroke="#B8531C" stroke-width="1.2"/>
- <path d="M-12 0 H-4 M4 0 H12 M0 -12 V-4 M0 4 V12" stroke="#B8531C" stroke-width="1.2" stroke-linecap="round"/>
- </g>
- </svg>
 </section>
 
 
@@ -170,7 +107,6 @@
 <section id="abstract" class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">01</span>
  <h2 class="section-title">Abstract</h2>
  </div>
  <div class="abstract-grid">
@@ -197,23 +133,23 @@
  <aside class="abstract-aside">
  <div class="aside-row">
  <span class="aside-key">Field</span>
- <span class="aside-val">Statistical signal processing · Radar</span>
+ <span class="aside-val">Statistical signal processing, Radar</span>
  </div>
  <div class="aside-row">
  <span class="aside-key">Method</span>
- <span class="aside-val">Closed-form derivation · Beampattern analysis · Numerical study</span>
+ <span class="aside-val">Closed-form derivation, Beampattern analysis, Numerical study</span>
  </div>
  <div class="aside-row">
  <span class="aside-key">Outcome</span>
- <span class="aside-val">Generalized ETB array factor · T<sub>3dB</sub> design metric · Trade-off curves</span>
+ <span class="aside-val">Generalized ETB array factor, T<sub>3dB</sub> design metric, Trade-off curves</span>
  </div>
  <div class="aside-row">
  <span class="aside-key">Applications</span>
- <span class="aside-val">Range-selective surveillance · Decoy nulling · Threshold-crossing alerts</span>
+ <span class="aside-val">Range-selective surveillance, Decoy nulling, Threshold-crossing alerts</span>
  </div>
  <div class="aside-row last">
  <span class="aside-key">Funding</span>
- <span class="aside-val">AUS Grant FRG21-M-E80 · NSFC #62071018</span>
+ <span class="aside-val">AUS Grant FRG21-M-E80, NSFC #62071018</span>
  </div>
  </aside>
  </div>
@@ -224,22 +160,18 @@
 <section class="paper-section dark-band">
  <div class="container">
  <div class="section-head light">
- <span class="section-num">02</span>
  <h2 class="section-title">Motivation</h2>
  </div>
  <div class="problem-grid">
  <article class="problem-card">
- <span class="problem-num">01</span>
  <h3>Reduce the radar's compute load</h3>
  <p>Instead of processing every range bin out to the horizon, the radar can scan only the subranges that are tactically interesting, saving cycles for tracking and discrimination.</p>
  </article>
  <article class="problem-card">
- <span class="problem-num">02</span>
  <h3>Detect threshold crossings</h3>
  <p>Early-warning systems need to know when a target crosses a specific range line. A spotlight on that line, not the whole bearing, gives a cleaner trigger with fewer false positives.</p>
  </article>
  <article class="problem-card">
- <span class="problem-num">03</span>
  <h3>Null passive jammers</h3>
  <p>Ship-towed radar decoys and chaff sit at known offsets from the protected platform. A beampattern that nulls a specific subrange, not just a direction, can suppress them without losing the main target.</p>
  </article>
@@ -251,7 +183,6 @@
 <section class="paper-section">
  <div class="container">
  <div class="section-head">
- <span class="section-num">03</span>
  <h2 class="section-title">System geometry</h2>
  </div>
  <p class="figure-intro">
@@ -272,7 +203,6 @@
 <section class="paper-section equation-band">
  <div class="container">
  <div class="section-head">
- <span class="section-num">04</span>
  <h2 class="section-title">Principal results</h2>
  </div>
 
@@ -318,7 +248,6 @@
 <section class="paper-section">
  <div class="container">
  <div class="section-head">
- <span class="section-num">05</span>
  <h2 class="section-title">Beampattern behaviour</h2>
  </div>
 
@@ -340,13 +269,11 @@
 <section class="paper-section">
  <div class="container">
  <div class="section-head">
- <span class="section-num">06</span>
  <h2 class="section-title">Design trade-off: resolution against dwell time</h2>
  </div>
 
  <div class="tension-grid">
  <div class="tension-side">
- <div class="tension-icon">↗</div>
  <h3>Higher range resolution</h3>
  <p>
  Larger $M$, larger $\Delta_f$. The mainlobe narrows in both range and angle. Targets are localized precisely. Interference is rejected. <strong>But</strong>, the moving target slips out of the narrow beam in microseconds.
@@ -357,7 +284,6 @@
  <span>vs.</span>
  </div>
  <div class="tension-side">
- <div class="tension-icon">↔</div>
  <h3>Longer dwell on a fast target</h3>
  <p>
  Smaller $M$, smaller $\Delta_f$. The beam is wide enough that the target stays within the mainlobe for hundreds of microseconds. <strong>But</strong>, range and angular resolution suffer, and clutter pours in alongside.
@@ -384,12 +310,10 @@
 <section class="paper-section dark-band">
  <div class="container">
  <div class="section-head light">
- <span class="section-num">07</span>
  <h2 class="section-title">Methodological challenges</h2>
  </div>
  <div class="challenge-grid">
  <article class="challenge-card">
- <div class="challenge-tag">Mathematical</div>
  <h3>Deriving the closed form</h3>
  <p>
  The full round-trip phase contains a $v t \, d / R^2$ cross-term that, naively, breaks
@@ -398,7 +322,6 @@
  </p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Conceptual</div>
  <h3>Redefining the direction cosine</h3>
  <p>
  The classical phased-array direction cosine sin(θ) had to be replaced by a quantity coupling
@@ -406,7 +329,6 @@
  </p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Practical</div>
  <h3>Translating the result into a design metric</h3>
  <p>
  A beautiful array factor is academic without a knob the system designer can actually turn.
@@ -414,7 +336,6 @@
  </p>
  </article>
  <article class="challenge-card">
- <div class="challenge-tag">Physical</div>
  <h3>Sidelobe height is invariant</h3>
  <p>
  A non-obvious result fell out of the Dirichlet-kernel form: the mainlobe-to-sidelobe ratio
@@ -430,7 +351,6 @@
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
- <span class="section-num">08</span>
  <h2 class="section-title">Conclusions</h2>
  </div>
  <div class="conclusion-prose">
@@ -480,7 +400,6 @@ doi: 10.1109/TAES.2023.3282192.</pre>
 <section class="research-tabs-shell" id="research-index">
  <div class="container">
   <div class="research-tabs-intro">
-  <span class="section-num">Index</span>
   <h2 class="section-title">Related work</h2>
  </div>
   <nav class="research-tabs" aria-label="Research index">
@@ -489,19 +408,19 @@ doi: 10.1109/TAES.2023.3282192.</pre>
     <span class="research-tab-title">All research</span>
    </a>
    <a class="research-tab is-active" href="research-fda.html" aria-current="page">
-    <span class="research-tab-kicker">IEEE TAES · 2023</span>
+    <span class="research-tab-kicker">IEEE TAES, 2023</span>
     <span class="research-tab-title">FDA target motion</span>
    </a>
    <a class="research-tab" href="research-kappa.html">
-    <span class="research-tab-kicker">IEEE TAES · under review</span>
+    <span class="research-tab-kicker">IEEE TAES, under review</span>
     <span class="research-tab-title">κ beyond GDoP</span>
    </a>
    <a class="research-tab" href="research-tvsd.html">
-    <span class="research-tab-kicker">IEEE TAES · accepted</span>
+    <span class="research-tab-kicker">IEEE TAES, accepted</span>
     <span class="research-tab-title">TVSD branch selection</span>
    </a>
    <a class="research-tab" href="research-thesis.html">
-    <span class="research-tab-kicker">MS thesis · AUS</span>
+    <span class="research-tab-kicker">MS thesis, AUS</span>
     <span class="research-tab-title">FDA extensions</span>
    </a>
   </nav>
@@ -523,11 +442,16 @@ doi: 10.1109/TAES.2023.3282192.</pre>
 </main>
 
 <footer class="site-footer">
- <div class="container">
- <div class="copyright">© <span id="footerYear">2026</span>. All rights reserved.</div>
- <a class="footer-top" href="index.html">← Back to portfolio</a>
- </div>
-</footer>
+    <div class="container">
+      <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="learning.html">Learning lab</a>
+        <a href="strava.html">Training log</a>
+      </nav>
+    </div>
+  </footer>
 
 <script src="main.js"></script>
 </body>
