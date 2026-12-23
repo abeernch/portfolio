@@ -286,9 +286,24 @@ a:active { color: var(--accent-press); }
 .prose p { color: var(--ink); }
 
 /* About */
-.about { display: grid; gap: var(--s5); }
-.about-photo { width: 132px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--field); }
-@media (min-width: 600px) { .about { grid-template-columns: 160px minmax(0, 1fr); } .about-photo { width: 160px; } }
+.about { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+/* Portrait: circular, black and white, with a pale inner rim (the owner's chosen look) */
+.portrait {
+  position: relative; display: block; width: min(68vw, 260px); aspect-ratio: 1;
+  border-radius: 50%; overflow: hidden; background: var(--field);
+}
+.portrait img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
+  filter: grayscale(1) contrast(1.08) brightness(1.02);
+}
+.portrait::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 0 10px rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+@media (min-width: 700px) {
+  .about { grid-template-columns: 240px minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .portrait { width: 240px; }
+}
 
 /* Publications */
 .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
