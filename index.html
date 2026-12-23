@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Abeer Nasir Chaudhry, radar signal processing and passive geolocation engineer</title>
-  <meta name="description" content="Senior Signal Processing Engineer at NASTP. Closed-form TDoA and FDoA localization, radar simulation and estimation theory. First-author papers in IEEE Transactions on Aerospace and Electronic Systems." />
+  <title>Abeer Nasir Chaudhry, radar and statistical signal processing engineer</title>
+  <meta name="description" content="Radar and statistical signal processing engineer. Detection and estimation theory, array processing, closed-form TDoA localization and Monte Carlo evaluation against the Cramér-Rao bound. First author of two IEEE TAES papers." />
   <meta name="author" content="Abeer Nasir Chaudhry" />
   <link rel="canonical" href="https://abeernch.github.io/portfolio/" />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#15181D" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Abeer Nasir Chaudhry" />
-  <meta property="og:title" content="Abeer Nasir Chaudhry, radar signal processing and passive geolocation engineer" />
-  <meta property="og:description" content="Closed-form TDoA localization, radar simulation and estimation theory. Publications in IEEE TAES." />
+  <meta property="og:title" content="Abeer Nasir Chaudhry, radar and statistical signal processing engineer" />
+  <meta property="og:description" content="Detection and estimation theory, array processing and closed-form TDoA localization. First author of two IEEE TAES papers." />
   <meta property="og:url" content="https://abeernch.github.io/portfolio/" />
   <meta property="og:image" content="https://abeernch.github.io/portfolio/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -90,7 +90,7 @@
       <div class="container hero-grid">
         <div>
           <h1 id="hero-name">Abeer Nasir Chaudhry</h1>
-          <p class="hero-lede">I design radar signal processing and passive geolocation algorithms, and publish the theory behind them in IEEE Transactions on Aerospace and Electronic Systems.</p>
+          <p class="hero-lede">Radar and statistical signal processing engineer. I take detection and estimation algorithms from theory through simulation to real sensor data, and publish the theory in IEEE Transactions on Aerospace and Electronic Systems.</p>
           <p class="hero-sub">Senior Signal Processing Engineer at the National Aerospace Science and Technology Park (NASTP), Pakistan. MS Electrical Engineering, American University of Sharjah.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#publications">Read the publications</a>
@@ -152,7 +152,7 @@
             <div>
               <h3 class="pub-title"><a href="research-kappa.html">κ: a geometry-quality metric complementary to GDoP for closed-form TDoA multilateration</a></h3>
               <p class="pub-authors"><strong>A. N. Chaudhry</strong>, S. Liaquat, H. S. Mir</p>
-              <p class="pub-venue">Under review, IEEE Transactions on Aerospace and Electronic Systems (TAES-2026-2036).</p>
+              <p class="pub-venue">Resubmitted to IEEE Transactions on Aerospace and Electronic Systems, December 2026 (TAES-2026-2036).</p>
               <p class="pub-links">
                 <a href="research-kappa.html">Walkthrough</a>
                 <a class="ext" href="https://arxiv.org/abs/2606.14372" target="_blank" rel="noopener">arXiv preprint<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -206,9 +206,10 @@
             </button>
             <div class="role-body" id="role-1"><div>
               <ul>
-                <li>CRLB and ANEES based performance evaluation and Monte Carlo analysis for localization algorithms. Radar data analysis to find missed detections, estimation errors and tracking failures, packaged as repeatable analysis tools.</li>
+                <li>Monte Carlo performance evaluation of localization estimators against the Cramér-Rao lower bound, with ANEES consistency testing. Built repeatable tools to analyse recorded radar data for missed detections, estimation errors and tracking failures.</li>
                 <li>Developed and integrated a real-time, solvability-region-aware root-dynamics method for choosing among analytical TDoA candidate solutions, with transition-aware regularization near the leading-coefficient degeneracy of the quadratic. The theory is in my <a href="research-tvsd.html">accepted IEEE TAES paper</a>.</li>
                 <li>Authored the System Requirement Document for a localization system: 200+ requirements traced from stakeholder needs through compliance matrices, standards mapping and a risk register.</li>
+                <li>Mentored and supervised a junior engineer, and led the technical evaluation of a trainee for a full-time hire.</li>
               </ul>
             </div></div>
           </li>
@@ -226,8 +227,8 @@
                 <li>Designed and implemented a quadratically constrained least squares (QCLS) TDoA localization algorithm with iterative bias correction, eigenvalue decomposition, Tikhonov regularization and nonlinear optimization.</li>
                 <li>Built a two-step grid-search FDoA localization solver with quasi-Newton optimization: 200 m RMSE at 400 km range, computed in under 300 ms.</li>
                 <li>Computed and integrated geometric dilution of precision (GDoP) analysis to optimize sensor network layouts for passive geolocation.</li>
-                <li>Developed a multilateration and sensor-fusion algorithm for distributed asynchronous passive sensors, integrated with hardware for full-scale prototyping: 20 m to 1050 m accuracy at 400 km range.</li>
-                <li>Delivered an end-to-end radar simulator in under 11 months for SIL and HIL testing of target characteristics, clutter, noise, the RF front end and the signal processing chain.</li>
+                <li>Developed a multilateration and sensor-fusion algorithm for distributed asynchronous passive sensors, integrated with hardware for full-scale prototyping: 20 m to 1050 m accuracy at 400 km range, validated on over-the-air ADS-B captures from a four-node distributed sensor network.</li>
+                <li>Designed and built a stand-alone radar simulator in under 11 months for SIL and HIL testing. It models targets, clutter, noise, the RF front end and the complete signal processing chain.</li>
                 <li>Integrated channel models (Rician, Rayleigh, multipath, AWGN, TIREM, ITU standards) and waveform synthesis (FMCW, CW, pulse, M-PSK, FSK, QAM) into the simulator.</li>
                 <li>Applied time-invariant wavelet denoising and wavelet MRA to over-the-air signals: up to 30% SNR improvement and timing accuracy under 100 ns.</li>
                 <li>Deployed and tested multilateration algorithms and a real-time tracker on UBX-160 embedded hardware.</li>
@@ -246,8 +247,8 @@
             </button>
             <div class="role-body" id="role-3"><div>
               <ul>
-                <li>Reviewed contemporary frequency diverse array (FDA) research and identified lapses in fundamental assumptions for FDA used as a primary radar transceiver with equivalent transmit beamforming.</li>
-                <li>Rectified mutual-coupling effects in arrays in real time by pre-distorting jointly estimated coupling coefficients.</li>
+                <li>Reviewed contemporary frequency diverse array (FDA) research and identified flawed fundamental assumptions for its use as a primary radar transceiver with equivalent transmit beamforming. Quantified the effect of target motion on transmit beamforming (<a href="research-fda.html">IEEE TAES</a>).</li>
+                <li>Jointly estimated array mutual coupling coefficients and compensated their effect in real time through transmit pre-distortion.</li>
                 <li>Ran FDTD simulations in HFSS with closed boundary conditions to study mutual coupling in FDA.</li>
                 <li>Managed five undergraduate labs, graded coursework for eight courses, and ran seminars and workshops.</li>
               </ul>
@@ -264,7 +265,7 @@
             </button>
             <div class="role-body" id="role-4"><div>
               <ul>
-                <li>Member of the radar development team: feasibility studies and performance simulations for an AESA radar.</li>
+                <li>Member of the signal processing development team for an airborne radar: feasibility studies and performance simulations.</li>
                 <li>CAD contributor on cockpit design for a fifth-generation fighter aircraft, within anthropometric and MIL-STD constraints.</li>
               </ul>
             </div></div>
@@ -412,13 +413,13 @@
             <h3>MS, Electrical Engineering</h3>
             <p class="where">American University of Sharjah, UAE</p>
             <p class="when">2019 to 2021</p>
-            <p>CGPA 3.78 / 4.00. Specialization in radar signal processing and deep learning. International Graduate Scholarship.</p>
+            <p>CGPA 3.78 / 4.00. Specialization in radar signal processing and deep learning. Thesis: practical considerations in frequency diverse array radar signal processing. International Graduate Scholarship.</p>
           </div>
           <div class="fact">
             <h3>BE, Avionics Engineering</h3>
             <p class="where">National University of Sciences and Technology (NUST), Pakistan</p>
             <p class="when">2014 to 2019</p>
-            <p>CGPA 3.32 / 4.00. University Gold Medal for the best final year project, Best Avionics System Design, Commandant's Honors.</p>
+            <p>CGPA 3.32 / 4.00. Final year project: a moving target indication (MTI) filter for a ground-based surveillance radar, built through MATLAB co-simulation in Vivado. University Gold Medal for the best final year project, Best Avionics System Design, Commandant's Honors.</p>
           </div>
         </div>
       </div>
@@ -428,7 +429,12 @@
       <div class="container block-grid">
         <div class="block-head"><h2 id="skills-h">Skills</h2></div>
         <dl class="skills">
-          <div><dt>Methods</dt><dd>Passive geolocation (TDoA, FDoA), closed-form TDoA (QCLS), multilateration, GDoP analysis, CRLB and ANEES evaluation, Monte Carlo analysis, Kalman and EKF filtering, wavelet MRA, FDA radar, FDTD, channel modeling, waveform synthesis</dd></div>
+          <div><dt>Detection theory</dt><dd>CFAR detection, Neyman-Pearson and likelihood ratio detection, probability of detection and false alarm analysis, ROC evaluation, detection of targets in clutter and noise</dd></div>
+          <div><dt>Statistical signal processing</dt><dd>Maximum likelihood and least squares estimation, Cramér-Rao lower bound, bias analysis and correction, Bayesian and Kalman estimation, estimator consistency (NEES, ANEES), Monte Carlo simulation, uncertainty quantification</dd></div>
+          <div><dt>Radar signal processing</dt><dd>Pulse compression and matched filtering, MTI and MTD (pulse-Doppler) processing, range, Doppler and angle estimation, fast-time and slow-time processing, micro-Doppler analysis, target and clutter modelling, multi-target tracking, outdoor radar testing</dd></div>
+          <div><dt>Array signal processing</dt><dd>Frequency diverse arrays, transmit beamforming, MVDR adaptive beamforming, MUSIC direction-of-arrival estimation, mutual coupling estimation and compensation</dd></div>
+          <div><dt>Passive and distributed sensing</dt><dd>TDoA and FDoA localization, closed-form and iterative solvers, multilateration, GDoP-based sensor geometry design, fusion of asynchronous distributed sensors</dd></div>
+          <div><dt>Validation</dt><dd>Radar scenario simulation, SIL and HIL testing, over-the-air field validation, FPGA implementation, Git-based reproducible workflows, open-source software releases</dd></div>
           <div><dt>Languages</dt><dd>MATLAB (advanced), Python (advanced), C++, SQL, LabVIEW, Verilog</dd></div>
           <div><dt>Numerics and ML</dt><dd>NumPy, SciPy, pandas, scikit-learn, XGBoost, TensorFlow, Keras, OpenCV, YALMIP, MOSEK</dd></div>
           <div><dt>Engineering software</dt><dd>Ansys HFSS, Keysight ADS, Multisim, Vivado</dd></div>
@@ -440,7 +446,7 @@
 
     <section class="block" id="recognition" aria-labelledby="rec-h">
       <div class="container block-grid">
-        <div class="block-head"><h2 id="rec-h">Awards and memberships</h2></div>
+        <div class="block-head"><h2 id="rec-h">Awards, memberships and service</h2></div>
         <div>
           <ul class="awards" role="list">
             <li><span class="yr">2023</span><span class="what">Marie Skłodowska-Curie Actions Doctoral Networks fellowship<span>Project INTEGRATE</span></span></li>
@@ -450,6 +456,7 @@
             <li><span class="yr">2019</span><span class="what">Best Avionics Suite Design</span></li>
             <li><span class="yr">2019</span><span class="what">Best Community Service</span></li>
             <li><span class="yr">2017–2019</span><span class="what">Academic mentor<span>College of Aeronautical Engineering, NUST</span></span></li>
+            <li><span class="yr">Service</span><span class="what">Peer reviewer, IEEE journals<span><a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">Verified on ORCID</a></span></span></li>
             <li><span class="yr">Member</span><span class="what">Pakistan Engineering Council<span>Registered engineer, AERO/2597</span></span></li>
             <li><span class="yr">Member</span><span class="what">Royal Aeronautical Society<span>Young member</span></span></li>
           </ul>
