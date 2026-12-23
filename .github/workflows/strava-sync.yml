@@ -32,6 +32,7 @@ jobs:
           STRAVA_CLIENT_ID:     ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+          STRAVA_AUTH_CODE:     ${{ secrets.STRAVA_AUTH_CODE }}
         run: node scripts/sync-strava.mjs
 
       - name: Save rotated Strava refresh token
@@ -39,6 +40,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.STRAVA_SECRET_PAT }}
         run: |
+          if [ -f "$RUNNER_TEMP/strava_auth_code_used" ] && [ -n "$GH_TOKEN" ]; then
+            gh secret delete STRAVA_AUTH_CODE --repo "${{ github.repository }}" || true
+            echo "Removed the one-time STRAVA_AUTH_CODE secret."
+          fi
           f="$RUNNER_TEMP/strava_refresh_token"
           if [ ! -s "$f" ]; then
             echo "Refresh token unchanged."

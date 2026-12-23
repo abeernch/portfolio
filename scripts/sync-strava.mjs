@@ -8,10 +8,39 @@ import { dirname, resolve } from 'node:path';
 const OUT_PATH = resolve('assets/strava-data.json');
 const MONTH_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-const { STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN } = process.env;
-if (!STRAVA_CLIENT_ID || !STRAVA_CLIENT_SECRET || !STRAVA_REFRESH_TOKEN) {
-  console.error('Missing Strava secrets. Set STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_REFRESH_TOKEN.');
+const { STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, STRAVA_AUTH_CODE } = process.env;
+let STRAVA_REFRESH_TOKEN = process.env.STRAVA_REFRESH_TOKEN;
+if (!STRAVA_CLIENT_ID || !STRAVA_CLIENT_SECRET || !(STRAVA_REFRESH_TOKEN || STRAVA_AUTH_CODE)) {
+  console.error('Missing Strava secrets. Set STRAVA_CLIENT_ID, STRAVA_CLIENT_SECRET, and STRAVA_REFRESH_TOKEN or STRAVA_AUTH_CODE.');
   process.exit(1);
+}
+
+// One-time re-authorization without a computer: put the code from Strava's authorize redirect
+// in the STRAVA_AUTH_CODE secret and run the workflow. The code is exchanged here for a new
+// refresh token, which the workflow saves to STRAVA_REFRESH_TOKEN, then it deletes the code secret.
+async function exchangeAuthCode() {
+  const r = await fetch('https://www.strava.com/api/v3/oauth/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      client_id:     STRAVA_CLIENT_ID,
+      client_secret: STRAVA_CLIENT_SECRET,
+      code:          STRAVA_AUTH_CODE.trim(),
+      grant_type:    'authorization_code',
+    }),
+  });
+  if (process.env.RUNNER_TEMP) await writeFile(`${process.env.RUNNER_TEMP}/strava_auth_code_used`, '1');
+  if (!r.ok) throw new Error(`Authorization code exchange failed: ${r.status} ${await r.text()}. Codes work once and expire within minutes: authorize again and run the workflow straight away.`);
+  const j = await r.json();
+  console.log(`::add-mask::${j.refresh_token}`);
+  console.log(`Strava granted scope: ${j.scope || '(not reported)'}`);
+  if (j.scope && !/activity:read/.test(j.scope)) {
+    throw new Error('The authorization did not include activity access. Authorize again and leave the activity permission ticked.');
+  }
+  STRAVA_REFRESH_TOKEN = j.refresh_token;
+  if (process.env.RUNNER_TEMP) {
+    await writeFile(`${process.env.RUNNER_TEMP}/strava_refresh_token`, j.refresh_token, { mode: 0o600 });
+  }
 }
 
 async function refreshAccessToken() {
@@ -252,6 +281,7 @@ function build(activities) {
 }
 
 (async () => {
+  if (STRAVA_AUTH_CODE && STRAVA_AUTH_CODE.trim()) await exchangeAuthCode();
   const token = await refreshAccessToken();
   const after = Math.floor((Date.now() - 365 * 24 * 3600 * 1000) / 1000);
   const activities = await fetchActivities(token, after);
