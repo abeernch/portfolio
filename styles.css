@@ -614,3 +614,21 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .log-cal-key span { margin: 0 var(--s1); }
 .log-table td .muted { font-size: var(--t-xs); margin-left: var(--s1); }
 .log-error { margin-top: var(--s4); color: var(--ink); }
+
+/* =====================================================================
+   Justified reading text (owner's choice): intro, About, project
+   descriptions and research prose. Hyphenation keeps word spacing even
+   in narrow phone columns. Headings, lists of facts and metadata stay left.
+   ===================================================================== */
+.hero-lede, .hero-sub, .about .prose p,
+.project p:not(.tools),
+.research-hero-standfirst,
+.paper-section p:not(.cite-bib):not(.band-note):not(.status),
+.paper-section li, .paper-figure figcaption, .anim-cap,
+.module p:not(.status):not(.topics) {
+  text-align: justify;
+  text-align-last: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}

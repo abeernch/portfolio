@@ -27,6 +27,13 @@ async function refreshAccessToken() {
   });
   if (!r.ok) throw new Error(`Token refresh failed: ${r.status} ${await r.text()}`);
   const j = await r.json();
+  // Strava can rotate the refresh token on any refresh and then rejects the old one.
+  // Hand the new one to the workflow, which writes it back to the repository secret.
+  if (j.refresh_token && j.refresh_token !== STRAVA_REFRESH_TOKEN && process.env.RUNNER_TEMP) {
+    console.log(`::add-mask::${j.refresh_token}`);
+    await writeFile(`${process.env.RUNNER_TEMP}/strava_refresh_token`, j.refresh_token, { mode: 0o600 });
+    console.log('Strava issued a new refresh token; it will be saved to the repository secret.');
+  }
   return j.access_token;
 }
 

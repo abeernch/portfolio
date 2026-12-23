@@ -222,7 +222,7 @@
    <div class="eq-display">
     $$\Gamma = \frac{\varsigma_{\text{phys}}}{\varsigma_{\text{sp}}} > 1 \quad\Longleftrightarrow\quad \bigl(\rho_{\text{phys}} - \rho_{\text{sp}}\bigr)\,Q > 0$$
    </div>
-   <p class="eq-caption">The <strong>sign condition</strong>. $Q$ is a closed-form expression in the coefficient gradients and the Vieta invariants $S = -\lambda_1/\lambda_2$ and $P = \lambda_0/\lambda_2$. Throughout the interior in which two feasible roots exist, $Q$ is positive, so the more sensitive root is the outer root, and the outer root is the physical one. The exceptions form a thin set in the neighbourhood of the two degeneracy loci.</p>
+   <p class="eq-caption">The <strong>sign condition</strong>. $Q$ is a closed-form expression in the coefficient gradients and the Vieta invariants $S = -\lambda_1/\lambda_2$ and $P = \lambda_0/\lambda_2$. The paper proves in closed form that $Q$ is positive throughout the interior in which two feasible roots exist, so the more sensitive root is the outer root, and the outer root is the physical one. The exceptions form a thin set in the neighbourhood of the two degeneracy loci.</p>
   </div>
  </div>
 
@@ -358,6 +358,7 @@
  </p>
  <ol class="conclusion-list">
   <li><strong>The denominators are exactly equal.</strong> This is what establishes the result as more than an empirical rule. Classical root conditioning provably cannot separate the branches, which is why the discriminating information must reside elsewhere.</li>
+  <li><strong>The sign condition is proved, not sampled.</strong> A closed-form proof establishes $Q &gt; 0$ throughout the feasible interior, so the polarity of the asymmetry does not rest on numerical evidence.</li>
   <li><strong>The physical root is the sensitive one.</strong> This holds at a median of 85&nbsp;% of feasible operating points, with a median sensitivity ratio of 16. The polarity is stable across 1558 array geometries rather than tuned to a single configuration.</li>
   <li><strong>Smoothness rules are inverted, not just weak.</strong> Both baselines fall well below chance under noise. Any method that prefers the more temporally consistent candidate inherits this failure.</li>
   <li><strong>The selector is causal and constant-memory.</strong> Accuracy near 0.98 is obtained from two scalars of state per root, with no re-solving across epochs.</li>
@@ -369,7 +370,7 @@
  The divergence locus is $\lambda_2 \to 0$, which is the condition the <a class="pub-walkthrough" href="research-kappa.html">companion paper</a> gates on, with a measured threshold and an associated noise model. A system applying both results has a defined procedure across the whole plane: exclude the region in which the closed form is not reliable, and select the branch by sensitivity elsewhere.
  </p>
  <p>
- Several problems remain open. The residual ambiguity could be carried as a soft hypothesis into a downstream tracker rather than resolved by a hard decision. A multi-epoch continuity rule is needed for the neighbourhood of the divergence locus. A symbolic proof that $Q &gt; 0$ throughout the feasible interior would replace the present numerical evidence.
+ Several problems remain open. The residual ambiguity could be carried as a soft hypothesis into a downstream tracker rather than resolved by a hard decision. A multi-epoch continuity rule is needed for the neighbourhood of the divergence locus.
  </p>
 
  <div class="cite-block">

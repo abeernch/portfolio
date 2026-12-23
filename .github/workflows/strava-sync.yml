@@ -34,6 +34,24 @@ jobs:
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
         run: node scripts/sync-strava.mjs
 
+      - name: Save rotated Strava refresh token
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.STRAVA_SECRET_PAT }}
+        run: |
+          f="$RUNNER_TEMP/strava_refresh_token"
+          if [ ! -s "$f" ]; then
+            echo "Refresh token unchanged."
+            exit 0
+          fi
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Strava rotated the refresh token but STRAVA_SECRET_PAT is not set, so it was not saved. The next run will fail."
+            exit 0
+          fi
+          gh secret set STRAVA_REFRESH_TOKEN --repo "${{ github.repository }}" < "$f"
+          rm -f "$f"
+          echo "Saved the new refresh token."
+
       - name: Commit & push if changed
         run: |
           git config user.name  "github-actions[bot]"

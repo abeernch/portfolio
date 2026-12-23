@@ -82,6 +82,8 @@ Paper media lives in `assets/research/<paper>/`.
 
 ## Strava sync
 
-`.github/workflows/strava-sync.yml` has failed daily since 1 July 2026 (token refresh) and GitHub
-disabled it for inactivity. Fix: re-authorize the Strava app, update the `STRAVA_REFRESH_TOKEN`
-repository secret, then re-enable the workflow.
+Strava can rotate the refresh token on any refresh and then rejects the old one. The script writes
+a rotated token to `$RUNNER_TEMP`, and the workflow step "Save rotated Strava refresh token" writes
+it back to the `STRAVA_REFRESH_TOKEN` secret using `STRAVA_SECRET_PAT` (a fine-grained token for
+this repository with Secrets read and write). Without that PAT the sync breaks at the next rotation,
+which is what stopped it on 1 July 2026.
