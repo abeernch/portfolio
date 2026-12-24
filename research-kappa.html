@@ -18,7 +18,7 @@
  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
- <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
  <link rel="stylesheet" href="styles.css" />
  <script>
    (function() {
@@ -63,6 +63,11 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9z"/><path d="M5 15V4h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -71,7 +76,7 @@
       <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
       <div class="nav-links" id="navLinks">
       <a href="research.html" aria-current="page">Research</a>
-      <a href="index.html#publications">Publications</a>
+      <a href="publications.html">Publications</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#work">Projects</a>
       <a href="learning.html">Learning lab</a>
@@ -241,6 +246,24 @@
 </section>
 
 <!-- ============== TWO SINGULARITIES ============== -->
+<section class="paper-section">
+ <div class="container narrow">
+ <div class="section-head">
+ <h2 class="section-title">κ and GDoP on the same plane</h2>
+ </div>
+ <p class="figure-intro">The metric in equation [1] and the gate in equation [4], evaluated live along a path around the array.</p>
+ <figure class="anim" data-anim="kappa">
+          <canvas role="img" aria-label="Animation: a target circles three receivers over a GDoP map. The kappa equals zero curve is drawn in blue. Near it one candidate root runs off the map and the kappa gate flags the sample."></canvas>
+          <div class="anim-bar">
+            <button class="icon-btn" type="button" data-anim-toggle aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+            <p class="anim-readout" aria-live="off"><span>κ <b data-out="kappa">0</b></span><span>3σ gate <b data-out="gate">clear</b></span><span>GDoP <b data-out="gdop">0</b></span><span>Second root <b data-out="second">on the map</b></span></p>
+          </div>
+          <ul class="legend" role="list"><li><i class="lg-accent"></i>κ = 0</li><li><i class="dot lg-muted"></i>GDoP shading</li><li><i class="dot lg-accent"></i>Solution at the target</li><li><i class="ring lg-ink"></i>Other root</li></ul>
+          <figcaption>A target (+) circles a three-receiver array. The shading is GDoP: the stronger it is, the more the geometry amplifies timing noise. The blue curve is κ = 0, where the closed-form quadratic loses its leading term and one root runs away. Every epoch adds 50 m of range-difference noise. The readout shows κ with its delta-method standard deviation and the three-sigma gate. The two diagnostics fire in different places: the gate near the blue curve, GDoP along the shaded rays behind each receiver pair.</figcaption>
+        </figure>
+ </div>
+</section>
+
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head">
@@ -469,6 +492,7 @@ Electronic Systems.</pre>
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
         <a href="learning.html">Learning lab</a>
         <a href="strava.html">Training log</a>
       </nav>

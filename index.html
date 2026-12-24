@@ -22,7 +22,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/brands.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function() {
@@ -59,6 +62,11 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9z"/><path d="M5 15V4h10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -67,7 +75,7 @@
       <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
       <div class="nav-links" id="navLinks">
         <a href="research.html">Research</a>
-        <a href="#publications">Publications</a>
+        <a href="publications.html">Publications</a>
         <a href="#experience">Experience</a>
         <a href="#work">Projects</a>
         <a href="learning.html">Learning lab</a>
@@ -86,42 +94,27 @@
 
   <main id="main">
 
-    <section class="hero" aria-labelledby="hero-name">
-      <div class="container hero-grid">
-        <div>
-          <h1 id="hero-name">Abeer Nasir Chaudhry</h1>
-          <p class="hero-lede">Radar and statistical signal processing engineer. I take detection and estimation algorithms from theory through simulation to real sensor data, and publish the theory in IEEE Transactions on Aerospace and Electronic Systems.</p>
-          <p class="hero-sub">Senior Signal Processing Engineer at the National Aerospace Science and Technology Park (NASTP), Pakistan. MS Electrical Engineering, American University of Sharjah.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#publications">Read the publications</a>
-            <a class="btn" href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf">
-              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
-              Download resume (PDF)
-            </a>
-          </div>
-        </div>
-
-        <figure class="tdoa" id="tdoaFigure">
-          <canvas id="tdoaCanvas" width="640" height="480" tabindex="0" role="img"
-            aria-label="Interactive plot. Three receivers and one emitter. Each curve is the set of points with the same time difference of arrival for one receiver pair. Tap, drag or use the arrow keys to move the emitter."></canvas>
-          <dl class="tdoa-readout" aria-live="polite">
-            <div><dt>Δt<sub>21</sub></dt><dd id="tdoaD21">0 µs</dd></div>
-            <div><dt>Δt<sub>31</sub></dt><dd id="tdoaD31">0 µs</dd></div>
-            <div><dt>Candidates</dt><dd id="tdoaRoots">1</dd></div>
-          </dl>
-          <figcaption>Tap or drag to move the emitter (the filled dot). Each curve holds one measured time difference between receivers. Three receivers give two curves, and they can cross twice: the hollow ring is the second candidate the algebra returns. Try a point just behind a receiver to see it. Telling the two apart is the subject of my <a href="research-tvsd.html">IEEE TAES paper</a>.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="block" id="about" aria-labelledby="about-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="about-h">About</h2></div>
-        <div class="about">
-          <span class="portrait"><img src="assets/abeer-hero-crop.jpeg" alt="Portrait of Abeer Nasir Chaudhry" width="1100" height="1375" loading="lazy" decoding="async" /></span>
-          <div class="prose">
-            <p>I work on algorithms that turn radio-frequency and timing measurements into estimates people can act on: emitter positions, target tracks and clean waveforms. A typical project runs from a simulation environment through the signal processing chain to embedded hardware.</p>
-            <p>At NASTP I lead algorithm work for passive geolocation. My graduate research at the American University of Sharjah produced an IEEE TAES paper on transmit beamforming for the frequency diverse array. A second first-author paper, on causal branch selection for minimal-array TDoA localization, is accepted in IEEE TAES, and two more manuscripts are under review. I was awarded a Marie Skłodowska-Curie Doctoral Networks fellowship in 2023.</p>
+    <section class="intro" aria-labelledby="hero-name">
+      <div class="container">
+        <h1 id="hero-name">Abeer Nasir Chaudhry</h1>
+        <p class="intro-subtitle">Radar and statistical signal processing</p>
+        <div class="intro-grid">
+          <aside class="intro-card" aria-label="Current position">
+            <span class="portrait"><img src="assets/abeer-hero-crop.jpeg" alt="Portrait of Abeer Nasir Chaudhry" width="1100" height="1375" decoding="async" /></span>
+            <p class="intro-card-lines">Senior Signal Processing Engineer<br />National Aerospace Science and Technology Park<br />Pakistan</p>
+          </aside>
+          <div class="intro-text">
+            <p>I design signal processing algorithms that turn radio-frequency and timing measurements into estimates people can rely on: where an emitter is, how a target moves, and how far to trust the answer. My work spans detection and estimation theory, array processing and passive localization, and I test what I build against the Cramér-Rao bound and on recorded sensor data. You can try an interactive version of my localization work on my <a href="research.html">research page</a>.</p>
+            <p>I am a Senior Signal Processing Engineer at the National Aerospace Science and Technology Park (NASTP) in Pakistan, where I have worked on passive geolocation since 2021, from radar simulation and closed-form TDoA and FDoA solvers to field validation on a four-node sensor network. Before that I completed an MS in Electrical Engineering at the American University of Sharjah, where my research on frequency diverse arrays with Dr. Hasan Saeed Mir led to my first IEEE TAES paper. A second first-author TAES paper, on choosing the physical solution in minimal-array TDoA localization, was accepted in December 2026.</p>
+            <p><strong>I am looking for a funded PhD position</strong> where I can take radar and statistical signal processing into integrated sensing and communication, 6G and radar-based health sensing. I am also open to research engineering roles in these areas. Feel free to reach out by <a href="mailto:abeerchaudhryofficial@gmail.com">email</a>.</p>
+            <p>Outside work, I ride, run and swim long distances, fly a drone for aerial photography, and volunteer with Acts of Kindness Pakistan.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="publications.html">Publications</a>
+              <a class="btn" href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Resume (PDF)
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -130,8 +123,8 @@
     <section class="block" id="publications" aria-labelledby="pub-h">
       <div class="container block-grid">
         <div class="block-head">
-          <h2 id="pub-h">Publications</h2>
-          <p class="block-intro">Each paper has a plain-language walkthrough. Citations are on <a href="https://scholar.google.com/citations?user=Jn1jpwYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>, and my <a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">ORCID</a> is 0000-0001-7240-1119.</p>
+          <h2 id="pub-h">Selected publications</h2>
+          <p class="block-intro">DOIs, BibTeX and preprints are on the <a href="publications.html">publications page</a>. Each paper also has a plain-language walkthrough.</p>
         </div>
         <ol class="pubs" role="list">
           <li class="pub">
@@ -139,12 +132,7 @@
             <div>
               <h3 class="pub-title"><a href="research-tvsd.html">A closed-form noise-sensitivity asymmetry for causal branch selection in minimal-array TDoA localization</a></h3>
               <p class="pub-authors"><strong>A. N. Chaudhry</strong>, S. Liaquat, H. S. Mir</p>
-              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems, <span class="pub-status">accepted for publication</span>. <span class="doi">doi:10.1109/TAES.2026.3768140</span></p>
-              <p class="pub-links">
-                <a href="research-tvsd.html">Walkthrough</a>
-                <!-- When the IEEE Xplore Early Access page is live, change this to https://doi.org/10.1109/TAES.2026.3768140 labelled IEEE Xplore -->
-                <a class="ext" href="https://arxiv.org/abs/2607.10129" target="_blank" rel="noopener">arXiv preprint<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </p>
+              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems, <span class="pub-status">accepted</span>.</p>
             </div>
           </li>
           <li class="pub">
@@ -152,11 +140,7 @@
             <div>
               <h3 class="pub-title"><a href="research-kappa.html">κ: a geometry-quality metric complementary to GDoP for closed-form TDoA multilateration</a></h3>
               <p class="pub-authors"><strong>A. N. Chaudhry</strong>, S. Liaquat, H. S. Mir</p>
-              <p class="pub-venue">Resubmitted to IEEE Transactions on Aerospace and Electronic Systems, December 2026 (TAES-2026-2036).</p>
-              <p class="pub-links">
-                <a href="research-kappa.html">Walkthrough</a>
-                <a class="ext" href="https://arxiv.org/abs/2606.14372" target="_blank" rel="noopener">arXiv preprint<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </p>
+              <p class="pub-venue">Resubmitted to IEEE Transactions on Aerospace and Electronic Systems.</p>
             </div>
           </li>
           <li class="pub">
@@ -172,22 +156,50 @@
             <div>
               <h3 class="pub-title"><a href="research-fda.html">Effect of target motion on equivalent transmit beamforming for the frequency diverse array</a></h3>
               <p class="pub-authors"><strong>A. N. Chaudhry</strong>, H. S. Mir, K. T. Wong</p>
-              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems. <span class="doi">doi:10.1109/TAES.2023.3282192</span></p>
-              <p class="pub-links">
-                <a href="research-fda.html">Walkthrough</a>
-                <a class="ext" href="https://doi.org/10.1109/TAES.2023.3282192" target="_blank" rel="noopener">IEEE Xplore<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </p>
-            </div>
-          </li>
-          <li class="pub">
-            <span class="pub-year">2021</span>
-            <div>
-              <h3 class="pub-title"><a href="research-thesis.html">Practical considerations in frequency diverse array radar signal processing</a></h3>
-              <p class="pub-venue">MS thesis, American University of Sharjah.</p>
-              <p class="pub-links"><a href="research-thesis.html">Walkthrough</a></p>
+              <p class="pub-venue">IEEE Transactions on Aerospace and Electronic Systems.</p>
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="block" id="recognition" aria-labelledby="rec-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="rec-h">Awards, memberships and service</h2></div>
+        <div>
+          <ul class="awards" role="list">
+            <li><span class="yr">2023</span><span class="what">Marie Skłodowska-Curie Actions Doctoral Networks fellowship<span>Project INTEGRATE</span></span></li>
+            <li><span class="yr">2023</span><span class="what">University International Postgraduate Award (UIPA)<span>University of New South Wales, Australia</span></span></li>
+            <li><span class="yr">2019–2021</span><span class="what">International Graduate Student Scholarship<span>American University of Sharjah</span></span></li>
+            <li><span class="yr">2019</span><span class="what">Rector's Gold Medal for the best final year project<span>Avionics Engineering, NUST</span></span></li>
+            <li><span class="yr">2019</span><span class="what">Best Avionics Suite Design</span></li>
+            <li><span class="yr">2019</span><span class="what">Best Community Service</span></li>
+            <li><span class="yr">2017–2019</span><span class="what">Academic mentor<span>College of Aeronautical Engineering, NUST</span></span></li>
+            <li><span class="yr">Service</span><span class="what">Peer reviewer, IEEE journals<span><a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">Verified on ORCID</a></span></span></li>
+            <li><span class="yr">Member</span><span class="what">Pakistan Engineering Council<span>Registered engineer, AERO/2597</span></span></li>
+            <li><span class="yr">Member</span><span class="what">Royal Aeronautical Society<span>Young member</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education" aria-labelledby="edu-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="edu-h">Education</h2></div>
+        <div class="facts two">
+          <div class="fact">
+            <h3>MS, Electrical Engineering</h3>
+            <p class="where">American University of Sharjah, UAE</p>
+            <p class="when">2019 to 2021</p>
+            <p>CGPA 3.78 / 4.00. Specialization in radar signal processing and deep learning. Thesis: practical considerations in frequency diverse array radar signal processing. International Graduate Scholarship.</p>
+          </div>
+          <div class="fact">
+            <h3>BE, Avionics Engineering</h3>
+            <p class="where">National University of Sciences and Technology (NUST), Pakistan</p>
+            <p class="when">2014 to 2019</p>
+            <p>CGPA 3.32 / 4.00. Final year project: a moving target indication (MTI) filter for a ground-based surveillance radar, built through MATLAB co-simulation in Vivado. University Gold Medal for the best final year project, Best Avionics System Design, Commandant's Honors.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -271,6 +283,26 @@
             </div></div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <div class="container block-grid">
+        <div class="block-head"><h2 id="skills-h">Skills</h2></div>
+        <dl class="skills">
+          <div><dt>Detection theory</dt><dd>CFAR detection, Neyman-Pearson and likelihood ratio detection, probability of detection and false alarm analysis, ROC evaluation, detection of targets in clutter and noise</dd></div>
+          <div><dt>Statistical signal processing</dt><dd>Maximum likelihood and least squares estimation, Cramér-Rao lower bound, bias analysis and correction, Bayesian and Kalman estimation, estimator consistency (NEES, ANEES), Monte Carlo simulation, uncertainty quantification</dd></div>
+          <div><dt>Optimization and inverse problems</dt><dd>Nonlinear optimization, convex optimization (YALMIP, MOSEK), inverse problems, Tikhonov regularization, ill-conditioned estimation</dd></div>
+          <div><dt>Radar signal processing</dt><dd>Pulse compression and matched filtering, MTI and MTD (pulse-Doppler) processing, range, Doppler and angle estimation, fast-time and slow-time processing, micro-Doppler analysis, target and clutter modelling, multi-target tracking, outdoor radar testing</dd></div>
+          <div><dt>Array signal processing</dt><dd>Frequency diverse arrays, transmit beamforming, MVDR adaptive beamforming, MUSIC direction-of-arrival estimation, mutual coupling estimation and compensation</dd></div>
+          <div><dt>Passive and distributed sensing</dt><dd>TDoA and FDoA localization, closed-form and iterative solvers, multilateration, GDoP-based sensor geometry design, fusion of asynchronous distributed sensors</dd></div>
+          <div><dt>Validation</dt><dd>Radar scenario simulation, SIL and HIL testing, over-the-air field validation, FPGA implementation, Git-based reproducible workflows, open-source software releases</dd></div>
+          <div><dt>Languages</dt><dd>MATLAB (advanced), Python (advanced), C++, SQL, LabVIEW, Verilog</dd></div>
+          <div><dt>Numerics and ML</dt><dd>NumPy, SciPy, pandas, scikit-learn, XGBoost, TensorFlow, Keras, OpenCV, YALMIP, MOSEK</dd></div>
+          <div><dt>Engineering software</dt><dd>Ansys HFSS, Keysight ADS, Multisim, Vivado</dd></div>
+          <div><dt>Systems engineering</dt><dd>Requirements definition, traceability and compliance matrices, risk registers, ISO 9001:2015, ISO 19011:2018</dd></div>
+          <div><dt>Tools</dt><dd>Git, LaTeX, Notion, Power BI</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -405,66 +437,6 @@
       </div>
     </section>
 
-    <section class="block" id="education" aria-labelledby="edu-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="edu-h">Education</h2></div>
-        <div class="facts two">
-          <div class="fact">
-            <h3>MS, Electrical Engineering</h3>
-            <p class="where">American University of Sharjah, UAE</p>
-            <p class="when">2019 to 2021</p>
-            <p>CGPA 3.78 / 4.00. Specialization in radar signal processing and deep learning. Thesis: practical considerations in frequency diverse array radar signal processing. International Graduate Scholarship.</p>
-          </div>
-          <div class="fact">
-            <h3>BE, Avionics Engineering</h3>
-            <p class="where">National University of Sciences and Technology (NUST), Pakistan</p>
-            <p class="when">2014 to 2019</p>
-            <p>CGPA 3.32 / 4.00. Final year project: a moving target indication (MTI) filter for a ground-based surveillance radar, built through MATLAB co-simulation in Vivado. University Gold Medal for the best final year project, Best Avionics System Design, Commandant's Honors.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="skills" aria-labelledby="skills-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="skills-h">Skills</h2></div>
-        <dl class="skills">
-          <div><dt>Detection theory</dt><dd>CFAR detection, Neyman-Pearson and likelihood ratio detection, probability of detection and false alarm analysis, ROC evaluation, detection of targets in clutter and noise</dd></div>
-          <div><dt>Statistical signal processing</dt><dd>Maximum likelihood and least squares estimation, Cramér-Rao lower bound, bias analysis and correction, Bayesian and Kalman estimation, estimator consistency (NEES, ANEES), Monte Carlo simulation, uncertainty quantification</dd></div>
-          <div><dt>Optimization and inverse problems</dt><dd>Nonlinear optimization, convex optimization (YALMIP, MOSEK), inverse problems, Tikhonov regularization, ill-conditioned estimation</dd></div>
-          <div><dt>Radar signal processing</dt><dd>Pulse compression and matched filtering, MTI and MTD (pulse-Doppler) processing, range, Doppler and angle estimation, fast-time and slow-time processing, micro-Doppler analysis, target and clutter modelling, multi-target tracking, outdoor radar testing</dd></div>
-          <div><dt>Array signal processing</dt><dd>Frequency diverse arrays, transmit beamforming, MVDR adaptive beamforming, MUSIC direction-of-arrival estimation, mutual coupling estimation and compensation</dd></div>
-          <div><dt>Passive and distributed sensing</dt><dd>TDoA and FDoA localization, closed-form and iterative solvers, multilateration, GDoP-based sensor geometry design, fusion of asynchronous distributed sensors</dd></div>
-          <div><dt>Validation</dt><dd>Radar scenario simulation, SIL and HIL testing, over-the-air field validation, FPGA implementation, Git-based reproducible workflows, open-source software releases</dd></div>
-          <div><dt>Languages</dt><dd>MATLAB (advanced), Python (advanced), C++, SQL, LabVIEW, Verilog</dd></div>
-          <div><dt>Numerics and ML</dt><dd>NumPy, SciPy, pandas, scikit-learn, XGBoost, TensorFlow, Keras, OpenCV, YALMIP, MOSEK</dd></div>
-          <div><dt>Engineering software</dt><dd>Ansys HFSS, Keysight ADS, Multisim, Vivado</dd></div>
-          <div><dt>Systems engineering</dt><dd>Requirements definition, traceability and compliance matrices, risk registers, ISO 9001:2015, ISO 19011:2018</dd></div>
-          <div><dt>Tools</dt><dd>Git, LaTeX, Notion, Power BI</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="block" id="recognition" aria-labelledby="rec-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="rec-h">Awards, memberships and service</h2></div>
-        <div>
-          <ul class="awards" role="list">
-            <li><span class="yr">2023</span><span class="what">Marie Skłodowska-Curie Actions Doctoral Networks fellowship<span>Project INTEGRATE</span></span></li>
-            <li><span class="yr">2023</span><span class="what">University International Postgraduate Award (UIPA)<span>University of New South Wales, Australia</span></span></li>
-            <li><span class="yr">2019–2021</span><span class="what">International Graduate Student Scholarship<span>American University of Sharjah</span></span></li>
-            <li><span class="yr">2019</span><span class="what">Rector's Gold Medal for the best final year project<span>Avionics Engineering, NUST</span></span></li>
-            <li><span class="yr">2019</span><span class="what">Best Avionics Suite Design</span></li>
-            <li><span class="yr">2019</span><span class="what">Best Community Service</span></li>
-            <li><span class="yr">2017–2019</span><span class="what">Academic mentor<span>College of Aeronautical Engineering, NUST</span></span></li>
-            <li><span class="yr">Service</span><span class="what">Peer reviewer, IEEE journals<span><a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">Verified on ORCID</a></span></span></li>
-            <li><span class="yr">Member</span><span class="what">Pakistan Engineering Council<span>Registered engineer, AERO/2597</span></span></li>
-            <li><span class="yr">Member</span><span class="what">Royal Aeronautical Society<span>Young member</span></span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <section class="block" id="english" aria-labelledby="eng-h">
       <div class="container block-grid">
         <div class="block-head"><h2 id="eng-h">English tests</h2></div>
@@ -483,29 +455,17 @@
       </div>
     </section>
 
-    <section class="block" id="outside" aria-labelledby="out-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="out-h">Outside work</h2></div>
-        <div class="prose">
-          <p>I ride, run and swim long distances, fly a drone for aerial photography, and travel when work allows. The ride data feeds my training log. I also volunteer with Acts of Kindness Pakistan.</p>
-          <p class="pub-links">
-            <a href="strava.html">Training log</a>
-            <a class="ext" href="https://www.strava.com/athletes/29825060" target="_blank" rel="noopener">Strava profile<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-          </p>
-        </div>
-      </div>
-    </section>
-
     <section class="block" id="contact" aria-labelledby="contact-h">
-      <div class="container block-grid">
-        <div class="block-head"><h2 id="contact-h">Contact</h2></div>
-        <ul class="contact-list" role="list">
-          <li><a href="mailto:abeerchaudhryofficial@gmail.com"><span class="label">Email</span><span class="value">abeerchaudhryofficial@gmail.com</span><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-          <li><a href="https://linkedin.com/in/abeer-ch/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/abeer-ch</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
-          <li><a href="https://github.com/abeernch" target="_blank" rel="noopener"><span class="label">GitHub</span><span class="value">github.com/abeernch</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
-          <li><a href="https://scholar.google.com/citations?user=Jn1jpwYAAAAJ" target="_blank" rel="noopener"><span class="label">Scholar</span><span class="value">Google Scholar profile</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
-          <li><a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener"><span class="label">ORCID</span><span class="value">0000-0001-7240-1119</span><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></li>
-          <li><a href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf"><span class="label">Resume</span><span class="value">PDF, 2 pages</span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></li>
+      <div class="container contact-block">
+        <h2 id="contact-h">Contact</h2>
+        <p class="block-intro">The quickest way to reach me is by email.</p>
+        <ul class="social" role="list">
+          <li><a href="mailto:abeerchaudhryofficial@gmail.com" aria-label="Email" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
+          <li><a href="https://linkedin.com/in/abeer-ch/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a href="https://github.com/abeernch" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          <li><a href="https://scholar.google.com/citations?user=Jn1jpwYAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>
+          <li><a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i></a></li>
+          <li><a href="assets/resume.pdf" download="Abeer-Nasir-Chaudhry-Resume.pdf" aria-label="Resume (PDF)" title="Resume (PDF)"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></a></li>
         </ul>
       </div>
     </section>
@@ -517,6 +477,7 @@
       <span class="copyright">© <span id="footerYear">2026</span> Abeer Nasir Chaudhry</span>
       <nav aria-label="Footer">
         <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
         <a href="learning.html">Learning lab</a>
         <a href="strava.html">Training log</a>
       </nav>

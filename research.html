@@ -18,7 +18,7 @@
  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
- <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+ <link rel="preload" href="assets/fonts/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
  <link rel="stylesheet" href="styles.css" />
  <script>
    (function() {
@@ -63,6 +63,11 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9z"/><path d="M5 15V4h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
 </svg>
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -71,7 +76,7 @@
       <a href="index.html" class="brand">Abeer Nasir Chaudhry</a>
       <div class="nav-links" id="navLinks">
       <a href="research.html" aria-current="page">Research</a>
-      <a href="index.html#publications">Publications</a>
+      <a href="publications.html">Publications</a>
       <a href="index.html#experience">Experience</a>
       <a href="index.html#work">Projects</a>
       <a href="learning.html">Learning lab</a>
@@ -90,105 +95,98 @@
 
 <main id="main">
 
-
-<!-- ============== HERO ============== -->
 <section class="research-hero research-hero-index">
  <div class="research-hero-inner">
- <h1 class="research-hero-title">
- Research
- </h1>
- <p class="research-hero-standfirst">
- My research covers frequency diverse array radar and closed-form time-difference-of-arrival multilateration. In the radar work the transmit beam is selective in range rather than in direction. That selectivity degrades once the target is in motion. In the multilateration work the question is when a solution returned by a closed-form solver can be relied upon.
- </p>
- <p class="research-hero-byline">Profiles: <a href="https://scholar.google.com/citations?user=Jn1jpwYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">ORCID</a>.</p>
- </div>
-</section>
-<!-- ============== RESEARCH RAIL ============== -->
-<section class="research-tabs-shell" id="research-index">
- <div class="container">
-  <div class="research-tabs-intro">
-  <h2 class="section-title">Papers and theses</h2>
- </div>
-  <nav class="research-tabs" aria-label="Research index">
-   <a class="research-tab is-active" href="research.html" aria-current="page">
-    <span class="research-tab-kicker">Overview</span>
-    <span class="research-tab-title">All research</span>
-   </a>
-   <a class="research-tab" href="research-fda.html">
-    <span class="research-tab-kicker">IEEE TAES, 2023</span>
-    <span class="research-tab-title">FDA target motion</span>
-   </a>
-   <a class="research-tab" href="research-kappa.html">
-    <span class="research-tab-kicker">IEEE TAES, under review</span>
-    <span class="research-tab-title">κ beyond GDoP</span>
-   </a>
-   <a class="research-tab" href="research-tvsd.html">
-    <span class="research-tab-kicker">IEEE TAES, accepted</span>
-    <span class="research-tab-title">TVSD branch selection</span>
-   </a>
-   <a class="research-tab" href="research-thesis.html">
-    <span class="research-tab-kicker">MS thesis, AUS</span>
-    <span class="research-tab-title">FDA extensions</span>
-   </a>
-  </nav>
+  <h1 class="research-hero-title">Research</h1>
+  <p class="rs-lead">I study when a radar or passive-localization estimate can be trusted, and turn the answer into algorithms that run on real arrays.</p>
+  <div class="rs-scope">
+   <p>Two threads run through my work. The first is frequency diverse array radar, where a small frequency offset across the elements makes the transmit beam select range as well as angle. I showed how target motion pulls that beam off the target and what this costs in dwell time. The second is closed-form time-difference-of-arrival localization, the solvers that deployed multilateration systems rely on because they return an answer in bounded time with no initial guess. Their weakness is the algebra itself. My papers answer two questions about it: when the solver's answer can be trusted at all (the metric κ), and which of its two answers is the real emitter (TVSD).</p>
+   <p>Both threads share a method. I derive the closed-form behaviour, check it against Monte Carlo simulation and the Cramér-Rao bound, and then test it on recorded data, including over-the-air ADS-B captures from a four-node array. Next I want to carry the same approach into integrated sensing and communication, 6G and radar-based health sensing.</p>
+  </div>
+  <p class="research-hero-byline">Profiles: <a href="https://scholar.google.com/citations?user=Jn1jpwYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>, <a href="https://orcid.org/0000-0001-7240-1119" target="_blank" rel="noopener">ORCID</a>. Full list with DOIs and BibTeX on the <a href="publications.html">publications page</a>.</p>
  </div>
 </section>
 
-<!-- ============== THREAD A ============== -->
 <section class="paper-section">
  <div class="container narrow">
- <div class="section-head section-head-word">
- <h2 class="section-title">Frequency diverse array beamforming</h2>
- </div>
- <div class="abstract-grid">
- <div class="abstract-prose">
- <p class="lead">
- A conventional phased array steers in angle. Put a small frequency offset on each element and the beam becomes a function of range as well, so it can illuminate one shell of distance rather than one bearing.
- </p>
- <p>
- The practical benefit is that a radar illuminating only the range band of interest has less data to process and a smaller emission footprint. The limitation is that most published analysis assumes a stationary target. Once the target moves, the round-trip phase acquires terms that the static derivation omits, and the illuminated region drifts away from the target.
- </p>
- <p>
- The IEEE TAES paper derives in closed form how long the illuminated region remains on a moving target. The result is a design constraint. Range resolution and dwell time on target are in direct opposition, and the paper quantifies that trade. The thesis from which it derives extends the treatment to planar arrays scanning in azimuth and elevation, and addresses the effect of mutual coupling between antenna elements.
- </p>
- </div>
- <aside class="abstract-aside">
- <div class="aside-row"><span class="aside-key">Paper</span><span class="aside-val"><a class="pub-walkthrough" href="research-fda.html">Target motion and ETB</a>, IEEE TAES 2023</span></div>
- <div class="aside-row"><span class="aside-key">Thesis</span><span class="aside-val"><a class="pub-walkthrough" href="research-thesis.html">Practical considerations in FDA</a>, AUS 2021</span></div>
- <div class="aside-row last"><span class="aside-key">Topics</span><span class="aside-val">Transmit beamforming, Array manifolds, Mutual coupling</span></div>
- </aside>
- </div>
+  <div class="section-head"><h2 class="section-title">Try the problem</h2></div>
+  <p class="figure-intro">Three receivers, one emitter. Each curve holds one measured time difference, and with three receivers the curves can cross twice. Both papers below start from this picture.</p>
+          <figure class="tdoa" id="tdoaFigure">
+          <canvas id="tdoaCanvas" width="640" height="480" tabindex="0" role="img"
+            aria-label="Interactive plot. Three receivers and one emitter. Each curve is the set of points with the same time difference of arrival for one receiver pair. Tap, drag or use the arrow keys to move the emitter."></canvas>
+          <dl class="tdoa-readout" aria-live="polite">
+            <div><dt>Δt<sub>21</sub></dt><dd id="tdoaD21">0 µs</dd></div>
+            <div><dt>Δt<sub>31</sub></dt><dd id="tdoaD31">0 µs</dd></div>
+            <div><dt>Candidates</dt><dd id="tdoaRoots">1</dd></div>
+          </dl>
+          <figcaption>Tap or drag to move the emitter (the filled dot). Each curve holds one measured time difference between receivers. Three receivers give two curves, and they can cross twice: the hollow ring is the second candidate the algebra returns. Try a point just behind a receiver to see it. Telling the two apart is the subject of my <a href="research-tvsd.html">IEEE TAES paper</a>.</figcaption>
+        </figure>
+
  </div>
 </section>
 
-<!-- ============== THREAD B ============== -->
-<section class="paper-section dark-band">
- <div class="container narrow">
- <div class="section-head section-head-word light">
- <h2 class="section-title">Closed-form TDoA multilateration</h2>
- </div>
- <p class="figure-intro band-intro">
- Time-difference-of-arrival multilateration locates a transmitter from the differences in arrival time across several receivers. The closed-form solvers used in practice eliminate the square roots by squaring, which reduces the system to a quadratic. The properties of that quadratic determine when the solution is well posed.
- </p>
- <div class="challenge-grid">
- <article class="challenge-card">
- <div class="challenge-tag">arXiv:2606.14372, under review at IEEE TAES</div>
- <h3><a href="research-kappa.html">A geometry-quality metric complementary to GDoP</a></h3>
- <p>GDoP characterises noise amplification in the estimation geometry. It does not characterise degeneracy in the algebra of the closed form itself. This paper defines the corresponding metric in arbitrary dimension and establishes its relationship to the Jacobian. It also derives the noise sensitivity of the metric, so that a threshold can be set analytically. The two diagnostics are shown to disagree on 4.4&nbsp;% of the geometry space.</p>
- </article>
- <article class="challenge-card">
- <div class="challenge-tag">IEEE TAES, accepted, arXiv:2607.10129</div>
- <h3><a href="research-tvsd.html">Causal branch selection for minimal arrays</a></h3>
- <p>Three receivers yield two candidate positions. This paper shows that both roots share an identical sensitivity denominator, so classical conditioning cannot separate them, and identifies the asymmetry that can. The consequence is that the physical target is the more variable of the two candidates under timing noise.</p>
- </article>
- </div>
- <p class="band-note">
-  An <a href="learning.html">interactive TDoA suite</a> in the Learning Lab develops the same hyperbolic geometry from first principles.
- </p>
+<section class="paper-section">
+ <div class="container">
+  <div class="rs-entries">
+
+   <article class="rs-entry">
+    <div class="rs-visual"><figure class="anim" data-anim="tvsd">
+          <canvas role="img" aria-label="Animation: an emitter moves west of three receivers. Two candidate positions are solved every epoch under timing noise. The more variable candidate, which TVSD selects, tracks the emitter."></canvas>
+          <div class="anim-bar">
+            <button class="icon-btn" type="button" data-anim-toggle aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+            <p class="anim-readout" aria-live="off"><span>Root 1 variability <b data-out="s1">0 m</b></span><span>Root 2 variability <b data-out="s2">0 m</b></span><span>TVSD correct <b data-out="tvsd">–</b></span><span>Smoother-track rule correct <b data-out="smooth">–</b></span></p>
+          </div>
+          <ul class="legend" role="list"><li><i class="dot lg-accent"></i>TVSD's choice</li><li><i class="ring lg-ink"></i>Other candidate</li><li><i class="lg-ink"></i>True emitter (+)</li><li><i class="lg-muted"></i>Hyperbolas</li></ul>
+        </figure></div>
+    <div>
+     <h3><a href="research-tvsd.html">Which of the two answers is the emitter</a></h3>
+     <p class="rs-venue">IEEE Transactions on Aerospace and Electronic Systems, accepted 2026, with Salman Liaquat and Hasan Saeed Mir</p>
+     <p>With three receivers the closed form returns two candidate positions. Both share the same sensitivity denominator, so classical conditioning cannot tell them apart. The paper proves in closed form that the physical root is the more noise-sensitive one. TVSD uses that: it picks the candidate that moves more between samples, causally, with two scalars of state per root.</p>
+     <a class="rs-more" href="research-tvsd.html">Read the walkthrough</a>
+    </div>
+   </article>
+
+   <article class="rs-entry flip">
+    <div class="rs-visual"><figure class="anim" data-anim="kappa">
+          <canvas role="img" aria-label="Animation: a target circles three receivers over a GDoP map. The kappa equals zero curve is drawn in blue. Near it one candidate root runs off the map and the kappa gate flags the sample."></canvas>
+          <div class="anim-bar">
+            <button class="icon-btn" type="button" data-anim-toggle aria-label="Pause animation"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+            <p class="anim-readout" aria-live="off"><span>κ <b data-out="kappa">0</b></span><span>3σ gate <b data-out="gate">clear</b></span><span>GDoP <b data-out="gdop">0</b></span><span>Second root <b data-out="second">on the map</b></span></p>
+          </div>
+          <ul class="legend" role="list"><li><i class="lg-accent"></i>κ = 0</li><li><i class="dot lg-muted"></i>GDoP shading</li><li><i class="dot lg-accent"></i>Solution at the target</li><li><i class="ring lg-ink"></i>Other root</li></ul>
+        </figure></div>
+    <div>
+     <h3><a href="research-kappa.html">When the closed-form answer can be trusted</a></h3>
+     <p class="rs-venue">Resubmitted to IEEE Transactions on Aerospace and Electronic Systems, with Salman Liaquat and Hasan Saeed Mir</p>
+     <p>The leading coefficient of the solver's quadratic, κ, goes to zero on curves where one root runs away, even when GDoP looks healthy. The paper defines κ in any dimension, relates it to the measurement Jacobian, and derives its noise sensitivity so that a three-sigma gate can be set analytically. κ and GDoP flag different places, and κ costs one dot product.</p>
+     <a class="rs-more" href="research-kappa.html">Read the walkthrough</a>
+    </div>
+   </article>
+
+   <article class="rs-entry">
+    <div class="rs-visual"><img src="assets/research/fda/fig02-beampattern.jpg" alt="Frequency diverse array beampattern over range and angle" loading="lazy" decoding="async" /></div>
+    <div>
+     <h3><a href="research-fda.html">Target motion and frequency diverse array beamforming</a></h3>
+     <p class="rs-venue">IEEE Transactions on Aerospace and Electronic Systems, 2023, with Hasan Saeed Mir and K. T. Wong</p>
+     <p>Equivalent transmit beamforming lets a frequency diverse array illuminate one band of range. Most analysis assumes a stationary target. The paper derives in closed form how long the illuminated region stays on a moving target, which turns into a direct trade between range resolution and dwell time.</p>
+     <a class="rs-more" href="research-fda.html">Read the walkthrough</a>
+    </div>
+   </article>
+
+   <article class="rs-entry flip">
+    <div class="rs-visual"><img src="assets/research/thesis/fig25-27-planar.jpg" alt="Planar frequency diverse array beampatterns in azimuth and elevation" loading="lazy" decoding="async" /></div>
+    <div>
+     <h3><a href="research-thesis.html">Practical considerations in frequency diverse array radar</a></h3>
+     <p class="rs-venue">MS thesis, American University of Sharjah, 2021</p>
+     <p>The thesis behind the 2023 paper. It extends the analysis to planar arrays that scan in azimuth and elevation, and estimates and compensates mutual coupling between elements in real time through transmit pre-distortion.</p>
+     <a class="rs-more" href="research-thesis.html">Read the walkthrough</a>
+    </div>
+   </article>
+
+  </div>
  </div>
 </section>
 
-<!-- ============== HOW THEY COMPOSE ============== -->
 <section class="paper-section">
  <div class="container narrow">
  <div class="section-head section-head-word">
@@ -245,13 +243,43 @@
  </div>
 </section>
 
-<!-- ============== CTA ============== -->
+<!-- ============== RESEARCH RAIL ============== -->
+<section class="research-tabs-shell" id="research-index">
+ <div class="container">
+  <div class="research-tabs-intro">
+  <h2 class="section-title">Papers and theses</h2>
+ </div>
+  <nav class="research-tabs" aria-label="Research index">
+   <a class="research-tab is-active" href="research.html" aria-current="page">
+    <span class="research-tab-kicker">Overview</span>
+    <span class="research-tab-title">All research</span>
+   </a>
+   <a class="research-tab" href="research-fda.html">
+    <span class="research-tab-kicker">IEEE TAES, 2023</span>
+    <span class="research-tab-title">FDA target motion</span>
+   </a>
+   <a class="research-tab" href="research-kappa.html">
+    <span class="research-tab-kicker">IEEE TAES, under review</span>
+    <span class="research-tab-title">κ beyond GDoP</span>
+   </a>
+   <a class="research-tab" href="research-tvsd.html">
+    <span class="research-tab-kicker">IEEE TAES, accepted</span>
+    <span class="research-tab-title">TVSD branch selection</span>
+   </a>
+   <a class="research-tab" href="research-thesis.html">
+    <span class="research-tab-kicker">MS thesis, AUS</span>
+    <span class="research-tab-title">FDA extensions</span>
+   </a>
+  </nav>
+ </div>
+</section>
+
 <section class="cta-strip">
  <div class="container">
  <div class="cta-content">
  <div class="cta-actions">
  <a class="btn btn-primary" href="index.html">Portfolio home</a>
- <a class="btn btn-ghost" href="index.html#publications">All publications</a>
+ <a class="btn btn-ghost" href="publications.html">All publications</a>
  </div>
  </div>
  </div>
@@ -265,6 +293,7 @@
       <nav aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
         <a href="learning.html">Learning lab</a>
         <a href="strava.html">Training log</a>
       </nav>
