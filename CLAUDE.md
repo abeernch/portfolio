@@ -42,7 +42,7 @@ strava.html     training log, drawn from assets/strava-data.json only (no invent
 research.html            overview: lead + scope, live TDoA plot (#tdoaCanvas), one entry per paper
   research-fda.html      IEEE TAES 2023, FDA and ETB under target motion
   research-kappa.html    arXiv:2606.14372, kappa vs GDoP (under review, TAES-2026-2036)
-  research-tvsd.html     IEEE TAES accepted, doi:10.1109/TAES.2026.3768140
+  research-tvsd.html     IEEE TAES Early Access (Xplore 11868153), doi:10.1109/TAES.2026.3768140
   research-thesis.html   MS thesis, FDA practical considerations
 photography.html  NOT LINKED. Still on legacy.css and still shows picsum.photos placeholders.
                   Re-link it only once real photographs replace the placeholders.
